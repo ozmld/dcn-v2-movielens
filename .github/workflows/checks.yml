@@ -33,4 +33,3 @@ jobs:
         run: |
           python scripts/verify_results.py
           python scripts/check_notebooks.py
-
