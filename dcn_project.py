@@ -360,7 +360,7 @@ class ResidentLoader:
         return (len(self.y) + self.batch_size - 1) // self.batch_size
 
 
-def loader(data, split, config, shuffle=False):
+def loader(data, split, config, shuffle=False, device=None):
     indices = data["splits"][split]
     return ResidentLoader(
         torch.from_numpy(data["X"][indices]),
@@ -368,7 +368,7 @@ def loader(data, split, config, shuffle=False):
         config.batch_size,
         config.seed,
         shuffle,
-        device_auto(),
+        device or device_auto(),
     )
 
 
@@ -395,8 +395,8 @@ def sync(device):
         torch.cuda.synchronize()
 
 
-def train_run(data, config, output="runs", device=None):
-    """Train and select checkpoints on validation; leave test untouched."""
+def train_run(data, config, output="runs", device=None, historical_epoch_check=False):
+    """Train/select on validation, with an opt-in historical first-epoch diagnostic."""
     device = device or device_auto()
     seed_all(config.seed)
     run = Path(output) / f"{config.name}_seed{config.seed}"
@@ -419,8 +419,8 @@ def train_run(data, config, output="runs", device=None):
         lr=config.lr,
         weight_decay=config.weight_decay,
     )
-    train_batches = loader(data, "train", config, True)
-    valid_batches = loader(data, "valid", config)
+    train_batches = loader(data, "train", config, True, device=device)
+    valid_batches = loader(data, "valid", config, device=device)
     history, best, bad = [], float("inf"), 0
     if str(device).startswith("cuda"):
         torch.cuda.reset_peak_memory_stats()
@@ -446,8 +446,13 @@ def train_run(data, config, output="runs", device=None):
 
         labels, probabilities = predict(model, valid_batches, device)
         validation = metrics(labels, probabilities)
-        if config.name == "inverse_sqrt_0.1" and config.seed == 42 and epoch == 1:
-            # Historical A100 run check retained for compatibility with the handoff.
+        if (
+            historical_epoch_check
+            and config.name == "inverse_sqrt_0.1"
+            and config.seed == 42
+            and epoch == 1
+        ):
+            # Opt-in comparison with one historical A100 validation result.
             assert abs(validation["logloss"] - 0.3413417339324951) < 1e-6, (
                 "GPU loader equivalence check failed"
             )
@@ -503,13 +508,17 @@ def load_model(data, run, device):
 
 
 def evaluate_frozen(data, run, device=None):
-    """Evaluate after validation choices are frozen, saving test predictions."""
+    """Read compatible cached metrics, or evaluate a frozen run and save predictions."""
     device = device or device_auto()
     run = Path(run)
+    saved = json.loads((run / "data_manifest.json").read_text())
+    if saved != data["manifest"]:
+        raise ValueError("Data protocol mismatch with checkpoint")
     if (run / "test_metrics.json").exists():
+        # A compatible cache is returned as saved; this does not rerun inference.
         return json.loads((run / "test_metrics.json").read_text())
     config, model = load_model(data, run, device)
-    labels, probabilities = predict(model, loader(data, "test", config), device)
+    labels, probabilities = predict(model, loader(data, "test", config, device=device), device)
     indices = data["splits"]["test"]
     rows = [dict(group="all", **metrics(labels, probabilities))]
     for field, info in data["groups"].items():

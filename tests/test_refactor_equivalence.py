@@ -59,11 +59,30 @@ class RefactorEquivalence(unittest.TestCase):
             "validation_table",
             "select_for_final",
         ]
+        optional_parameters = {
+            "loader": {"device": None},
+            "train_run": {"historical_epoch_check": False},
+        }
         for name in names:
             with self.subTest(name=name):
+                actual = inspect.signature(getattr(current, name))
+                expected = inspect.signature(getattr(self.reference, name))
+                if name not in optional_parameters:
+                    self.assertEqual(actual, expected)
+                    continue
+                actual_parameters = list(actual.parameters.values())
+                expected_parameters = list(expected.parameters.values())
+                self.assertEqual(actual_parameters[: len(expected_parameters)], expected_parameters)
+                additions = actual_parameters[len(expected_parameters) :]
                 self.assertEqual(
-                    inspect.signature(getattr(current, name)),
-                    inspect.signature(getattr(self.reference, name)),
+                    {parameter.name: parameter.default for parameter in additions},
+                    optional_parameters[name],
+                )
+                self.assertTrue(
+                    all(
+                        parameter.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD
+                        for parameter in additions
+                    )
                 )
         for name in ["experiments", "optional_frequency_configs"]:
             self.assertEqual(

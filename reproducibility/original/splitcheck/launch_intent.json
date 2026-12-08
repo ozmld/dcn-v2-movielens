@@ -1,0 +1,6 @@
+{
+  "scope": "12 trainings; split seeds2027/2028; train seeds42/43/44; V2 vs input dropout=.1; no tuning",
+  "new_resource_allocation": false,
+  "gpu_count": 1,
+  "started_utc": "2026-12-08T15:49:38Z"
+}

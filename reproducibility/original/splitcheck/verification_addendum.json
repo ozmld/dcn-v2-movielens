@@ -1,0 +1,11 @@
+{
+  "snapshot_date": "2026-12-08",
+  "completed_trainings": 12,
+  "checkpoints": 12,
+  "test_prediction_files": 12,
+  "portable_cached_replay": "PASSED on CPU; no new training",
+  "readme_for_human": "START_HERE.md",
+  "readme_for_agent": "AGENT_ADDENDUM.md",
+  "raw_movielens_included": false,
+  "previous_archive_replaced": false
+}

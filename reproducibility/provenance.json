@@ -1670,10 +1670,6 @@
       "source": "figures/h456_test_logloss_comparison.png",
       "sha256": "07100f89695cfa829fd424bcf0073f696560322b78632efb548d3ddec7487759"
     },
-    "figures/main_auc_comparison.png": {
-      "source": "figures/main_auc_comparison.png",
-      "sha256": "e9ca6f5389e34cd50ce6b112d7f1e942f29f1712b339152cfc6d2814744288d7"
-    },
     "figures/main_logloss_comparison.png": {
       "source": "figures/main_logloss_comparison.png",
       "sha256": "dd4b25da64a35572bdc5518882a1916d0919c7ef7e0003be3cfe19ff0b15fb48"
@@ -1749,6 +1745,10 @@
     "reproducibility/handoff/hypotheses_and_results.html": {
       "source": "report/hypotheses_and_results.html",
       "sha256": "72943ff73010ccc5a5c389570e403d11651675c944c58712a6b099c9300bf4ab"
+    },
+    "reproducibility/handoff/figures/main_auc_comparison.png": {
+      "source": "figures/main_auc_comparison.png",
+      "sha256": "e9ca6f5389e34cd50ce6b112d7f1e942f29f1712b339152cfc6d2814744288d7"
     }
   },
   "derived_files": {
@@ -1757,6 +1757,12 @@
       "source_sha256": "72943ff73010ccc5a5c389570e403d11651675c944c58712a6b099c9300bf4ab",
       "sha256": "9e2c90e0d88adba6d2a0bf78df7723a507b3757f869d176fa0f7e4b0e2629465",
       "change": "Only navigation links adapted to the repository layout; scientific content preserved."
+    },
+    "figures/main_auc_comparison.png": {
+      "source": "figures/main_auc_comparison.png",
+      "source_sha256": "e9ca6f5389e34cd50ce6b112d7f1e942f29f1712b339152cfc6d2814744288d7",
+      "sha256": "6ada7a7b750793f6f0c6bcdf4c1081e1ae45b57a440e6212b39ea8cd2ff2ceed",
+      "change": "Rebuilt ROC-AUC chart from unchanged all_summary.csv with fresh matplotlib axes; removed stale LogLoss error bars."
     }
   }
 }

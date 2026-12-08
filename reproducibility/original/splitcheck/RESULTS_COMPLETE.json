@@ -1,0 +1,8 @@
+{
+  "new_training_runs": 12,
+  "models": 2,
+  "splits": 2,
+  "seeds_per_split": 3,
+  "test_evaluated": true,
+  "scope": "same-dataset split robustness"
+}

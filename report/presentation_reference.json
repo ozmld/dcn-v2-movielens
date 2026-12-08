@@ -1,0 +1,29 @@
+{
+  "title": "DCN V2 на MovieLens-1M — черновик защиты",
+  "artifact_type": "presentation",
+  "destination": "Spaces",
+  "artifactRef": "artifact_external_864223fc-7a6b-45d2-84e1-4ce2fd4d19c3",
+  "page_id": "page_95d05882e49c8191879a9c0db0ab2a75",
+  "page_uri": "page://page_95d05882e49c8191879a9c0db0ab2a75",
+  "url": null,
+  "url_note": "The creation and connection tools returned page_uri and artifactRef, but no HTTPS viewer URL.",
+  "saved_state_version": 8,
+  "slide_count": 9,
+  "duration_seconds": 420,
+  "font": "Arial",
+  "minimum_slide_font_points": 17,
+  "editable_native_tables": 5,
+  "editable_native_charts": 1,
+  "validation": {
+    "all_slides_rendered": true,
+    "all_slides_inspected_individually": true,
+    "repaired_slides_re_rendered_and_inspected": [5, 6, 7],
+    "layout_state_version": 7,
+    "last_state_change": "Speaker-note source path correction only",
+    "out_of_bounds_objects": 0,
+    "powerpoint_application_check": false,
+    "google_slides_application_check": false
+  },
+  "delivery": "Return the saved Spaces deck. PPTX can be exported from its viewer.",
+  "plan": "report/PRESENTATION_PLAN.md"
+}

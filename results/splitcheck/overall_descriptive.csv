@@ -1,0 +1,3 @@
+name,logloss_mean_over_splits,auc_mean_over_splits,n_splits
+dcn_v2,0.3154195696115494,0.8977231523033571,2
+element_0.1,0.31456175943215686,0.8980529325098101,2

@@ -32,4 +32,5 @@ jobs:
       - name: Verify saved results and notebooks
         run: |
           python scripts/verify_results.py
+          python scripts/verify_splitcheck.py --check-provenance
           python scripts/check_notebooks.py

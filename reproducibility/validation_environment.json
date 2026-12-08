@@ -12,10 +12,13 @@
     "ruff": "0.17.6"
   },
   "unit_tests": {
-    "passed": 8
+    "passed": 18
   },
   "saved_prediction_recalculation": "48 models; see prediction_audit.json",
   "scientific_training_rerun": false,
   "historical_notebooks_reexecuted": false,
-  "results_review_notebook_executed": true
+  "results_review_notebook_executed": true,
+  "cpu_validation_checkpoints": 67,
+  "cpu_final_test_checkpoints": 60,
+  "bootstrap_comparisons_independently_recomputed": 21
 }
