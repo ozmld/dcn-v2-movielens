@@ -1,0 +1,39 @@
+{
+  "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+  "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+  "rows": 739012,
+  "split_seed": 2026,
+  "features": [
+    "user_id",
+    "movie_id",
+    "gender",
+    "age",
+    "occupation",
+    "zip"
+  ],
+  "sizes": [
+    6041,
+    3630,
+    3,
+    8,
+    22,
+    3440
+  ],
+  "smoke_only": false,
+  "labels": "1,2 -> 0; 4,5 -> 1; remove 3",
+  "splits": {
+    "train": {
+      "n": 591209,
+      "positive_rate": 0.7782137989997864
+    },
+    "valid": {
+      "n": 73901,
+      "positive_rate": 0.7799758911132812
+    },
+    "test": {
+      "n": 73902,
+      "positive_rate": 0.778774619102478
+    }
+  },
+  "feature_protocol": "Six chosen scalar fields; author exact field list/split not available."
+}

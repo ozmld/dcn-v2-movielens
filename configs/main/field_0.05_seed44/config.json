@@ -1,0 +1,22 @@
+{
+  "name": "field_0.05",
+  "model": "dcn_v2",
+  "embedding_dim": 30,
+  "hidden": [
+    128,
+    64
+  ],
+  "cross_layers": 2,
+  "ranks": null,
+  "dropout_kind": "field",
+  "dropout_p": 0.05,
+  "frequency_l2": 0.0,
+  "seed": 44,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "batch_size": 128,
+  "max_epochs": 20,
+  "patience": 3,
+  "min_delta": 1e-05,
+  "workers": 0
+}

@@ -1,0 +1,10 @@
+{
+  "name": "rank_32_32",
+  "seed": 43,
+  "best_valid_logloss": 0.3106711804866791,
+  "epochs": 11,
+  "train_seconds": 189.767981717363,
+  "parameters": 449389,
+  "peak_vram_mb": 24.89306640625,
+  "run": "runs/rank_32_32_seed43"
+}

@@ -1,0 +1,1762 @@
+{
+  "source_archive_sha256": "dade53f848b29cc597b3d2efe321481b92b8e6322bedfcf2021b508764222db3",
+  "source_message": "https://t.me/c/5690629976/5",
+  "files": {
+    "reproducibility/handoff/README.md": {
+      "source": "README.md",
+      "sha256": "01580add1613a03206ed09da8e47f8b85566228d30ea711ef3d18b9dd24187db"
+    },
+    "reproducibility/handoff/AGENT_HANDOFF.md": {
+      "source": "docs/AGENT_HANDOFF.md",
+      "sha256": "da51963c8ac369f36f29ed987fe290f24dba5697ede70c3bda1934eb40e4f5d4"
+    },
+    "reproducibility/handoff/training_environment.json": {
+      "source": "docs/training_environment.json",
+      "sha256": "e35f70b21d338312390d470510f389cd6c4cc5bb074c530c0ffdf13a6570fe83"
+    },
+    "reproducibility/handoff/verification.json": {
+      "source": "docs/verification.json",
+      "sha256": "67da84eebc4728f67fa7d817ae32f584c4d057b079ec5f121ee292082657800d"
+    },
+    "reproducibility/original/h3/README.md": {
+      "source": "experiments/h3/README.md",
+      "sha256": "04fbdfd094c721a5ef77250fe5d64dc52b87044faabe329bcaff6d0969836ad5"
+    },
+    "reproducibility/original/h3/RESULTS_COMPLETE.json": {
+      "source": "experiments/h3/RESULTS_COMPLETE.json",
+      "sha256": "1c37c527e7b6aba2efda22b8d6ccd77c62cce6877ffe4775e7f0178dbc8010dd"
+    },
+    "reproducibility/original/h3/analyze_h3.py": {
+      "source": "experiments/h3/analyze_h3.py",
+      "sha256": "3af9fa0958ddf60c0dd187333b759bc8450875518e0ebf76f227c23d3dccfb5f"
+    },
+    "reproducibility/original/h3/cpu_contention_restart.json": {
+      "source": "experiments/h3/cpu_contention_restart.json",
+      "sha256": "cb26798e36d5a791a256ecb3f44221e8c6846e9ff6713d06b3ffceff65d486ff"
+    },
+    "reproducibility/original/h3/dcn_project.py": {
+      "source": "experiments/h3/dcn_project.py",
+      "sha256": "6b06e0b582332cf82ddeccc00c35673b0dfd0cf7bb8b02e7fb0a7bbcfd9d44e3"
+    },
+    "reproducibility/original/h3/execute_full.py": {
+      "source": "experiments/h3/execute_full.py",
+      "sha256": "f9d80537fd4cc4db384b2e7ef28983d7ba90757ae8d765a65a0dc9d70d8580a8"
+    },
+    "reproducibility/original/h3/launch_intent.json": {
+      "source": "experiments/h3/launch_intent.json",
+      "sha256": "1f932dca9bcf2d1e7a883c667ca76a5ffd4d65e47ba4b92c4fd2efcc142bc17a"
+    },
+    "reproducibility/original/h3/launch_manifest.json": {
+      "source": "experiments/h3/launch_manifest.json",
+      "sha256": "0afc2adbde2769f4ce656550944414cc12d9e2489845ed8a9fee97507cecb5fb"
+    },
+    "reproducibility/original/h3/loader_optimization.json": {
+      "source": "experiments/h3/loader_optimization.json",
+      "sha256": "f03763325f222c340250c5ab4038e22a54911e854287492382144386dfd3dbd4"
+    },
+    "configs/h3/frozen_configs.json": {
+      "source": "experiments/h3/runs/frozen_configs.json",
+      "sha256": "7f01221a7444144c1a3aee2e1594d41021658a76ac17a6fd3ca8df841b11a370"
+    },
+    "configs/h3/frozen_names.json": {
+      "source": "experiments/h3/runs/frozen_names.json",
+      "sha256": "c5828e5bc1b8efed5828c16279c6aea1d954133e8976ec072461208d19a736f6"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/best_validation.json",
+      "sha256": "146e165f4a24e0b131fd29bf8eaf450c19dafb8f87d8b6c4a2b6d5ee7094a879"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/config.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/config.json",
+      "sha256": "0d9cfb0dd20e27136f57d7893b1e1ea975d3eb0dbf69049847847402626a30d6"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/environment.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/history.csv": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/history.csv",
+      "sha256": "ae7c809e7c2bccaa0c802a0f15070e561701e7a88d4e70a5f3d9fd99f7636b29"
+    },
+    "configs/h3/inverse_sqrt_0.01_seed42/summary.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.01_seed42/summary.json",
+      "sha256": "db0bcc06b060d0b74add9ffcb620d13abf39c8b6339e3206f5f95d30b0329836"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/best_validation.json",
+      "sha256": "68f8f02b777a8f894b19c69abeb6f9560490fdb34d6b7161d19c2bf8983275ea"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/config.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/config.json",
+      "sha256": "249b5203b9a95068458c77a0161cbefba361ccf1b59a6d51800c140b135fb009"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/environment.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/history.csv": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/history.csv",
+      "sha256": "b908eea4b2ae84206ae74d039d5aedae985f809c2cd848ad0efb58c8a408d41d"
+    },
+    "configs/h3/inverse_sqrt_0.1_seed42/summary.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_0.1_seed42/summary.json",
+      "sha256": "42524493116d65a0446437920e58f870fba719c15ac797a3dfa21f6c11c3e151"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/best_validation.json",
+      "sha256": "0bc7af51198e17e458f644bc24a6c8ee8c2d7110c37e9f1e6db525912c52110d"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/config.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/config.json",
+      "sha256": "4d3b663f5998f425f5a2620ce23c5d58087210f1233c6d1a3d1de58ee0c25d77"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/environment.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/history.csv": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/history.csv",
+      "sha256": "7d7a4e30853945c54dc5121f6dbd0bb17316e63d1f3802e55f98263f712f1c79"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/summary.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/summary.json",
+      "sha256": "d112b1524fce070428ed4fded2270fa0239c242fa7cda9b766418329df3ff7bf"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed42/test_metrics.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed42/test_metrics.json",
+      "sha256": "600ae49735c8ed987ba5d11e162462438b6d767fe84ac32a0224487bcf639192"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/best_validation.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/best_validation.json",
+      "sha256": "673c182f4e2b475b2d9d46b2b419a54a518769c92e87f64a79c43a0141551daf"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/config.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/config.json",
+      "sha256": "18f4e3d1e9003bc31de58b78ce4df00ea8fcf59b839c5f06386bf86440476b54"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/data_manifest.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/environment.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/history.csv": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/history.csv",
+      "sha256": "beb2b1d49452472a5a56265956972f9fe0db26aa346807c33330310a384b1259"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/summary.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/summary.json",
+      "sha256": "4ae800f72e978ea57e643468cc02c218ca951367509fb38ed6e3f5a8708782b3"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed43/test_metrics.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed43/test_metrics.json",
+      "sha256": "074901e67d5ca085a88b4d9ae5e42dc508964e4e4ce017043c6b789c344eeda3"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/best_validation.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/best_validation.json",
+      "sha256": "6d64d1dda2357b3af4b8e11bbebc95669e8641117877227b1b489d3c7c2b91e1"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/config.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/config.json",
+      "sha256": "b49958e1c22ebd6e0a4b8840344d156d88a523767dfde2084a2825b123844468"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/data_manifest.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/environment.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/history.csv": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/history.csv",
+      "sha256": "a7a56f91e898dd2a578e7440bc1cc3fe6f0d7c9debf8268e5785cc000c4a8efc"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/summary.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/summary.json",
+      "sha256": "13de6636624b863cf63cd25506550c38eb86bc4d2f3717a2e700470944c248e5"
+    },
+    "configs/h3/inverse_sqrt_1.0_seed44/test_metrics.json": {
+      "source": "experiments/h3/runs/inverse_sqrt_1.0_seed44/test_metrics.json",
+      "sha256": "8f1324d4328942eac758cb680f44c323410bee812841c57f15d95e4498fbe436"
+    },
+    "configs/h3/uniform_0.01_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/best_validation.json",
+      "sha256": "fd1204b468759a388999c2d7dc04ccd08c63818649aa1c6c38b7783d570a7626"
+    },
+    "configs/h3/uniform_0.01_seed42/config.json": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/config.json",
+      "sha256": "0c57542fa4b18fcc82e18677e206487cb248878c15f7a87eaa8be0a9b5109160"
+    },
+    "configs/h3/uniform_0.01_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/uniform_0.01_seed42/environment.json": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/uniform_0.01_seed42/history.csv": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/history.csv",
+      "sha256": "363dddae8c0b9519fa7ee0253dd5282c32512a2b37582cc7c2b67c523c57c204"
+    },
+    "configs/h3/uniform_0.01_seed42/summary.json": {
+      "source": "experiments/h3/runs/uniform_0.01_seed42/summary.json",
+      "sha256": "8b2e0d29586fe6bf81da91b06640d90e78a122d9eb7542804c16610d03724a27"
+    },
+    "configs/h3/uniform_0.1_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/best_validation.json",
+      "sha256": "5d929a373e2842dff1b4641a3ea543910909215f81df93786a8247a37769a083"
+    },
+    "configs/h3/uniform_0.1_seed42/config.json": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/config.json",
+      "sha256": "f997190ef566a32947b945f667e53f888716cb62724a6f7b92889bb83684971d"
+    },
+    "configs/h3/uniform_0.1_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/uniform_0.1_seed42/environment.json": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/uniform_0.1_seed42/history.csv": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/history.csv",
+      "sha256": "f9dce5b3cf718feb9db7eb9f7b394669d08135affbb2bb54fa796c6f54b4444f"
+    },
+    "configs/h3/uniform_0.1_seed42/summary.json": {
+      "source": "experiments/h3/runs/uniform_0.1_seed42/summary.json",
+      "sha256": "b38ef5ddc3146e30ad5e3d0800ca86cb1050ab417ea297af7519367588b0795f"
+    },
+    "configs/h3/uniform_1.0_seed42/best_validation.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/best_validation.json",
+      "sha256": "7af6cd651c9ad59e292c98b82654a422b479d66000444bd328091ba2ea908917"
+    },
+    "configs/h3/uniform_1.0_seed42/config.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/config.json",
+      "sha256": "6f02a93370b55d8e1a1c934764a527e1318bca4410b7711345de151bb9edd56b"
+    },
+    "configs/h3/uniform_1.0_seed42/data_manifest.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/uniform_1.0_seed42/environment.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/uniform_1.0_seed42/history.csv": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/history.csv",
+      "sha256": "db4f029a84cb80589667217ebc90e38aac3d8ce9e9be0f773e36fe6124f43d99"
+    },
+    "configs/h3/uniform_1.0_seed42/summary.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/summary.json",
+      "sha256": "c93ab73ee668cef4a21c4ddc8bf368c46520e7d451f562742b8b3b30d058a525"
+    },
+    "configs/h3/uniform_1.0_seed42/test_metrics.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed42/test_metrics.json",
+      "sha256": "1c51deee2e54fd5753f8a31bc16490562c2420f560fed8a34e0c1e1a877de467"
+    },
+    "configs/h3/uniform_1.0_seed43/best_validation.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/best_validation.json",
+      "sha256": "adff5a8a18ab6e6ca813a435636887ecc43934a7e86d0e83de2b53e3c028a26c"
+    },
+    "configs/h3/uniform_1.0_seed43/config.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/config.json",
+      "sha256": "c1103110227632640a281f1596975308b26e27ba11615920325aa17705b67939"
+    },
+    "configs/h3/uniform_1.0_seed43/data_manifest.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/uniform_1.0_seed43/environment.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/uniform_1.0_seed43/history.csv": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/history.csv",
+      "sha256": "d591bfc5ee75c7ab23d3ee3abf0f3d71d9c8ce1cb5180ca9aab90b3a9f374073"
+    },
+    "configs/h3/uniform_1.0_seed43/summary.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/summary.json",
+      "sha256": "a2b6b01c0caaab9bf30a3480bcd5684f72171a1d1b197edb93670882a3312895"
+    },
+    "configs/h3/uniform_1.0_seed43/test_metrics.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed43/test_metrics.json",
+      "sha256": "82aa8dddd76dff44836123aab1ec0f6ef898c1d31cc3c979f5e1e0ecc9ef3994"
+    },
+    "configs/h3/uniform_1.0_seed44/best_validation.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/best_validation.json",
+      "sha256": "2f7b18c3ee0a6448a4f8447c6356464f81581e8f1ecb22c8e5920f964c3166cb"
+    },
+    "configs/h3/uniform_1.0_seed44/config.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/config.json",
+      "sha256": "9f1523cbc64c25d5d6c84d8312e6e3bc9bc8c2c865506829682cfb46fdd67797"
+    },
+    "configs/h3/uniform_1.0_seed44/data_manifest.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h3/uniform_1.0_seed44/environment.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h3/uniform_1.0_seed44/history.csv": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/history.csv",
+      "sha256": "6853e76b2a8fdf4971135f7715e1fe73f28b2f3c58f7e49b69ec350eba5f1eb6"
+    },
+    "configs/h3/uniform_1.0_seed44/summary.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/summary.json",
+      "sha256": "c50f579cfec108f61676f593113cedfe8f8297c4867b752b73b1e5828640dcb8"
+    },
+    "configs/h3/uniform_1.0_seed44/test_metrics.json": {
+      "source": "experiments/h3/runs/uniform_1.0_seed44/test_metrics.json",
+      "sha256": "362b47600efe422a07596af06598b78d4f0da28070807994cdb26cf87b31f65a"
+    },
+    "reproducibility/original/h3/status.py": {
+      "source": "experiments/h3/status.py",
+      "sha256": "9b98032675298c8a222c74d4dbc8c70e6ddf5a91e4221e44a25a1122a1f84864"
+    },
+    "reproducibility/original/h456/README.md": {
+      "source": "experiments/h456/README.md",
+      "sha256": "1e8de85305455c26601cb5f4bfb402fe4108ed4fe748063c94b13b451ca2b3be"
+    },
+    "reproducibility/original/h456/RESULTS_COMPLETE.json": {
+      "source": "experiments/h456/RESULTS_COMPLETE.json",
+      "sha256": "0d13110da4533c69c7ee35db5543474bdb52b11da5eba0177edb2da58dad6e32"
+    },
+    "reproducibility/original/h456/analyze_h456.py": {
+      "source": "experiments/h456/analyze_h456.py",
+      "sha256": "b40d070fc806fead88b8aa0dcc2c1a5a31c9509ba0999905844b0c672021cfdc"
+    },
+    "reproducibility/original/h456/dcn_project.py": {
+      "source": "experiments/h456/dcn_project.py",
+      "sha256": "bb383c5884f29f95538f522cacbef5a375f2174e353d7003bb00726cc26293fd"
+    },
+    "reproducibility/original/h456/execute_full.py": {
+      "source": "experiments/h456/execute_full.py",
+      "sha256": "f9d80537fd4cc4db384b2e7ef28983d7ba90757ae8d765a65a0dc9d70d8580a8"
+    },
+    "reproducibility/original/h456/gate_diagnostics.py": {
+      "source": "experiments/h456/gate_diagnostics.py",
+      "sha256": "1d7a148563cc8d55e2a9a7f4603fe9589a68f65a3df8fcc2b8958337c45f4cea"
+    },
+    "reproducibility/original/h456/launch_intent.json": {
+      "source": "experiments/h456/launch_intent.json",
+      "sha256": "55da54ff41cf5819bb57a4b87271430dfd5276a4a24b235489de2a5b2916876b"
+    },
+    "reproducibility/original/h456/launch_manifest.json": {
+      "source": "experiments/h456/launch_manifest.json",
+      "sha256": "635e1cd0d70d0847640ee790461bec57dcab06ad1755d3320677ada146f83aae"
+    },
+    "configs/h456/crossdrop_0.05_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/best_validation.json",
+      "sha256": "26feec6285b3c23c721b7dc2d209444b17ed7e3411b82a1ea4e38804617f4115"
+    },
+    "configs/h456/crossdrop_0.05_seed42/config.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/config.json",
+      "sha256": "d01b88ee3fd0f36805500ce577546c33dd8b0f91f60c3dc3e76050704febec1a"
+    },
+    "configs/h456/crossdrop_0.05_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/crossdrop_0.05_seed42/environment.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/crossdrop_0.05_seed42/history.csv": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/history.csv",
+      "sha256": "66a3dfa5e7fd662b762c59aef2e353cf2dba49e7977b85e16ee0d4ce7de2c474"
+    },
+    "configs/h456/crossdrop_0.05_seed42/summary.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/summary.json",
+      "sha256": "1d7233905b1fc97b181f18538917a942f033e4c5943fb85a4adfb92765a83618"
+    },
+    "configs/h456/crossdrop_0.05_seed42/test_metrics.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed42/test_metrics.json",
+      "sha256": "6a2d761204f5250ba928aad0b1a0d6b6499a09982f4c27cd0851a516d169c504"
+    },
+    "configs/h456/crossdrop_0.05_seed43/best_validation.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/best_validation.json",
+      "sha256": "52b6c51b7d685bcf0207168120e633cd7904f27f68d9951deb1b9ef90435acae"
+    },
+    "configs/h456/crossdrop_0.05_seed43/config.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/config.json",
+      "sha256": "96b517fd0398c78c620bde4b843941dc261fdd7ecb8c96a8877946fdbf824ffd"
+    },
+    "configs/h456/crossdrop_0.05_seed43/data_manifest.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/crossdrop_0.05_seed43/environment.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/crossdrop_0.05_seed43/history.csv": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/history.csv",
+      "sha256": "9b57ebc95ccdf9998d4323cc46d59a42aafac2601d345deea02ebbd38ca42944"
+    },
+    "configs/h456/crossdrop_0.05_seed43/summary.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/summary.json",
+      "sha256": "c7f51829ce4d08063d969dc6faa02b81b585b0608443252f0474c57986d9660d"
+    },
+    "configs/h456/crossdrop_0.05_seed43/test_metrics.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed43/test_metrics.json",
+      "sha256": "475acd22f3cdbb890a593b68c342520dee62e0ec85e9a6c1189191c02ba9049c"
+    },
+    "configs/h456/crossdrop_0.05_seed44/best_validation.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/best_validation.json",
+      "sha256": "abbe68c39811e258615b718d736f5ccd3a2882c35bb95b50b1826b622d405528"
+    },
+    "configs/h456/crossdrop_0.05_seed44/config.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/config.json",
+      "sha256": "da90c7c8488920cc0a7cd773bd376ea4640235a62090571800d13366766a293c"
+    },
+    "configs/h456/crossdrop_0.05_seed44/data_manifest.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/crossdrop_0.05_seed44/environment.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/crossdrop_0.05_seed44/history.csv": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/history.csv",
+      "sha256": "37c5ba91b4f977d22f504dfb878c3ceb9c6e05a76c020088a175555ae805aeb3"
+    },
+    "configs/h456/crossdrop_0.05_seed44/summary.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/summary.json",
+      "sha256": "8e56c0061e08d8172df1229b143187269b0cda552bfc7d994a165be089c993e2"
+    },
+    "configs/h456/crossdrop_0.05_seed44/test_metrics.json": {
+      "source": "experiments/h456/runs/crossdrop_0.05_seed44/test_metrics.json",
+      "sha256": "bc9910e2df4a71d098bca19cfe4dd44b2dc9663b38ec1c2bbd1dcc83b375f1ca"
+    },
+    "configs/h456/crossdrop_0.1_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/best_validation.json",
+      "sha256": "845bd69a046c259766a9d2dea547c9bb7691d8ea9074531f9b94228c006c11a8"
+    },
+    "configs/h456/crossdrop_0.1_seed42/config.json": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/config.json",
+      "sha256": "d21454d6fd3145248aac3762150bdc1b5c788313cfc495309924882180f30edc"
+    },
+    "configs/h456/crossdrop_0.1_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/crossdrop_0.1_seed42/environment.json": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/crossdrop_0.1_seed42/history.csv": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/history.csv",
+      "sha256": "160c3c9074c5d38726f1b1fcf6572b46ea2732d1db486f77815bd1cbb044e217"
+    },
+    "configs/h456/crossdrop_0.1_seed42/summary.json": {
+      "source": "experiments/h456/runs/crossdrop_0.1_seed42/summary.json",
+      "sha256": "0221937382fe2c222b531345127428b1ec0580bec6b36db2cbbbf2e1b7b16ff2"
+    },
+    "configs/h456/frozen_configs.json": {
+      "source": "experiments/h456/runs/frozen_configs.json",
+      "sha256": "6924c410cf35910d8bacfa5f0fb590a2b6992ff949faec4a6bd5f6aad005e835"
+    },
+    "configs/h456/frozen_names.json": {
+      "source": "experiments/h456/runs/frozen_names.json",
+      "sha256": "c13a1afc6e2894bc10d35c06617c97898223b09b739ac7bb2949d662002e131d"
+    },
+    "configs/h456/gate_constant_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/best_validation.json",
+      "sha256": "add6be026c6d7afa6118032446e5b52fda442752b1e2675d8e817cf20b014074"
+    },
+    "configs/h456/gate_constant_seed42/config.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/config.json",
+      "sha256": "451b804a551ee5745a9e2ce2ce124ad0d77620ccbd36dbbf0deaa7d43ddc5f35"
+    },
+    "configs/h456/gate_constant_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_constant_seed42/environment.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_constant_seed42/history.csv": {
+      "source": "experiments/h456/runs/gate_constant_seed42/history.csv",
+      "sha256": "070bbf10f36fc6143d479f48d6718dbb85b1b8d84b4c994c41d927ec45d77692"
+    },
+    "configs/h456/gate_constant_seed42/summary.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/summary.json",
+      "sha256": "0920096c0708bf99bde499cfa5655093ee6b6ebe5c98e0725ecba895f9c8534b"
+    },
+    "configs/h456/gate_constant_seed42/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_constant_seed42/test_metrics.json",
+      "sha256": "fd82c96e8f0a97ab41f8f71403b3cc918e6754eea39a11cbf5965e3611d6003d"
+    },
+    "configs/h456/gate_constant_seed43/best_validation.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/best_validation.json",
+      "sha256": "518cf1b47ddb828a09a460865e560cd87066c520fdc16c346f68ae55f10025e1"
+    },
+    "configs/h456/gate_constant_seed43/config.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/config.json",
+      "sha256": "0e722da9367de62eebe759955499760ee0407c7f5dbacdc7efcab74aee8116b7"
+    },
+    "configs/h456/gate_constant_seed43/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_constant_seed43/environment.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_constant_seed43/history.csv": {
+      "source": "experiments/h456/runs/gate_constant_seed43/history.csv",
+      "sha256": "7681cfd78cea7bd5773a1fe66700d11d6660c64cc40ba3d15037cf0e52ac89cf"
+    },
+    "configs/h456/gate_constant_seed43/summary.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/summary.json",
+      "sha256": "e12d470611333dbff5c9f50d8dbcd8d7e408f661d5e5751f679bd5fb3831e8df"
+    },
+    "configs/h456/gate_constant_seed43/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_constant_seed43/test_metrics.json",
+      "sha256": "9409aae12895092ef79d0b85e3efc2cf38479f8673cfae0dc5bd697b7080b121"
+    },
+    "configs/h456/gate_constant_seed44/best_validation.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/best_validation.json",
+      "sha256": "6929878bb0b452bfb3136832c0960729717d5fa6f4f08ceacf4854a1a28200d7"
+    },
+    "configs/h456/gate_constant_seed44/config.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/config.json",
+      "sha256": "1b045733e27e8439d6e677f254749a32d56199473380ee8e0068e54a9075543e"
+    },
+    "configs/h456/gate_constant_seed44/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_constant_seed44/environment.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_constant_seed44/history.csv": {
+      "source": "experiments/h456/runs/gate_constant_seed44/history.csv",
+      "sha256": "ced6aee46eb7218b505a9918e72852b031b91f001afc8dac77f1fb190c5ca85b"
+    },
+    "configs/h456/gate_constant_seed44/summary.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/summary.json",
+      "sha256": "a347236c5d10409659f413353d78f387931ccd100509a687f9ade14bc22d915a"
+    },
+    "configs/h456/gate_constant_seed44/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_constant_seed44/test_metrics.json",
+      "sha256": "a1bcbee1283758afcc53c65aecab6c720056ccd1421aa7e76fc3466bc62c41ff"
+    },
+    "configs/h456/gate_input_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/best_validation.json",
+      "sha256": "b2f7a156e8fbd3bb5415de652fcd67afe2885615267c249f69efe84de20db0a7"
+    },
+    "configs/h456/gate_input_seed42/config.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/config.json",
+      "sha256": "b4260659434a7c5309afda90832052c43314c8193a8bfa1a96a535afd123953d"
+    },
+    "configs/h456/gate_input_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_input_seed42/environment.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_input_seed42/history.csv": {
+      "source": "experiments/h456/runs/gate_input_seed42/history.csv",
+      "sha256": "19ca8381985abf18b013ea4d0ef1b573b1344f4ec8b19c584d48c0177929533a"
+    },
+    "configs/h456/gate_input_seed42/summary.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/summary.json",
+      "sha256": "f9daa1806c21855d080d8508496fda91cbd7c071ccff84014ac284008f07b668"
+    },
+    "configs/h456/gate_input_seed42/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_input_seed42/test_metrics.json",
+      "sha256": "70e2766afa569427fe467a4a774ad2c72d17814d410465bb536363e2b522bb27"
+    },
+    "configs/h456/gate_input_seed43/best_validation.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/best_validation.json",
+      "sha256": "c7a5bad59f8f9d80ac581285b95b278fc3b8509630bed4d82ad38e15bdcdfd3f"
+    },
+    "configs/h456/gate_input_seed43/config.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/config.json",
+      "sha256": "b2817200578d8b36816f1dd3ea94c30be4ab31d23f38269a8d407b257f4cb47d"
+    },
+    "configs/h456/gate_input_seed43/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_input_seed43/environment.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_input_seed43/history.csv": {
+      "source": "experiments/h456/runs/gate_input_seed43/history.csv",
+      "sha256": "81027e5bba0efc1f90db1a1e452061bc2a5a2087566973056d3581716d4f776b"
+    },
+    "configs/h456/gate_input_seed43/summary.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/summary.json",
+      "sha256": "8d37858f7856ffe49ad26e550d93d0ee34561748626add12fe2a77430ce18fb3"
+    },
+    "configs/h456/gate_input_seed43/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_input_seed43/test_metrics.json",
+      "sha256": "c47d080c228ee7b4fcc2d25b832e90eb41b83e253e6cf8cd2e2ea1891b758b7c"
+    },
+    "configs/h456/gate_input_seed44/best_validation.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/best_validation.json",
+      "sha256": "4bae35a10d69bdeb9b8ffdef14e1edc569a25bf18488b48968c03c854c893763"
+    },
+    "configs/h456/gate_input_seed44/config.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/config.json",
+      "sha256": "63dc4e0aff7951cfffd6865987f0670386a272876b2e0c652588ef399885784e"
+    },
+    "configs/h456/gate_input_seed44/data_manifest.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/gate_input_seed44/environment.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/gate_input_seed44/history.csv": {
+      "source": "experiments/h456/runs/gate_input_seed44/history.csv",
+      "sha256": "1d58d55c67fe9c8dfbd38650c3d95c3e1a80893c353c27296616fd959f1d7f3d"
+    },
+    "configs/h456/gate_input_seed44/summary.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/summary.json",
+      "sha256": "37d196499bcfbf81799f3562376c235d311b87d3312a7a5623aa0c86db1a1ed6"
+    },
+    "configs/h456/gate_input_seed44/test_metrics.json": {
+      "source": "experiments/h456/runs/gate_input_seed44/test_metrics.json",
+      "sha256": "412317106d3e7f7a25c8c8f1836143f9225b9aea41abec2176310aa503da8ff7"
+    },
+    "configs/h456/norm_both_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/best_validation.json",
+      "sha256": "535d0b64a33bcfd87499b422128d3ab0a98eb2ad93358585a5c0e52a2e9f7739"
+    },
+    "configs/h456/norm_both_seed42/config.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/config.json",
+      "sha256": "bff87b024dc27bd2e1dc4bab5f2ad1ddaa8494b7f31db415b60bc8f99bad3b16"
+    },
+    "configs/h456/norm_both_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_both_seed42/environment.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_both_seed42/history.csv": {
+      "source": "experiments/h456/runs/norm_both_seed42/history.csv",
+      "sha256": "feca7e3e622e3be1d4162fb9e514c62a66100eb48f99f78ca9e9db2434e90b98"
+    },
+    "configs/h456/norm_both_seed42/summary.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/summary.json",
+      "sha256": "924e81e25859b25cb7687a085f484089ff48041ac74846ef9b521cfa8692aedb"
+    },
+    "configs/h456/norm_both_seed42/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_both_seed42/test_metrics.json",
+      "sha256": "e10edfcd16861a3638c8f7c0c0a896e826980abd2dbd8affb5b0289fdeb35e1d"
+    },
+    "configs/h456/norm_both_seed43/best_validation.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/best_validation.json",
+      "sha256": "ef5377cf2baeeeb0783282c75b25180d5d511043063f5406e7af088a7e0cffc5"
+    },
+    "configs/h456/norm_both_seed43/config.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/config.json",
+      "sha256": "68971a7d923f0edcbeb1401ccb20482c93cdc284e01351b205114b6d4d8ee32d"
+    },
+    "configs/h456/norm_both_seed43/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_both_seed43/environment.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_both_seed43/history.csv": {
+      "source": "experiments/h456/runs/norm_both_seed43/history.csv",
+      "sha256": "66ae9dbeb73f74c84fa2c65942a1a73674556e21ade1a1eded17dd682778eef3"
+    },
+    "configs/h456/norm_both_seed43/summary.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/summary.json",
+      "sha256": "b5ca2673beb4937e886040b0d531da9f005886645f01cf65b79d076d5a05c489"
+    },
+    "configs/h456/norm_both_seed43/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_both_seed43/test_metrics.json",
+      "sha256": "5b7b111d9a7c1548d5c0e0ad6a487f6da2838961e501e2c5e6f1f2a90e768e89"
+    },
+    "configs/h456/norm_both_seed44/best_validation.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/best_validation.json",
+      "sha256": "387b737ef53589d724be5168baa82b1fb7b4905bcc0abe423eead5bf765fefc6"
+    },
+    "configs/h456/norm_both_seed44/config.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/config.json",
+      "sha256": "de7bb741c5edcb39a7a6abafc65227f1f9af2a9c480a0f11cc7f4c9558e481ca"
+    },
+    "configs/h456/norm_both_seed44/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_both_seed44/environment.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_both_seed44/history.csv": {
+      "source": "experiments/h456/runs/norm_both_seed44/history.csv",
+      "sha256": "63a7a4bedb7c893159451c05572ef3239ef0e5596f0f9c39d441843aab212647"
+    },
+    "configs/h456/norm_both_seed44/summary.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/summary.json",
+      "sha256": "b5bb3368dbe8636f2a3ceddaba458258edfac3b0167835b2e72d11bcd9460b36"
+    },
+    "configs/h456/norm_both_seed44/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_both_seed44/test_metrics.json",
+      "sha256": "16c5a8053b26c17225bfdab0ed13352d02f992164421ae72874d811dd872f1aa"
+    },
+    "configs/h456/norm_cross_seed42/best_validation.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/best_validation.json",
+      "sha256": "03722247ff7c75a5678857fd4984fc00a8cf954e6f453951b5d72fd28bb459a1"
+    },
+    "configs/h456/norm_cross_seed42/config.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/config.json",
+      "sha256": "0d8140b7d854dbb3c956bcf241d600fb217cf57bb83faeb67554b3b91f8b1c8f"
+    },
+    "configs/h456/norm_cross_seed42/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_cross_seed42/environment.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_cross_seed42/history.csv": {
+      "source": "experiments/h456/runs/norm_cross_seed42/history.csv",
+      "sha256": "2b83341453ac3baf70b744bbe99bae190204fbe94857df16239571a42b5c8140"
+    },
+    "configs/h456/norm_cross_seed42/summary.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/summary.json",
+      "sha256": "f670607fe987f82acd1fcb33a2eb5ba67c43fd157fae825a4b5df16ff97e45e9"
+    },
+    "configs/h456/norm_cross_seed42/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_cross_seed42/test_metrics.json",
+      "sha256": "7a1673414c6852c1b0844c1934d39414ef2a871fd3d0b016487d3d4a3faa88c6"
+    },
+    "configs/h456/norm_cross_seed43/best_validation.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/best_validation.json",
+      "sha256": "cc5133c645a77cc5e5723410e14a2c0163b21443ac3478a02bd7bb6576be6a98"
+    },
+    "configs/h456/norm_cross_seed43/config.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/config.json",
+      "sha256": "a35f7d81fb94c80635a6c9aa1c4ea0b030f8292c79032314a03106961f8930f0"
+    },
+    "configs/h456/norm_cross_seed43/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_cross_seed43/environment.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_cross_seed43/history.csv": {
+      "source": "experiments/h456/runs/norm_cross_seed43/history.csv",
+      "sha256": "77989443ba1460ffb91703a1973b2aeb77da38bef2f13bf3ab7af6e354f48165"
+    },
+    "configs/h456/norm_cross_seed43/summary.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/summary.json",
+      "sha256": "2e9282f4906daf619a5efdd030c7e27cf642739a89fa393578192e7ef4548770"
+    },
+    "configs/h456/norm_cross_seed43/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_cross_seed43/test_metrics.json",
+      "sha256": "9c4daf640ce0d2d9787702510942b173c2f0e8a745c9d1823a8ccb52d0967eae"
+    },
+    "configs/h456/norm_cross_seed44/best_validation.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/best_validation.json",
+      "sha256": "bd9af727d3b116f3ae6bbf3f701ff640606d577bf6158e6786c69b62bb8209c2"
+    },
+    "configs/h456/norm_cross_seed44/config.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/config.json",
+      "sha256": "18d2ab36c724a26df249dbb247b811f2c47b60a68a89c2cffca3ff7aab234914"
+    },
+    "configs/h456/norm_cross_seed44/data_manifest.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/h456/norm_cross_seed44/environment.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/h456/norm_cross_seed44/history.csv": {
+      "source": "experiments/h456/runs/norm_cross_seed44/history.csv",
+      "sha256": "46e69aa06954b2f468a91d50d0b56049cdc919e3f46fdad478598a215e30b991"
+    },
+    "configs/h456/norm_cross_seed44/summary.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/summary.json",
+      "sha256": "df5116c24907348e1f6c39a68e6db4c6fe36202eef3d4062bbb8561019b465a1"
+    },
+    "configs/h456/norm_cross_seed44/test_metrics.json": {
+      "source": "experiments/h456/runs/norm_cross_seed44/test_metrics.json",
+      "sha256": "2e003b3ef36eae5def9c7dcfae1e5092f72fa70b4775541556892179f14934ef"
+    },
+    "reproducibility/original/h456/status.py": {
+      "source": "experiments/h456/status.py",
+      "sha256": "91a984166450cc6c5a825b2e4ae390bd5f11a631fd8cf0ae538e526add4dc3dd"
+    },
+    "reproducibility/original/main/RESULTS_COMPLETE.json": {
+      "source": "experiments/main/RESULTS_COMPLETE.json",
+      "sha256": "c32e60facce2b580dc3d83c57001bc12a6d80bb3f9271456a83c5fc563d60f5c"
+    },
+    "reproducibility/original/main/TRAINING_COMPLETE.json": {
+      "source": "experiments/main/TRAINING_COMPLETE.json",
+      "sha256": "bd964a34b48f1064e451f22406499c2b5917c098ca71cdd2bd0517f9904a8fdc"
+    },
+    "reproducibility/original/main/analyze_full.py": {
+      "source": "experiments/main/analyze_full.py",
+      "sha256": "ba308ca213d295c9ac009138f9addd82c4c4573e10efe96867a63260d2dc5773"
+    },
+    "reproducibility/original/main/dcn_project.py": {
+      "source": "experiments/main/dcn_project.py",
+      "sha256": "4efaa4234c5e4dcb9f8f45673be93429f9c0d1d29428b27ff16e3aba2ab64e65"
+    },
+    "reproducibility/original/main/execute_full.py": {
+      "source": "experiments/main/execute_full.py",
+      "sha256": "43fd6bf9b9d08bbccc623022fcae4f42a2507ec9cf4862a043aa5203c5e5ee0b"
+    },
+    "reproducibility/original/main/launch_intent.json": {
+      "source": "experiments/main/launch_intent.json",
+      "sha256": "a0255202ea4edf223eb2286c5798f48083702409440bca8ebbba36d4bee69d69"
+    },
+    "reproducibility/original/main/launch_manifest.json": {
+      "source": "experiments/main/launch_manifest.json",
+      "sha256": "36031ba500ea0e02d1d2e18a1e34a6236d6faa28eeb15ce6c8e0144d4e60fbf2"
+    },
+    "configs/main/dcn_v1_seed42/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/best_validation.json",
+      "sha256": "ea0f5a95cc8a166f73aaaeb8973bc74c3b851d735a3f0239c2d165332ca0154c"
+    },
+    "configs/main/dcn_v1_seed42/config.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/config.json",
+      "sha256": "c565ca0bc7d1bfa1aab940e8c1d234d2ef628dbff4826b147e5898f5e82fe2ac"
+    },
+    "configs/main/dcn_v1_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v1_seed42/environment.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v1_seed42/history.csv": {
+      "source": "experiments/main/runs/dcn_v1_seed42/history.csv",
+      "sha256": "d0fbd002512acd82aa7fde21a832bbbc3d3d20fc37f2cb69f135b94887df4462"
+    },
+    "configs/main/dcn_v1_seed42/summary.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/summary.json",
+      "sha256": "3ec2fd162db29f05b62e92460f9ad391b67119873faef4909b40a1b4020a4b68"
+    },
+    "configs/main/dcn_v1_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v1_seed42/test_metrics.json",
+      "sha256": "c4ec23d8a3459c3093647f45e96679597b353cb0939f4a28018eff4afdbc3abd"
+    },
+    "configs/main/dcn_v1_seed43/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/best_validation.json",
+      "sha256": "ed5411b6461ed6a83789c417e0e45d789089a3f6e3bfd74ba6c37f640d85841b"
+    },
+    "configs/main/dcn_v1_seed43/config.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/config.json",
+      "sha256": "266485583c8bebef71d24a69237993d7e98b3e673a5e62a4022dbdb05917bedb"
+    },
+    "configs/main/dcn_v1_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v1_seed43/environment.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v1_seed43/history.csv": {
+      "source": "experiments/main/runs/dcn_v1_seed43/history.csv",
+      "sha256": "81ffad1ee5452ea68b2eed6df24cf9587007f6f7de80ceac724614938d0d70e4"
+    },
+    "configs/main/dcn_v1_seed43/summary.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/summary.json",
+      "sha256": "4460c65508581cb7d593785d72798367487314049736f7654860a5631ba3e664"
+    },
+    "configs/main/dcn_v1_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v1_seed43/test_metrics.json",
+      "sha256": "fee20bbbc9b4da807a37fc6357905c93f6b7e2787f3085cd11224ddb56884038"
+    },
+    "configs/main/dcn_v1_seed44/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/best_validation.json",
+      "sha256": "ef3023721aca6b7c9f12add792b7a02b828e7452b808b34183b1f5633a62bdfb"
+    },
+    "configs/main/dcn_v1_seed44/config.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/config.json",
+      "sha256": "1892fb4d7a92c2eb6be14165b1e8e10702b5c2c4f8aecd2499da71acb8319234"
+    },
+    "configs/main/dcn_v1_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v1_seed44/environment.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v1_seed44/history.csv": {
+      "source": "experiments/main/runs/dcn_v1_seed44/history.csv",
+      "sha256": "9ce6327ac0776b9149f0b9ed7f8aa23194862261dd8c7fa9de3bf607468d329e"
+    },
+    "configs/main/dcn_v1_seed44/summary.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/summary.json",
+      "sha256": "fcfd143e40de4aa551ccd5906964427164832750d8335e7ef4aa1c8ab6157502"
+    },
+    "configs/main/dcn_v1_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v1_seed44/test_metrics.json",
+      "sha256": "38475501fb37975ec998d6b21b2efa40fed87dc885a4bd7af5f6157d7f3dbd0e"
+    },
+    "configs/main/dcn_v2_seed42/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/best_validation.json",
+      "sha256": "6f8eb02d7de0890c3a24f54f34c6be1880119bfad9ae2624519a42da406a36dc"
+    },
+    "configs/main/dcn_v2_seed42/config.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/config.json",
+      "sha256": "d40db64c5a5c2a25dea4250a0f2059d7e445e031c58b172a11dda2a3fa10a89c"
+    },
+    "configs/main/dcn_v2_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v2_seed42/environment.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v2_seed42/history.csv": {
+      "source": "experiments/main/runs/dcn_v2_seed42/history.csv",
+      "sha256": "c67d625fb3f1fb4942d4d3271d9aef41d2a2293439e123c6ed5fde77010a2e7b"
+    },
+    "configs/main/dcn_v2_seed42/summary.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/summary.json",
+      "sha256": "b72d651baf44dd9ead5aefa3bafd7c256478cf9d586253fdbc31e25e661b8e22"
+    },
+    "configs/main/dcn_v2_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v2_seed42/test_metrics.json",
+      "sha256": "a1589574b17eea47bb5c0790a4cb0b59101e9d4e565f988eb55f975d2db896b9"
+    },
+    "configs/main/dcn_v2_seed43/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/best_validation.json",
+      "sha256": "e978aea4d944d92a57ba466b6c6c388c295c77bc77803ffb51505096327c5e2a"
+    },
+    "configs/main/dcn_v2_seed43/config.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/config.json",
+      "sha256": "c4e21d99e6ad043d31292ec417934c6c8e6bf73303222a744027f3cbe247d045"
+    },
+    "configs/main/dcn_v2_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v2_seed43/environment.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v2_seed43/history.csv": {
+      "source": "experiments/main/runs/dcn_v2_seed43/history.csv",
+      "sha256": "9a7bf6a62c0259d7752fe5a26b2f5464e9e0b34cd9360b9f8b4d3c417467ca89"
+    },
+    "configs/main/dcn_v2_seed43/summary.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/summary.json",
+      "sha256": "b4b8b61d935ff000a4f84f3fc19f8334cff8818033f2914bfea73766c89c8e32"
+    },
+    "configs/main/dcn_v2_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v2_seed43/test_metrics.json",
+      "sha256": "e4d9dd64c2c1dcec25a6bbf7a2b9073371d46569a4532968f0aa14a12ee6d6cb"
+    },
+    "configs/main/dcn_v2_seed44/best_validation.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/best_validation.json",
+      "sha256": "b6cba423d0e28b4faa7695fc0bb39725bf19871f5b336494eef3f6ff3a83c68c"
+    },
+    "configs/main/dcn_v2_seed44/config.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/config.json",
+      "sha256": "8f34c7b53e2cc70e5d0b02e623fa468cace414c2026c93cb37497e5244028165"
+    },
+    "configs/main/dcn_v2_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/dcn_v2_seed44/environment.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/dcn_v2_seed44/history.csv": {
+      "source": "experiments/main/runs/dcn_v2_seed44/history.csv",
+      "sha256": "cb0193fb4c1344b5467f100c6ebcbddc87a3e385708a147547cfdfeaa00d156d"
+    },
+    "configs/main/dcn_v2_seed44/summary.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/summary.json",
+      "sha256": "dc6e447dafa850a12a3b8b26122f845eca762d17b5fa82d37d8332b8bc88f780"
+    },
+    "configs/main/dcn_v2_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/dcn_v2_seed44/test_metrics.json",
+      "sha256": "4c91b6607cb8e2ea8727441001727f1921867aab3a13c1e4687b78f1bb05c75d"
+    },
+    "configs/main/element_0.05_seed42/best_validation.json": {
+      "source": "experiments/main/runs/element_0.05_seed42/best_validation.json",
+      "sha256": "6433999aedf97b3bf36268aad2d2d0ea508ba52ca1683b7e8b0345aafeef5aa1"
+    },
+    "configs/main/element_0.05_seed42/config.json": {
+      "source": "experiments/main/runs/element_0.05_seed42/config.json",
+      "sha256": "f8319e25d8b11303c09e30e4bffa7fb39af6d3c10eb70364ccabc3f8495f0a9f"
+    },
+    "configs/main/element_0.05_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/element_0.05_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/element_0.05_seed42/environment.json": {
+      "source": "experiments/main/runs/element_0.05_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/element_0.05_seed42/history.csv": {
+      "source": "experiments/main/runs/element_0.05_seed42/history.csv",
+      "sha256": "12de3eeaba7bbbdd8f8bfa47db45f161808667383a6ee6efa5ec8f5c243c7d83"
+    },
+    "configs/main/element_0.05_seed42/summary.json": {
+      "source": "experiments/main/runs/element_0.05_seed42/summary.json",
+      "sha256": "193bcae279108b91d411fec1891a53819d900ea886edf89a759b00025437f528"
+    },
+    "configs/main/element_0.1_seed42/best_validation.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/best_validation.json",
+      "sha256": "b3bb01783486b41f6ac293ddb112471e549cda6e72789597b60d66d44aa4047b"
+    },
+    "configs/main/element_0.1_seed42/config.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/config.json",
+      "sha256": "29375e1c58160283fa3197660318576f3491948c3f76368a9be913f5496bb1db"
+    },
+    "configs/main/element_0.1_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/element_0.1_seed42/environment.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/element_0.1_seed42/history.csv": {
+      "source": "experiments/main/runs/element_0.1_seed42/history.csv",
+      "sha256": "86d86dc09bc84d9a80a621ed9d535481232be74935c179777a47a69ddaefd781"
+    },
+    "configs/main/element_0.1_seed42/summary.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/summary.json",
+      "sha256": "102173544d2f882a2debfb2b2f4cf1cd66cef50ea008c4a977745115d013ef41"
+    },
+    "configs/main/element_0.1_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/element_0.1_seed42/test_metrics.json",
+      "sha256": "cb72c79f784bc4a47ffed95964920a167d9f698dfd26b88587e2bc7295faf21e"
+    },
+    "configs/main/element_0.1_seed43/best_validation.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/best_validation.json",
+      "sha256": "fbfef63c1cb654bb158ab06b15088271110442667f25e97a2f3cfd1b73345d77"
+    },
+    "configs/main/element_0.1_seed43/config.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/config.json",
+      "sha256": "7b8c7e8b9022606d81f01a426944f58a6e6ead42cc53e79ef675c926f0fe854b"
+    },
+    "configs/main/element_0.1_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/element_0.1_seed43/environment.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/element_0.1_seed43/history.csv": {
+      "source": "experiments/main/runs/element_0.1_seed43/history.csv",
+      "sha256": "6c0cc4393c6eb386121825fdefbaf70c773a665a07d2ff92218025576ba44656"
+    },
+    "configs/main/element_0.1_seed43/summary.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/summary.json",
+      "sha256": "eb266a3a60ff758b7e5a762ae50a78de0b4302531ba46058db3f0d04a19a649f"
+    },
+    "configs/main/element_0.1_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/element_0.1_seed43/test_metrics.json",
+      "sha256": "658e79040dd33178f64ba277ca3b25e3812e340f12d690cf0ffdfb934e830688"
+    },
+    "configs/main/element_0.1_seed44/best_validation.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/best_validation.json",
+      "sha256": "762755a3a5a805d9fbc1f62866a5ad63cc7afdaf1d3b075d4d0bb49dc3000665"
+    },
+    "configs/main/element_0.1_seed44/config.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/config.json",
+      "sha256": "b14d149e2e47b0ac4e701995ae40128c1035a9b980438139f276b3e94f590986"
+    },
+    "configs/main/element_0.1_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/element_0.1_seed44/environment.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/element_0.1_seed44/history.csv": {
+      "source": "experiments/main/runs/element_0.1_seed44/history.csv",
+      "sha256": "b97c5dc2e6ec5ffbc51ed45261bbb80b07723cb595bcace1a308aecc95d93751"
+    },
+    "configs/main/element_0.1_seed44/summary.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/summary.json",
+      "sha256": "7f7fa13ee5c93509f896f2ab41fdc72e1700885cf03d6bcabb85d482850d984e"
+    },
+    "configs/main/element_0.1_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/element_0.1_seed44/test_metrics.json",
+      "sha256": "33fd75d3399a4f51091cd0a8c411dc62c4808f940b64094e666435ad10f51355"
+    },
+    "configs/main/field_0.05_seed42/best_validation.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/best_validation.json",
+      "sha256": "a4e87753bdfc7b983baf9988b11c54721bf0d3a614aad59c97ea0e23990a2923"
+    },
+    "configs/main/field_0.05_seed42/config.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/config.json",
+      "sha256": "2e5a22d83e7649d80a12e560d9ec6de02373736bdd145fa383c1a371085728a5"
+    },
+    "configs/main/field_0.05_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/field_0.05_seed42/environment.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/field_0.05_seed42/history.csv": {
+      "source": "experiments/main/runs/field_0.05_seed42/history.csv",
+      "sha256": "9a4fbbac7a1ab21d445887597858a7a90d61a3e20861bb59748d5d838548962a"
+    },
+    "configs/main/field_0.05_seed42/summary.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/summary.json",
+      "sha256": "5809203bff374753efe2dde72dad1cc9ca5eebc99c7706a5c0644e9a01aa2701"
+    },
+    "configs/main/field_0.05_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/field_0.05_seed42/test_metrics.json",
+      "sha256": "769cdd037608ad12148696d97cade0a44cf98a2bd2558a69c9dbf9aa50266bb7"
+    },
+    "configs/main/field_0.05_seed43/best_validation.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/best_validation.json",
+      "sha256": "16aeb8c5265a803d615c8d1526d8bea9adcf11d75e35ff02725d023e59376377"
+    },
+    "configs/main/field_0.05_seed43/config.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/config.json",
+      "sha256": "7602b5ee815213683e4613bcc974c2eb0da5c5824670581ceec9377fb2296868"
+    },
+    "configs/main/field_0.05_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/field_0.05_seed43/environment.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/field_0.05_seed43/history.csv": {
+      "source": "experiments/main/runs/field_0.05_seed43/history.csv",
+      "sha256": "257afe9cf236ef29cfdf4b2c2b0694c37fd21ed3fdc4ce6d322f86ced3031cd5"
+    },
+    "configs/main/field_0.05_seed43/summary.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/summary.json",
+      "sha256": "062ff522ec1721693f5b8e4158a7aa34ec298fca37ceb68951c5ef63ab0877ed"
+    },
+    "configs/main/field_0.05_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/field_0.05_seed43/test_metrics.json",
+      "sha256": "87d22793e3ccee9fb4c84039c798910db4708cc72c1378e43c18fad894a4f27d"
+    },
+    "configs/main/field_0.05_seed44/best_validation.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/best_validation.json",
+      "sha256": "6f40214a6a4aa6326f6ed9a6f4782ce35993043cd421a49c94e4fbee1b3c9117"
+    },
+    "configs/main/field_0.05_seed44/config.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/config.json",
+      "sha256": "f9237f754597110702543f9ebb031dc12dd60d5b2caac5769279410474921c40"
+    },
+    "configs/main/field_0.05_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/field_0.05_seed44/environment.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/field_0.05_seed44/history.csv": {
+      "source": "experiments/main/runs/field_0.05_seed44/history.csv",
+      "sha256": "d5f60e4c604615bbd2e4b957075a27a37cf9daae9258d7b6477c1c5b4b845db7"
+    },
+    "configs/main/field_0.05_seed44/summary.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/summary.json",
+      "sha256": "d88a37d814ef2228f08dfda5cdc404ab472464642284b816d1572e532ecc1aab"
+    },
+    "configs/main/field_0.05_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/field_0.05_seed44/test_metrics.json",
+      "sha256": "d715511fbbc52c725a78303190a30b70458b4e5e81c915d13ced2d7e6bd36a34"
+    },
+    "configs/main/field_0.1_seed42/best_validation.json": {
+      "source": "experiments/main/runs/field_0.1_seed42/best_validation.json",
+      "sha256": "e506ca355b2c902677a0d1291c5a19f0fa5f546f0f4e67fec5d06d7b3f58ad17"
+    },
+    "configs/main/field_0.1_seed42/config.json": {
+      "source": "experiments/main/runs/field_0.1_seed42/config.json",
+      "sha256": "98bc13213198351574b9196d93c9a593aa8893df934efe1a3897002b17972f23"
+    },
+    "configs/main/field_0.1_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/field_0.1_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/field_0.1_seed42/environment.json": {
+      "source": "experiments/main/runs/field_0.1_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/field_0.1_seed42/history.csv": {
+      "source": "experiments/main/runs/field_0.1_seed42/history.csv",
+      "sha256": "b6b37a4b2464094ca008e6648cdd3cc77cfcc3616388bb8c5458c43211cf78a9"
+    },
+    "configs/main/field_0.1_seed42/summary.json": {
+      "source": "experiments/main/runs/field_0.1_seed42/summary.json",
+      "sha256": "4bccb04169ce2595768d260e13a02134ff4920cd0362eae52d0d10884eb629d0"
+    },
+    "configs/main/frozen_configs.json": {
+      "source": "experiments/main/runs/frozen_configs.json",
+      "sha256": "c4a34f9741f000b64296632d033e95049e22676c70e0254f0b6d296ae1cfe6ae"
+    },
+    "configs/main/frozen_names.json": {
+      "source": "experiments/main/runs/frozen_names.json",
+      "sha256": "2d9994151b889ad2f602185d48b8393c9c524e7d47c1e9179462ea6bd4cc3be6"
+    },
+    "configs/main/linear_seed42/best_validation.json": {
+      "source": "experiments/main/runs/linear_seed42/best_validation.json",
+      "sha256": "6d6dfeefb240fceb3191dada68665831c1dbf8570a53d3fa1d3c22069711703f"
+    },
+    "configs/main/linear_seed42/config.json": {
+      "source": "experiments/main/runs/linear_seed42/config.json",
+      "sha256": "98476e5c5fd97985afdc43b67ddbad02fc75332b9c9b90f757a1f3a9bc0b03d9"
+    },
+    "configs/main/linear_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/linear_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/linear_seed42/environment.json": {
+      "source": "experiments/main/runs/linear_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/linear_seed42/history.csv": {
+      "source": "experiments/main/runs/linear_seed42/history.csv",
+      "sha256": "02b673579a6d0a6c41af49b2ca1393f214d78200c3fa07c4bce75647c07bb552"
+    },
+    "configs/main/linear_seed42/summary.json": {
+      "source": "experiments/main/runs/linear_seed42/summary.json",
+      "sha256": "049db74af7d7d931b46225951540e1c4a333228d6a46f6461d6b77aaf3f728d2"
+    },
+    "configs/main/linear_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/linear_seed42/test_metrics.json",
+      "sha256": "a041fde2fc1d7722469d6cfa9483ed2086f268f8aa87ddfc9b7c39562dc6a1a7"
+    },
+    "configs/main/linear_seed43/best_validation.json": {
+      "source": "experiments/main/runs/linear_seed43/best_validation.json",
+      "sha256": "ac8564a0d592db3efb8d6d3865c08abb4aa59f2f6d6305c37fe1b69b5f91f824"
+    },
+    "configs/main/linear_seed43/config.json": {
+      "source": "experiments/main/runs/linear_seed43/config.json",
+      "sha256": "c7520310b32b054f0239699ca59d8998f54c4f72ba7dc335023cb87884077d08"
+    },
+    "configs/main/linear_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/linear_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/linear_seed43/environment.json": {
+      "source": "experiments/main/runs/linear_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/linear_seed43/history.csv": {
+      "source": "experiments/main/runs/linear_seed43/history.csv",
+      "sha256": "5f7e1da5896c5ec29b293be0e7912c759f068b3fae803e9a068f33d34ca2db92"
+    },
+    "configs/main/linear_seed43/summary.json": {
+      "source": "experiments/main/runs/linear_seed43/summary.json",
+      "sha256": "f4e8b2c2615cddfd1be59e788e3e6ec1b9fe15a1863ae121c367fc0ca9e2c756"
+    },
+    "configs/main/linear_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/linear_seed43/test_metrics.json",
+      "sha256": "247cdbfe35e54ea33f8eee70f16f77565c4ef7a0c371d1c5e288ac6e60617ad1"
+    },
+    "configs/main/linear_seed44/best_validation.json": {
+      "source": "experiments/main/runs/linear_seed44/best_validation.json",
+      "sha256": "a7e452f7f19640b7e26917533e586a356d487bf37aa925de5f0a1bfa57ff3006"
+    },
+    "configs/main/linear_seed44/config.json": {
+      "source": "experiments/main/runs/linear_seed44/config.json",
+      "sha256": "5965ab186a894d1e0258a5dc7b0dd4fa2b8be87ffbfdb579602cb37db9e7c27c"
+    },
+    "configs/main/linear_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/linear_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/linear_seed44/environment.json": {
+      "source": "experiments/main/runs/linear_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/linear_seed44/history.csv": {
+      "source": "experiments/main/runs/linear_seed44/history.csv",
+      "sha256": "e978dd609d55b4782a643bea8401ed7a51dcc57c374450c6adfdcc52c4ae83fc"
+    },
+    "configs/main/linear_seed44/summary.json": {
+      "source": "experiments/main/runs/linear_seed44/summary.json",
+      "sha256": "7b7f7d3662a546e90be420a78fd646867caa4479a2af61051a47716089269040"
+    },
+    "configs/main/linear_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/linear_seed44/test_metrics.json",
+      "sha256": "88a2e90cb078b98f02c8bcd1aae1195d0f078ea9328c0189b18867a10cbd7c8b"
+    },
+    "configs/main/mlp_seed42/best_validation.json": {
+      "source": "experiments/main/runs/mlp_seed42/best_validation.json",
+      "sha256": "e9a04d9a8caec94f41006969eb1bbc3ab1d7799d6c5023013967b1755fa1b50e"
+    },
+    "configs/main/mlp_seed42/config.json": {
+      "source": "experiments/main/runs/mlp_seed42/config.json",
+      "sha256": "747e5f33b38346e5cb20cae76e8e0088f3b1670437beeec4057c18166f48cde9"
+    },
+    "configs/main/mlp_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/mlp_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/mlp_seed42/environment.json": {
+      "source": "experiments/main/runs/mlp_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/mlp_seed42/history.csv": {
+      "source": "experiments/main/runs/mlp_seed42/history.csv",
+      "sha256": "a33c03a75ed5ab03357c161ca36adb1191be5a53b0487626d9ef3980c9125160"
+    },
+    "configs/main/mlp_seed42/summary.json": {
+      "source": "experiments/main/runs/mlp_seed42/summary.json",
+      "sha256": "a7302fbb8401b4ef8acf0547b3b5b09e7c421ad70762e19bc055858ee5971057"
+    },
+    "configs/main/mlp_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/mlp_seed42/test_metrics.json",
+      "sha256": "9557b394bee995c6ffe0f8dde044b8cf75e0ae3782a212bd7d06ff4e40ff5b3d"
+    },
+    "configs/main/mlp_seed43/best_validation.json": {
+      "source": "experiments/main/runs/mlp_seed43/best_validation.json",
+      "sha256": "fcec64f496c139ae7878460367a82dff6e995d1f09e947730056345dc44af8e8"
+    },
+    "configs/main/mlp_seed43/config.json": {
+      "source": "experiments/main/runs/mlp_seed43/config.json",
+      "sha256": "f91673b76cc157cef8de4ae4e8985e6c3bc7e5e74fb5e85347be105dc1636452"
+    },
+    "configs/main/mlp_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/mlp_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/mlp_seed43/environment.json": {
+      "source": "experiments/main/runs/mlp_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/mlp_seed43/history.csv": {
+      "source": "experiments/main/runs/mlp_seed43/history.csv",
+      "sha256": "a957dfcd7aa4c17165a27f36da1cd5b4d6f91118c7d048609f27bfedafbff913"
+    },
+    "configs/main/mlp_seed43/summary.json": {
+      "source": "experiments/main/runs/mlp_seed43/summary.json",
+      "sha256": "d44a4df2c1305313069715df3bd1e89537b0732da9407690b766c588807f77b7"
+    },
+    "configs/main/mlp_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/mlp_seed43/test_metrics.json",
+      "sha256": "a7e123419b824ad516405a1a8bd8d945f3f68899d7d3bcb88bb39e9869780f3f"
+    },
+    "configs/main/mlp_seed44/best_validation.json": {
+      "source": "experiments/main/runs/mlp_seed44/best_validation.json",
+      "sha256": "22e472f8f32398785add4571175083b403f3add1b247e3abbca3f8a1f3a7fc87"
+    },
+    "configs/main/mlp_seed44/config.json": {
+      "source": "experiments/main/runs/mlp_seed44/config.json",
+      "sha256": "326f9a7a866881984f0882c6cd165e11dc1adfdf66581765919e8c78a6eb7fad"
+    },
+    "configs/main/mlp_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/mlp_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/mlp_seed44/environment.json": {
+      "source": "experiments/main/runs/mlp_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/mlp_seed44/history.csv": {
+      "source": "experiments/main/runs/mlp_seed44/history.csv",
+      "sha256": "baef8a430f21d0ec14fbb5eb92344ac8b8edd28c91413f03f50b90ec31a835dc"
+    },
+    "configs/main/mlp_seed44/summary.json": {
+      "source": "experiments/main/runs/mlp_seed44/summary.json",
+      "sha256": "db6f5ffa6ca9b769076153d16178a067140f5b235965d9c3174748efeb0f1b19"
+    },
+    "configs/main/mlp_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/mlp_seed44/test_metrics.json",
+      "sha256": "5c113c92238c3f9a31f79c726ba0b24e44ac00e553d0dd33c9de1c9d138b4559"
+    },
+    "configs/main/rank_16_48_seed42/best_validation.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/best_validation.json",
+      "sha256": "9c68b036e145f3d176e548f385a4531d0ec47f444f71255d72bf2359240e14cb"
+    },
+    "configs/main/rank_16_48_seed42/config.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/config.json",
+      "sha256": "e6ebb2efd5aa5fc8b3b4a1b713bf208b259821efefb99fc18b1d5db0ab236db4"
+    },
+    "configs/main/rank_16_48_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_16_48_seed42/environment.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_16_48_seed42/history.csv": {
+      "source": "experiments/main/runs/rank_16_48_seed42/history.csv",
+      "sha256": "a6bf54fc7fcac7c7ad5b5bb4581a05a0c67e371679c74991137401c36c5f897e"
+    },
+    "configs/main/rank_16_48_seed42/summary.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/summary.json",
+      "sha256": "bf15d4828da860e8bb6b5ddb67768e12cb096e5952b7edee79a50735f0288531"
+    },
+    "configs/main/rank_16_48_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/rank_16_48_seed42/test_metrics.json",
+      "sha256": "468218e3e5ce911b0fc45547785e63209b668a998da1828d1236137338a43919"
+    },
+    "configs/main/rank_16_48_seed43/best_validation.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/best_validation.json",
+      "sha256": "342d0e5f9043e745b246647ee2eed2ce4464be9f073b06b78b2d04609e1655d3"
+    },
+    "configs/main/rank_16_48_seed43/config.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/config.json",
+      "sha256": "671800b02c946081f7dd2734afc21bf4b2bbdcffccf0c636fe0afcb1cb1eafb5"
+    },
+    "configs/main/rank_16_48_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_16_48_seed43/environment.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_16_48_seed43/history.csv": {
+      "source": "experiments/main/runs/rank_16_48_seed43/history.csv",
+      "sha256": "567e1c0d0c4ca20eb4ca19f2b8480016cd5b836094c365f6c934a7966a86d674"
+    },
+    "configs/main/rank_16_48_seed43/summary.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/summary.json",
+      "sha256": "52060f3b809ffaa60063be03b2d0ddea4affd25f520cd75bc3b435589cf0c92f"
+    },
+    "configs/main/rank_16_48_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/rank_16_48_seed43/test_metrics.json",
+      "sha256": "8db66fb9d60c228ba21f8012dec9a7fc5590c07c12a241678b37e65a3bfb7dbb"
+    },
+    "configs/main/rank_16_48_seed44/best_validation.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/best_validation.json",
+      "sha256": "b95f71e84ff35798c0093059e71ff50c8e9f3c39842200324352e82e03322a37"
+    },
+    "configs/main/rank_16_48_seed44/config.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/config.json",
+      "sha256": "74cd4a94499eae6f3f6e24e9f0191f1bf8f01263c357897156cf61169df3afbf"
+    },
+    "configs/main/rank_16_48_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_16_48_seed44/environment.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_16_48_seed44/history.csv": {
+      "source": "experiments/main/runs/rank_16_48_seed44/history.csv",
+      "sha256": "40e4bab505063b978647fedb4b543bc9f3ec4ecbdebb25e970176be8ada812d1"
+    },
+    "configs/main/rank_16_48_seed44/summary.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/summary.json",
+      "sha256": "75a44d3889008a913f7a06e7db3cc8bcfcbc61d8f7136e1c4a940d2e34deeb3a"
+    },
+    "configs/main/rank_16_48_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/rank_16_48_seed44/test_metrics.json",
+      "sha256": "1efe810dc8cbaa5a75b15f4bc5ee8b61a7895793ae477c9380864c53d04face6"
+    },
+    "configs/main/rank_32_32_seed42/best_validation.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/best_validation.json",
+      "sha256": "752abfae7fa5b3b0f1861d69c866b6e775e12065905d2a117d4b1c648144e192"
+    },
+    "configs/main/rank_32_32_seed42/config.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/config.json",
+      "sha256": "add6429b035871265ba7e4115ef9537f6bd6af48be07c27cdca3407a07266ed5"
+    },
+    "configs/main/rank_32_32_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_32_32_seed42/environment.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_32_32_seed42/history.csv": {
+      "source": "experiments/main/runs/rank_32_32_seed42/history.csv",
+      "sha256": "65efb017d9fd2e99b94f866e4338e0b018125a3f306aa8519fd1c5dbd0459481"
+    },
+    "configs/main/rank_32_32_seed42/summary.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/summary.json",
+      "sha256": "4ef7eb09b85f626cf47d194df6d72c03a1839575125c75e8141e179d12c355a6"
+    },
+    "configs/main/rank_32_32_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/rank_32_32_seed42/test_metrics.json",
+      "sha256": "c3935e7944473f70dd9e30f271e42c5330036f7e5b200f8f374c336a11d0e7c9"
+    },
+    "configs/main/rank_32_32_seed43/best_validation.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/best_validation.json",
+      "sha256": "ee82cbdfbf05e806edbc459217b14619826ea204098e6aa4134cf75f704830a6"
+    },
+    "configs/main/rank_32_32_seed43/config.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/config.json",
+      "sha256": "e9cf6fb197ce77527d4bd43cd079423c6ec52cbbe743bd2ab5f6a14a3b6c5425"
+    },
+    "configs/main/rank_32_32_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_32_32_seed43/environment.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_32_32_seed43/history.csv": {
+      "source": "experiments/main/runs/rank_32_32_seed43/history.csv",
+      "sha256": "ce0a4acd67e87eefe3e90841a203c1e56e9556de3f8bed34ecb51c43c5845dd3"
+    },
+    "configs/main/rank_32_32_seed43/summary.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/summary.json",
+      "sha256": "9e62dc78c02183b9461fa15e557629e80bde5e04b8f9c53aac7c874b3e5c54fe"
+    },
+    "configs/main/rank_32_32_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/rank_32_32_seed43/test_metrics.json",
+      "sha256": "aa12ff1c634bad285ef1802c7b99602e6ed7217082a508467aa91a8a51a2da8a"
+    },
+    "configs/main/rank_32_32_seed44/best_validation.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/best_validation.json",
+      "sha256": "c8fdc290eaff7dd53f0864a1f2bb55967467a0a976b7a5ad02d9d5265b600023"
+    },
+    "configs/main/rank_32_32_seed44/config.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/config.json",
+      "sha256": "1bd9cc8043845d33f3196842eeba66577041b8567ac57a4df9f45329ce151159"
+    },
+    "configs/main/rank_32_32_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_32_32_seed44/environment.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_32_32_seed44/history.csv": {
+      "source": "experiments/main/runs/rank_32_32_seed44/history.csv",
+      "sha256": "390c2a146f48a258c61116f5f47d8f511a988816f26f5536de0821cb9092b67b"
+    },
+    "configs/main/rank_32_32_seed44/summary.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/summary.json",
+      "sha256": "4dc1ddad2f9d0cc36e0c4e6009999b8fff3293c64390aefe5fa76a9c6d498ec4"
+    },
+    "configs/main/rank_32_32_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/rank_32_32_seed44/test_metrics.json",
+      "sha256": "ddf7bec3177d4125388d0b5d9440378df476173ad56dfe72a56c692df9de72af"
+    },
+    "configs/main/rank_48_16_seed42/best_validation.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/best_validation.json",
+      "sha256": "7b05ee6d9ca260c1d4466e4a9326c04c7bb8ca79a2d26a8cf86773fd1791d5b0"
+    },
+    "configs/main/rank_48_16_seed42/config.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/config.json",
+      "sha256": "57582a175b9d98a41d12c2fa6c66b4da639712d05473729a5ac63cfe2a81234d"
+    },
+    "configs/main/rank_48_16_seed42/data_manifest.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_48_16_seed42/environment.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_48_16_seed42/history.csv": {
+      "source": "experiments/main/runs/rank_48_16_seed42/history.csv",
+      "sha256": "b3c1e1d30fd3c059027cb758401f9ffab4d9c3ebdcdd52c3cd88bc3102f62f6e"
+    },
+    "configs/main/rank_48_16_seed42/summary.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/summary.json",
+      "sha256": "2da05a293dcfe5ab78aaea6c6c5a37f3324c586afccdb8c1cff08156bbd056cd"
+    },
+    "configs/main/rank_48_16_seed42/test_metrics.json": {
+      "source": "experiments/main/runs/rank_48_16_seed42/test_metrics.json",
+      "sha256": "6040827e4cd9f53766790cc61974f58e810c42bca4044b88757e000094414db0"
+    },
+    "configs/main/rank_48_16_seed43/best_validation.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/best_validation.json",
+      "sha256": "0d28f8998a316da156f0f66f2b727dcc77f542f8f4d9af436960a07d391ab297"
+    },
+    "configs/main/rank_48_16_seed43/config.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/config.json",
+      "sha256": "7de1fc75fc16f83cf6090f7356517bf6466e7de6f1c56688c9015eabe1011430"
+    },
+    "configs/main/rank_48_16_seed43/data_manifest.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_48_16_seed43/environment.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_48_16_seed43/history.csv": {
+      "source": "experiments/main/runs/rank_48_16_seed43/history.csv",
+      "sha256": "eaf8927e43dc81a8dd449ad55e139e362b6ab72f779d279d5398e7ca90ab69ed"
+    },
+    "configs/main/rank_48_16_seed43/summary.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/summary.json",
+      "sha256": "d1b32635dd939d4c8c7d73a69493c36b33439891a8aa2e641f43d7234d6a94e5"
+    },
+    "configs/main/rank_48_16_seed43/test_metrics.json": {
+      "source": "experiments/main/runs/rank_48_16_seed43/test_metrics.json",
+      "sha256": "11307e1bdf90fa3614f908b2f6b6844800ffcac19eb6d39875feb8022e1d0489"
+    },
+    "configs/main/rank_48_16_seed44/best_validation.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/best_validation.json",
+      "sha256": "78e9984920d14db2570c0140372a12c06d40e8c437fba3899096623c731d034c"
+    },
+    "configs/main/rank_48_16_seed44/config.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/config.json",
+      "sha256": "d926878e7f978fcb0ccaaf4534858a436ec23485c6ce3206fc4b5b94b255909f"
+    },
+    "configs/main/rank_48_16_seed44/data_manifest.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "configs/main/rank_48_16_seed44/environment.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    "configs/main/rank_48_16_seed44/history.csv": {
+      "source": "experiments/main/runs/rank_48_16_seed44/history.csv",
+      "sha256": "0561483bf095c62ec350ad824c5bf1afb8b474322f9ab3ae8cb8c95e7239e683"
+    },
+    "configs/main/rank_48_16_seed44/summary.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/summary.json",
+      "sha256": "4e8ef3fae67d678bc993c34f61a7be2c18d9e063eeeaf08855cab577f51eaccf"
+    },
+    "configs/main/rank_48_16_seed44/test_metrics.json": {
+      "source": "experiments/main/runs/rank_48_16_seed44/test_metrics.json",
+      "sha256": "038edc1e8a3bf7cc428c077dba0a7d1e1c2505c5eb86d2d03bd420b879e877d1"
+    },
+    "reproducibility/original/main/status.py": {
+      "source": "experiments/main/status.py",
+      "sha256": "5475d2409cedd189b8406100f218c0cbb7b9333bd1a021dff93bd0356aa72ef3"
+    },
+    "figures/h456_paired_comparisons.png": {
+      "source": "figures/h456_paired_comparisons.png",
+      "sha256": "db5527f73cc4be1fff987f549c14e2d26be47d3111ff67a042dd13481b7d2f4d"
+    },
+    "figures/h456_test_logloss_comparison.png": {
+      "source": "figures/h456_test_logloss_comparison.png",
+      "sha256": "07100f89695cfa829fd424bcf0073f696560322b78632efb548d3ddec7487759"
+    },
+    "figures/main_auc_comparison.png": {
+      "source": "figures/main_auc_comparison.png",
+      "sha256": "e9ca6f5389e34cd50ce6b112d7f1e942f29f1712b339152cfc6d2814744288d7"
+    },
+    "figures/main_logloss_comparison.png": {
+      "source": "figures/main_logloss_comparison.png",
+      "sha256": "dd4b25da64a35572bdc5518882a1916d0919c7ef7e0003be3cfe19ff0b15fb48"
+    },
+    "reproducibility/handoff/manifest_sha256.json": {
+      "source": "manifest_sha256.json",
+      "sha256": "8ef0ab69f92c7fbe5f147dff0c196d4a6ceb092ff8012b33b822ff4dd6c1b11f"
+    },
+    "notebooks/original/h3.executed.html": {
+      "source": "notebooks/h3.executed.html",
+      "sha256": "eee813aca8e8be1fa59cdad001c510bf749ba44e81ef0de6f24f09885178bdad"
+    },
+    "notebooks/original/h3.executed.ipynb": {
+      "source": "notebooks/h3.executed.ipynb",
+      "sha256": "7f89b37c9c0c7407265c88547b0c2f8b80dc733ef76762ac9dfd2a7f3f2729fa"
+    },
+    "notebooks/original/h456.executed.html": {
+      "source": "notebooks/h456.executed.html",
+      "sha256": "d30eb34ebf3c6fc6b5e577e6bbad37b7c950f458031f54e33fadd99912812348"
+    },
+    "notebooks/original/h456.executed.ipynb": {
+      "source": "notebooks/h456.executed.ipynb",
+      "sha256": "a5c654a704d34d3e460a2d929d39a558c9093b96adf8c79650ca48b41e35fe5a"
+    },
+    "notebooks/original/main.executed.html": {
+      "source": "notebooks/main.executed.html",
+      "sha256": "54a7c4d0f2296b26df0c50cb231fee446c509ce379ace98f1151943d429ccdbe"
+    },
+    "notebooks/original/main.executed.ipynb": {
+      "source": "notebooks/main.executed.ipynb",
+      "sha256": "5c8479d31e422b84d48c6578efdc1b5c177c207a757bca7cca983a5a288be477"
+    },
+    "notebooks/original/pilot.executed.ipynb": {
+      "source": "notebooks/pilot.executed.ipynb",
+      "sha256": "8661ebdc11c4c21dd423cb73059fe3b1b0fc29f9ea1436b63aa0a89a9f18ff39"
+    },
+    "reproducibility/handoff/requirements.txt": {
+      "source": "requirements.txt",
+      "sha256": "0d2d1f4d367adfc89409663fd0c03abd9a3dacc5d9e6977538bd2a14df50bfb0"
+    },
+    "results/all_per_seed.csv": {
+      "source": "results/all_per_seed.csv",
+      "sha256": "ab63adbb65293a8d4f210ef781e56c15c1ef86fc96961e9d5e34d8e6eb8cd5ec"
+    },
+    "results/all_summary.csv": {
+      "source": "results/all_summary.csv",
+      "sha256": "5b347c0ef53aa79ef927d8b3d4faf0bf729f4b6eb6abe01f00453eff73a1cf24"
+    },
+    "results/all_training_runs.csv": {
+      "source": "results/all_training_runs.csv",
+      "sha256": "181b31400cf0ccd4b1e9e11f3627d314aba69b70a6e9481b33d2b6d7f26a6d1e"
+    },
+    "results/data_protocol.json": {
+      "source": "results/data_protocol.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    "results/h3_paired_bootstrap.csv": {
+      "source": "results/h3_paired_bootstrap.csv",
+      "sha256": "d18614037bd58540145915fc5323067416d270a543cf9ad785c2d7756ffb8002"
+    },
+    "results/h456_paired_bootstrap.csv": {
+      "source": "results/h456_paired_bootstrap.csv",
+      "sha256": "c4bbd400a80a9aeaeffffa30dcb10ed7c6d7d18b1a2d051a997a7e27434a21f5"
+    },
+    "results/hypotheses.json": {
+      "source": "results/hypotheses.json",
+      "sha256": "1198bde115c755b5f142e0ff8c82b7e16ed484b7dd501d8001eea30ecaeb9e40"
+    },
+    "results/main_paired_bootstrap.csv": {
+      "source": "results/main_paired_bootstrap.csv",
+      "sha256": "c8695d41fe99a1b93c131877cf965b228d3428dcdea1587b9bdbae6e24a8ab8e"
+    },
+    "reproducibility/handoff/hypotheses_and_results.html": {
+      "source": "report/hypotheses_and_results.html",
+      "sha256": "72943ff73010ccc5a5c389570e403d11651675c944c58712a6b099c9300bf4ab"
+    }
+  },
+  "derived_files": {
+    "report/hypotheses_and_results.html": {
+      "source": "report/hypotheses_and_results.html",
+      "source_sha256": "72943ff73010ccc5a5c389570e403d11651675c944c58712a6b099c9300bf4ab",
+      "sha256": "9e2c90e0d88adba6d2a0bf78df7723a507b3757f869d176fa0f7e4b0e2629465",
+      "change": "Only navigation links adapted to the repository layout; scientific content preserved."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "change": "GPU-resident tensors; matched exact DataLoader batch order for four epochs, six cases",
+  "scientific_config_changed": false,
+  "completed_runs_preserved": 4,
+  "equivalence_guard": "first-epoch validation LogLoss must match original within 1e-6"
+}

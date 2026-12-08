@@ -1,0 +1,10 @@
+{
+  "name": "dcn_v2",
+  "seed": 42,
+  "best_valid_logloss": 0.3090002238750458,
+  "epochs": 10,
+  "train_seconds": 160.68560029380023,
+  "parameters": 491149,
+  "peak_vram_mb": 25.69384765625,
+  "run": "runs/dcn_v2_seed42"
+}

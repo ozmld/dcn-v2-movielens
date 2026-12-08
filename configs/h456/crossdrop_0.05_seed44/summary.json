@@ -1,0 +1,10 @@
+{
+  "name": "crossdrop_0.05",
+  "seed": 44,
+  "best_valid_logloss": 0.309257447719574,
+  "epochs": 9,
+  "train_seconds": 123.32900304719806,
+  "parameters": 491149,
+  "peak_vram_mb": 64.12548828125,
+  "run": "runs/crossdrop_0.05_seed44"
+}

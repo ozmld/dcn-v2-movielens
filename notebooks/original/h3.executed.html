@@ -1,0 +1,1017 @@
+<!doctype html><meta charset="utf-8"><style>body{max-width:1200px;margin:40px auto;font:15px system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse}td,th{padding:5px;border:1px solid #ddd}</style><div class="cell border-box-sizing text_cell rendered" id="cell-id=h3-0"><div class="prompt input_prompt">
+</div><div class="inner_cell">
+<div class="text_cell_render border-box-sizing rendered_html">
+<h1 id="H3:-train-frequency-dependent-ID-embedding-regularization">H3: train-frequency-dependent ID embedding regularization<a class="anchor-link" href="#H3:-train-frequency-dependent-ID-embedding-regularization">¶</a></h1><p>Exploratory extension after previous test was inspected. Same split and architecture as original DCN V2, no dropout. Global Adam weight_decay remains 1e-5 for both controls. Additional explicit ID-only penalty: lambda/2 * sum over user/item fields of mean_entity(w_i * mean_dimension(e_i^2)). Uniform weights=1 vs inverse-sqrt train counts normalized to mean 1; unknown row excluded. Coefficients [0.01,0.1,1.0], selection on validation seed42, then seeds43/44, then test. Same penalty normalization and search budget for both methods. No new baseline training; use completed original three seeds. Hypothesis concerns better generalization, particularly rare users/items; it need not hold.</p>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-1">
+<div class="input">
+<div class="prompt input_prompt">In [1]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">replace</span><span class="p">,</span><span class="n">asdict</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dcn_project</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_threads</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">set_num_interop_threads</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span>
+<span class="n">DEVICE</span><span class="o">=</span><span class="s1">'cuda'</span>
+<span class="n">data</span><span class="o">=</span><span class="n">prepare_data</span><span class="p">(</span><span class="s1">'data'</span><span class="p">,</span><span class="n">split_seed</span><span class="o">=</span><span class="mi">2026</span><span class="p">)</span>
+<span class="n">BASE</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s1">'/workspace-SR004.nfs3/averbukh/runs/dcn_v2_full_H1fgUF3T/runs'</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">data</span><span class="p">[</span><span class="s1">'manifest'</span><span class="p">]</span><span class="o">==</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">BASE</span><span class="o">/</span><span class="s1">'dcn_v2_seed42/data_manifest.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="n">configs</span><span class="o">=</span><span class="p">[</span><span class="n">replace</span><span class="p">(</span><span class="n">Config</span><span class="p">(),</span><span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">coef</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span><span class="n">frequency_mode</span><span class="o">=</span><span class="n">mode</span><span class="p">,</span><span class="n">frequency_l2</span><span class="o">=</span><span class="n">coef</span><span class="p">)</span> <span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'uniform'</span><span class="p">,</span><span class="s1">'inverse_sqrt'</span><span class="p">]</span> <span class="k">for</span> <span class="n">coef</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">.01</span><span class="p">,</span><span class="mf">.1</span><span class="p">,</span><span class="mf">1.0</span><span class="p">]]</span>
+<span class="n">registry</span><span class="o">=</span><span class="p">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">:</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">configs</span><span class="p">}</span>
+<span class="n">RUNS</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s1">'runs'</span><span class="p">);</span><span class="n">RUNS</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">write_json</span><span class="p">(</span><span class="s1">'launch_manifest.json'</span><span class="p">,</span><span class="nb">dict</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s1">'10 new trainings, matched uniform/inverse-sqrt penalty'</span><span class="p">,</span><span class="n">exploratory_after_test</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">configs</span><span class="o">=</span><span class="p">[</span><span class="n">asdict</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">configs</span><span class="p">],</span><span class="n">baseline</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">BASE</span><span class="p">),</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">[</span><span class="s1">'manifest'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-2">
+<div class="input">
+<div class="prompt input_prompt">In [2]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'uniform_0.01'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'uniform_0.01', 'seed': 42, 'best_valid_logloss': 0.30895599722862244, 'epochs': 10, 'train_seconds': 191.36230084113777, 'parameters': 491149, 'peak_vram_mb': 25.69384765625, 'run': 'runs/uniform_0.01_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-3">
+<div class="input">
+<div class="prompt input_prompt">In [3]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'uniform_0.1'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'uniform_0.1', 'seed': 42, 'best_valid_logloss': 0.30897215008735657, 'epochs': 10, 'train_seconds': 191.4437537714839, 'parameters': 491149, 'peak_vram_mb': 25.69384765625, 'run': 'runs/uniform_0.1_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-4">
+<div class="input">
+<div class="prompt input_prompt">In [4]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'uniform_1.0'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'uniform_1.0', 'seed': 42, 'best_valid_logloss': 0.30870744585990906, 'epochs': 10, 'train_seconds': 188.61067388765514, 'parameters': 491149, 'peak_vram_mb': 25.69384765625, 'run': 'runs/uniform_1.0_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-5">
+<div class="input">
+<div class="prompt input_prompt">In [5]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'inverse_sqrt_0.01'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'inverse_sqrt_0.01', 'seed': 42, 'best_valid_logloss': 0.3088618516921997, 'epochs': 10, 'train_seconds': 188.53582863137126, 'parameters': 491149, 'peak_vram_mb': 25.69384765625, 'run': 'runs/inverse_sqrt_0.01_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-6">
+<div class="input">
+<div class="prompt input_prompt">In [6]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'inverse_sqrt_0.1'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=1: val_loss=0.34134 auc=0.8743573035824042
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=2: val_loss=0.33045 auc=0.8831877856477425
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=3: val_loss=0.32138 auc=0.8902918268786443
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=4: val_loss=0.31344 auc=0.8967872610493424
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=5: val_loss=0.31059 auc=0.8988494404426703
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=6: val_loss=0.30915 auc=0.9006224652642252
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=7: val_loss=0.30889 auc=0.9009754378871317
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=8: val_loss=0.31041 auc=0.9006548714929388
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=9: val_loss=0.31358 auc=0.9000367284818213
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_0.1 seed=42 epoch=10: val_loss=0.31486 auc=0.9002254741584214
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'inverse_sqrt_0.1', 'seed': 42, 'best_valid_logloss': 0.30888718366622925, 'epochs': 10, 'train_seconds': 1242.4081118460745, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/inverse_sqrt_0.1_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-7">
+<div class="input">
+<div class="prompt input_prompt">In [7]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span><span class="o">=</span><span class="n">registry</span><span class="p">[</span><span class="s1">'inverse_sqrt_1.0'</span><span class="p">]</span>
+<span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+<span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=1: val_loss=0.34245 auc=0.8735283592404981
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=2: val_loss=0.33128 auc=0.8826091782890036
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=3: val_loss=0.32146 auc=0.8902429403928327
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=4: val_loss=0.31369 auc=0.8965212114864682
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=5: val_loss=0.31076 auc=0.898572994959491
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=6: val_loss=0.30895 auc=0.9005381109092923
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=7: val_loss=0.30829 auc=0.9010856313347922
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=8: val_loss=0.30937 auc=0.9009686728301505
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=9: val_loss=0.31171 auc=0.90062376055311
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=42 epoch=10: val_loss=0.31250 auc=0.9009120695594457
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'inverse_sqrt_1.0', 'seed': 42, 'best_valid_logloss': 0.30828794836997986, 'epochs': 10, 'train_seconds': 526.0214758217335, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/inverse_sqrt_1.0_seed42'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-8">
+<div class="input">
+<div class="prompt input_prompt">In [8]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">screen</span><span class="o">=</span><span class="n">validation_table</span><span class="p">(</span><span class="n">RUNS</span><span class="p">)</span>
+<span class="n">names</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'uniform'</span><span class="p">,</span><span class="s1">'inverse_sqrt'</span><span class="p">]:</span>
+    <span class="n">rows</span><span class="o">=</span><span class="n">screen</span><span class="p">[</span><span class="n">screen</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">mode</span><span class="o">+</span><span class="s1">'_'</span><span class="p">)]</span>
+    <span class="n">names</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'best_valid_logloss'</span><span class="p">)</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'name'</span><span class="p">])</span>
+<span class="n">write_json</span><span class="p">(</span><span class="n">RUNS</span><span class="o">/</span><span class="s1">'frozen_names.json'</span><span class="p">,</span><span class="n">names</span><span class="p">)</span>
+<span class="n">write_json</span><span class="p">(</span><span class="n">RUNS</span><span class="o">/</span><span class="s1">'frozen_configs.json'</span><span class="p">,{</span><span class="n">n</span><span class="p">:</span><span class="n">asdict</span><span class="p">(</span><span class="n">registry</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">screen</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'best_valid_logloss'</span><span class="p">));</span><span class="nb">print</span><span class="p">(</span><span class="s1">'Frozen'</span><span class="p">,</span><span class="n">names</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_html rendered_html output_subarea"><div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>name</th>
+<th>seed</th>
+<th>best_valid_logloss</th>
+<th>epochs</th>
+<th>train_seconds</th>
+<th>parameters</th>
+<th>peak_vram_mb</th>
+<th>run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>5</th>
+<td>inverse_sqrt_1.0</td>
+<td>42</td>
+<td>0.308288</td>
+<td>10</td>
+<td>526.021476</td>
+<td>491149</td>
+<td>64.125488</td>
+<td>runs/inverse_sqrt_1.0_seed42</td>
+</tr>
+<tr>
+<th>2</th>
+<td>uniform_1.0</td>
+<td>42</td>
+<td>0.308707</td>
+<td>10</td>
+<td>188.610674</td>
+<td>491149</td>
+<td>25.693848</td>
+<td>runs/uniform_1.0_seed42</td>
+</tr>
+<tr>
+<th>3</th>
+<td>inverse_sqrt_0.01</td>
+<td>42</td>
+<td>0.308862</td>
+<td>10</td>
+<td>188.535829</td>
+<td>491149</td>
+<td>25.693848</td>
+<td>runs/inverse_sqrt_0.01_seed42</td>
+</tr>
+<tr>
+<th>4</th>
+<td>inverse_sqrt_0.1</td>
+<td>42</td>
+<td>0.308887</td>
+<td>10</td>
+<td>1242.408112</td>
+<td>491149</td>
+<td>64.125488</td>
+<td>runs/inverse_sqrt_0.1_seed42</td>
+</tr>
+<tr>
+<th>0</th>
+<td>uniform_0.01</td>
+<td>42</td>
+<td>0.308956</td>
+<td>10</td>
+<td>191.362301</td>
+<td>491149</td>
+<td>25.693848</td>
+<td>runs/uniform_0.01_seed42</td>
+</tr>
+<tr>
+<th>1</th>
+<td>uniform_0.1</td>
+<td>42</td>
+<td>0.308972</td>
+<td>10</td>
+<td>191.443754</td>
+<td>491149</td>
+<td>25.693848</td>
+<td>runs/uniform_0.1_seed42</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>Frozen ['uniform_1.0', 'inverse_sqrt_1.0']
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-9">
+<div class="input">
+<div class="prompt input_prompt">In [9]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+    <span class="n">c</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">registry</span><span class="p">[</span><span class="n">name</span><span class="p">],</span><span class="n">seed</span><span class="o">=</span><span class="mi">43</span><span class="p">)</span>
+    <span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=1: val_loss=0.34200 auc=0.8739170835437644
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=2: val_loss=0.33095 auc=0.8830259214833436
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=3: val_loss=0.32103 auc=0.890903805531003
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=4: val_loss=0.31325 auc=0.8968995558738224
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=5: val_loss=0.31010 auc=0.899201773423331
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=6: val_loss=0.30968 auc=0.8998758950003407
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=7: val_loss=0.30987 auc=0.9004537656235153
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=8: val_loss=0.30931 auc=0.9008819215506046
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=9: val_loss=0.31068 auc=0.9012500572690536
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=10: val_loss=0.31306 auc=0.9004582153782885
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=43 epoch=11: val_loss=0.31723 auc=0.8991464979837771
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'uniform_1.0', 'seed': 43, 'best_valid_logloss': 0.3093072474002838, 'epochs': 11, 'train_seconds': 175.20023304782808, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/uniform_1.0_seed43'}
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=1: val_loss=0.34183 auc=0.874040135454355
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=2: val_loss=0.33078 auc=0.8831966739542136
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=3: val_loss=0.32093 auc=0.891012364396644
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=4: val_loss=0.31329 auc=0.8968174821449122
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=5: val_loss=0.31024 auc=0.8990257106948162
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=6: val_loss=0.30954 auc=0.8998787832598232
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=7: val_loss=0.30950 auc=0.9006548842964531
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=8: val_loss=0.30936 auc=0.9008282310794515
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=9: val_loss=0.31049 auc=0.9013510481906575
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=10: val_loss=0.31297 auc=0.9005276851141197
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=43 epoch=11: val_loss=0.31713 auc=0.8991292884598316
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'inverse_sqrt_1.0', 'seed': 43, 'best_valid_logloss': 0.30936408042907715, 'epochs': 11, 'train_seconds': 174.66412945091724, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/inverse_sqrt_1.0_seed43'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-10">
+<div class="input">
+<div class="prompt input_prompt">In [10]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
+    <span class="n">c</span><span class="o">=</span><span class="n">replace</span><span class="p">(</span><span class="n">registry</span><span class="p">[</span><span class="n">name</span><span class="p">],</span><span class="n">seed</span><span class="o">=</span><span class="mi">44</span><span class="p">)</span>
+    <span class="n">folder</span><span class="o">=</span><span class="n">RUNS</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">train_run</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">c</span><span class="p">,</span><span class="n">RUNS</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=1: val_loss=0.34291 auc=0.8727530493543688
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=2: val_loss=0.33090 auc=0.8829446543758476
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=3: val_loss=0.31969 auc=0.8916813939092358
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=4: val_loss=0.31384 auc=0.8960929605999796
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=5: val_loss=0.31065 auc=0.8989344749843119
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=6: val_loss=0.30892 auc=0.9003716433479457
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=7: val_loss=0.30898 auc=0.9008082458602557
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=8: val_loss=0.30940 auc=0.9010820308798151
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>uniform_1.0 seed=44 epoch=9: val_loss=0.30939 auc=0.9014429779583444
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'uniform_1.0', 'seed': 44, 'best_valid_logloss': 0.30891677737236023, 'epochs': 9, 'train_seconds': 174.58703842572868, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/uniform_1.0_seed44'}
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=1: val_loss=0.34262 auc=0.8729758385091007
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=2: val_loss=0.33080 auc=0.883032374988138
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=3: val_loss=0.31982 auc=0.8915922318346029
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=4: val_loss=0.31371 auc=0.8962315906533747
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=5: val_loss=0.31044 auc=0.8991070711612721
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=6: val_loss=0.30881 auc=0.9005180435342112
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=7: val_loss=0.30899 auc=0.9008502520574554
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=8: val_loss=0.30978 auc=0.9009326629455813
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>inverse_sqrt_1.0 seed=44 epoch=9: val_loss=0.31032 auc=0.9011013449814586
+</pre>
+</div>
+</div>
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_subarea output_stream output_stdout output_text">
+<pre>{'name': 'inverse_sqrt_1.0', 'seed': 44, 'best_valid_logloss': 0.3088109493255615, 'epochs': 9, 'train_seconds': 178.07288991473615, 'parameters': 491149, 'peak_vram_mb': 64.12548828125, 'run': 'runs/inverse_sqrt_1.0_seed44'}
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="cell border-box-sizing code_cell rendered" id="cell-id=h3-11">
+<div class="input">
+<div class="prompt input_prompt">In [11]:</div>
+<div class="inner_cell">
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">validation_table</span><span class="p">(</span><span class="n">RUNS</span><span class="p">))</span><span class="o">==</span><span class="mi">10</span>
+<span class="n">records</span><span class="o">=</span><span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="o">+</span><span class="p">[</span><span class="s1">'dcn_v2'</span><span class="p">]:</span>
+    <span class="k">for</span> <span class="n">seed</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">42</span><span class="p">,</span><span class="mi">43</span><span class="p">,</span><span class="mi">44</span><span class="p">]:</span>
+        <span class="n">folder</span><span class="o">=</span><span class="p">(</span><span class="n">BASE</span> <span class="k">if</span> <span class="n">name</span><span class="o">==</span><span class="s1">'dcn_v2'</span> <span class="k">else</span> <span class="n">RUNS</span><span class="p">)</span><span class="o">/</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">_seed</span><span class="si">{</span><span class="n">seed</span><span class="si">}</span><span class="s1">'</span>
+        <span class="n">result</span><span class="o">=</span><span class="n">evaluate_frozen</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="n">folder</span><span class="p">,</span><span class="n">DEVICE</span><span class="p">)</span>
+        <span class="n">summary</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">folder</span><span class="o">/</span><span class="s1">'summary.json'</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s1">'groups'</span><span class="p">]:</span>
+            <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span><span class="o">**</span><span class="n">g</span><span class="p">,</span><span class="n">parameters</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s1">'parameters'</span><span class="p">],</span><span class="n">train_seconds</span><span class="o">=</span><span class="n">summary</span><span class="p">[</span><span class="s1">'train_seconds'</span><span class="p">]))</span>
+<span class="n">results</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">records</span><span class="p">);</span><span class="n">results</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">'final_per_seed.csv'</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">aggregate</span><span class="o">=</span><span class="n">results</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'name'</span><span class="p">,</span><span class="s1">'group'</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">logloss_mean</span><span class="o">=</span><span class="p">(</span><span class="s1">'logloss'</span><span class="p">,</span><span class="s1">'mean'</span><span class="p">),</span><span class="n">logloss_std</span><span class="o">=</span><span class="p">(</span><span class="s1">'logloss'</span><span class="p">,</span><span class="s1">'std'</span><span class="p">),</span><span class="n">auc_mean</span><span class="o">=</span><span class="p">(</span><span class="s1">'auc'</span><span class="p">,</span><span class="s1">'mean'</span><span class="p">),</span><span class="n">auc_std</span><span class="o">=</span><span class="p">(</span><span class="s1">'auc'</span><span class="p">,</span><span class="s1">'std'</span><span class="p">),</span><span class="n">seeds</span><span class="o">=</span><span class="p">(</span><span class="s1">'seed'</span><span class="p">,</span><span class="s1">'nunique'</span><span class="p">))</span>
+<span class="n">aggregate</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">'final_summary.csv'</span><span class="p">);</span><span class="n">display</span><span class="p">(</span><span class="n">aggregate</span><span class="p">)</span>
+<span class="n">write_json</span><span class="p">(</span><span class="s1">'RESULTS_COMPLETE.json'</span><span class="p">,</span><span class="nb">dict</span><span class="p">(</span><span class="n">new_training_runs</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span><span class="n">final_configs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">reused_baseline_seeds</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">test_evaluated</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">exploratory</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="output_wrapper">
+<div class="output">
+<div class="output_area">
+<div class="prompt"></div>
+<div class="output_html rendered_html output_subarea"><div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>logloss_mean</th>
+<th>logloss_std</th>
+<th>auc_mean</th>
+<th>auc_std</th>
+<th>seeds</th>
+</tr>
+<tr>
+<th>name</th>
+<th>group</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="5" valign="top">dcn_v2</th>
+<th>all</th>
+<td>0.312165</td>
+<td>0.001132</td>
+<td>0.899091</td>
+<td>0.000636</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_other</th>
+<td>0.309716</td>
+<td>0.001130</td>
+<td>0.899124</td>
+<td>0.000627</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_rare</th>
+<td>0.485743</td>
+<td>0.002132</td>
+<td>0.847110</td>
+<td>0.001337</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_other</th>
+<td>0.311373</td>
+<td>0.001049</td>
+<td>0.900563</td>
+<td>0.000583</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_rare</th>
+<td>0.325913</td>
+<td>0.002593</td>
+<td>0.867858</td>
+<td>0.002252</td>
+<td>3</td>
+</tr>
+<tr>
+<th rowspan="5" valign="top">inverse_sqrt_1.0</th>
+<th>all</th>
+<td>0.311784</td>
+<td>0.001068</td>
+<td>0.899292</td>
+<td>0.000689</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_other</th>
+<td>0.309382</td>
+<td>0.001032</td>
+<td>0.899295</td>
+<td>0.000653</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_rare</th>
+<td>0.482046</td>
+<td>0.005462</td>
+<td>0.848582</td>
+<td>0.003874</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_other</th>
+<td>0.311020</td>
+<td>0.001008</td>
+<td>0.900791</td>
+<td>0.000666</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_rare</th>
+<td>0.325037</td>
+<td>0.002426</td>
+<td>0.867928</td>
+<td>0.002095</td>
+<td>3</td>
+</tr>
+<tr>
+<th rowspan="5" valign="top">uniform_1.0</th>
+<th>all</th>
+<td>0.311876</td>
+<td>0.001033</td>
+<td>0.899236</td>
+<td>0.000778</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_other</th>
+<td>0.309446</td>
+<td>0.000975</td>
+<td>0.899253</td>
+<td>0.000727</td>
+<td>3</td>
+</tr>
+<tr>
+<th>movie_id_rare</th>
+<td>0.484156</td>
+<td>0.006585</td>
+<td>0.848427</td>
+<td>0.004803</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_other</th>
+<td>0.311045</td>
+<td>0.000985</td>
+<td>0.900748</td>
+<td>0.000764</td>
+<td>3</td>
+</tr>
+<tr>
+<th>user_id_rare</th>
+<td>0.326293</td>
+<td>0.002564</td>
+<td>0.867188</td>
+<td>0.002304</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</div>
+</div>
+</div>

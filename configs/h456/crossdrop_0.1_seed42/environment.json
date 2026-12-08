@@ -1,0 +1,7 @@
+{
+  "python": "3.12.14",
+  "torch": "2.6.0+cu124",
+  "numpy": "2.5.2",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB"
+}

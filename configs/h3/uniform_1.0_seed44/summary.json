@@ -1,0 +1,10 @@
+{
+  "name": "uniform_1.0",
+  "seed": 44,
+  "best_valid_logloss": 0.30891677737236023,
+  "epochs": 9,
+  "train_seconds": 174.58703842572868,
+  "parameters": 491149,
+  "peak_vram_mb": 64.12548828125,
+  "run": "runs/uniform_1.0_seed44"
+}

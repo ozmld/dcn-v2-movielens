@@ -1,0 +1,10 @@
+{
+  "name": "linear",
+  "seed": 44,
+  "best_valid_logloss": 0.35174670815467834,
+  "epochs": 20,
+  "train_seconds": 208.80801875703037,
+  "parameters": 13145,
+  "peak_vram_mb": 16.5205078125,
+  "run": "runs/linear_seed44"
+}

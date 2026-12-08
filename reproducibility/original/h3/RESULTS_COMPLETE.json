@@ -1,0 +1,7 @@
+{
+  "new_training_runs": 10,
+  "final_configs": 2,
+  "reused_baseline_seeds": 3,
+  "test_evaluated": true,
+  "exploratory": true
+}

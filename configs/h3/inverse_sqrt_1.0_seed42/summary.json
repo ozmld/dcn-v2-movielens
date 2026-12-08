@@ -1,0 +1,10 @@
+{
+  "name": "inverse_sqrt_1.0",
+  "seed": 42,
+  "best_valid_logloss": 0.30828794836997986,
+  "epochs": 10,
+  "train_seconds": 526.0214758217335,
+  "parameters": 491149,
+  "peak_vram_mb": 64.12548828125,
+  "run": "runs/inverse_sqrt_1.0_seed42"
+}

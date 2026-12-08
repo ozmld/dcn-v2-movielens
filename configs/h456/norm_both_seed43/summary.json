@@ -1,0 +1,10 @@
+{
+  "name": "norm_both",
+  "seed": 43,
+  "best_valid_logloss": 0.3124654293060303,
+  "epochs": 6,
+  "train_seconds": 82.23493294790387,
+  "parameters": 491509,
+  "peak_vram_mb": 64.13525390625,
+  "run": "runs/norm_both_seed43"
+}

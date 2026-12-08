@@ -1,0 +1,202 @@
+{
+  "scope": "16 trainings, H4-H6",
+  "exploratory": true,
+  "configs": [
+    {
+      "name": "norm_cross",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "cross",
+      "gate_mode": "none",
+      "cross_dropout": 0.0,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    },
+    {
+      "name": "norm_both",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "both",
+      "gate_mode": "none",
+      "cross_dropout": 0.0,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    },
+    {
+      "name": "gate_constant",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "none",
+      "gate_mode": "constant",
+      "cross_dropout": 0.0,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    },
+    {
+      "name": "gate_input",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "none",
+      "gate_mode": "input",
+      "cross_dropout": 0.0,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    },
+    {
+      "name": "crossdrop_0.05",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "none",
+      "gate_mode": "none",
+      "cross_dropout": 0.05,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    },
+    {
+      "name": "crossdrop_0.1",
+      "model": "dcn_v2",
+      "embedding_dim": 30,
+      "hidden": [
+        128,
+        64
+      ],
+      "cross_layers": 2,
+      "ranks": null,
+      "dropout_kind": "none",
+      "dropout_p": 0.0,
+      "frequency_l2": 0.0,
+      "frequency_mode": "inverse_sqrt",
+      "norm_mode": "none",
+      "gate_mode": "none",
+      "cross_dropout": 0.1,
+      "seed": 42,
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "max_epochs": 20,
+      "patience": 3,
+      "min_delta": 1e-05,
+      "workers": 0
+    }
+  ],
+  "baseline": "/workspace-SR004.nfs3/averbukh/runs/dcn_v2_full_H1fgUF3T/runs",
+  "data": {
+    "source": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+    "archive_sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "rows": 739012,
+    "split_seed": 2026,
+    "features": [
+      "user_id",
+      "movie_id",
+      "gender",
+      "age",
+      "occupation",
+      "zip"
+    ],
+    "sizes": [
+      6041,
+      3630,
+      3,
+      8,
+      22,
+      3440
+    ],
+    "smoke_only": false,
+    "labels": "1,2 -> 0; 4,5 -> 1; remove 3",
+    "splits": {
+      "train": {
+        "n": 591209,
+        "positive_rate": 0.7782137989997864
+      },
+      "valid": {
+        "n": 73901,
+        "positive_rate": 0.7799758911132812
+      },
+      "test": {
+        "n": 73902,
+        "positive_rate": 0.778774619102478
+      }
+    },
+    "feature_protocol": "Six chosen scalar fields; author exact field list/split not available."
+  }
+}
