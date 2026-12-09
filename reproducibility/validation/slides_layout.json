@@ -1,0 +1,114 @@
+{
+  "slides": 10,
+  "checks": [
+    {
+      "slide": 1,
+      "title": "DCN V2",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 2,
+      "title": "Parallel и stacked",
+      "issues": [],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Parallel DCN V2 из статьи, рисунок 1b"
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "title": "Взаимодействия признаков",
+      "issues": [],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Матричный cross-layer, рисунок 2 из статьи"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "Low-rank и смесь экспертов",
+      "issues": [],
+      "images": [
+        {
+          "loaded": true,
+          "alt": "Mixture of Low-rank Experts из статьи, рисунок 3b"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "Сравнение архитектур",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 6,
+      "title": "Ранги между слоями",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 7,
+      "title": "Разная ёмкость экспертов",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 8,
+      "title": "Поэлементный dropout помог",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 9,
+      "title": "Итоги экспериментов",
+      "issues": [],
+      "images": []
+    },
+    {
+      "slide": 10,
+      "title": "Спасибоза внимание",
+      "issues": [],
+      "images": []
+    }
+  ],
+  "fonts": [
+    {
+      "family": "Dela Gothic One",
+      "status": "loaded"
+    },
+    {
+      "family": "Golos Text",
+      "status": "loaded"
+    },
+    {
+      "family": "JetBrains Mono",
+      "status": "loaded"
+    },
+    {
+      "family": "Caveat",
+      "status": "unloaded"
+    },
+    {
+      "family": "Fira Math",
+      "status": "loaded"
+    },
+    {
+      "family": "Golos Text",
+      "status": "loaded"
+    },
+    {
+      "family": "Golos Text",
+      "status": "loaded"
+    },
+    {
+      "family": "Fira Math",
+      "status": "loaded"
+    }
+  ]
+}

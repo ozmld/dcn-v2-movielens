@@ -1,0 +1,10 @@
+{
+  "name": "element_0.1_ema",
+  "seed": 44,
+  "best_valid_logloss": 0.3041638433933258,
+  "epochs": 14,
+  "train_seconds": 207.3465712070465,
+  "parameters": 491299,
+  "peak_vram_mb": 66.0576171875,
+  "run": "runs/split2028/element_0.1_ema_seed44"
+}

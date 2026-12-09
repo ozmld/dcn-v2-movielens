@@ -579,11 +579,7 @@ def evaluate_frozen(data, run, device=None):
 
 
 def experiments():
-    """Fixed configurations for architecture reproduction and the selected hypotheses.
-
-    Screening dropout probabilities remain available for reproducing selection;
-    final test comparisons use the frozen names, never a choice based on test.
-    """
+    """Fixed configurations for architecture reproduction and the selected hypotheses."""
     base = Config()
     configs = [
         replace(base, name=name, model=model, ema_decay=0.9999)
@@ -600,9 +596,14 @@ def experiments():
         for first, second in [(32, 32), (48, 16), (16, 48)]
     ]
     configs += [
-        replace(base, name=f"{kind}_{probability}", dropout_kind=kind, dropout_p=probability)
-        for kind in ["element", "field"]
-        for probability in [0.05, 0.1]
+        replace(
+            base,
+            name=f"{kind}_{probability}_ema",
+            dropout_kind=kind,
+            dropout_p=probability,
+            ema_decay=0.9999,
+        )
+        for kind, probability in [("element", 0.1), ("field", 0.05)]
     ]
     configs += [
         replace(base, name=name, model="dcn_mix", mix_ranks=ranks, ema_decay=0.9999)
@@ -621,8 +622,12 @@ def validation_table(output="runs"):
 
 
 def select_for_final(table):
-    """Keep the selected rank variants and validation-chosen input dropout."""
-    chosen = [
+    """Return the frozen final names, keeping the table argument for compatibility.
+
+    Dropout probabilities came from the earlier validation screening. The final
+    EMA runs reuse them instead of selecting again across EMA/no-EMA protocols.
+    """
+    return [
         "mlp_ema",
         "dcn_v1_ema",
         "v2_ema",
@@ -633,13 +638,9 @@ def select_for_final(table):
         "rank_16_48",
         "hetero_8_8_24_24",
         "hetero_8_8_16_32",
+        "element_0.1_ema",
+        "field_0.05_ema",
     ]
-    grouped = table.groupby("name").best_valid_logloss.mean()
-    for prefix in ["element_", "field_"]:
-        candidates = grouped[grouped.index.str.startswith(prefix)]
-        if len(candidates):
-            chosen.append(candidates.idxmin())
-    return chosen
 
 
 if __name__ == "__main__":

@@ -1,12 +1,31 @@
 {
-  "DCN_V2_main.pptx": {
-    "message_id": 53,
-    "sha256": "0b1fd325c2a098eba803fbcf2bd2300253d03b786db127c58ed131b3c3d48864",
-    "bytes": 354082
-  },
   "DCN_V2_main_high_quality.pdf": {
-    "message_id": 55,
-    "sha256": "077fd6fa7a3d13953e9df03f0456a328300c0d267a3aea7d6fac7e77d521def4",
-    "bytes": 474071
+    "message_id": 62,
+    "source_uri": "telegram://-1005690629976/62",
+    "sha256": "bff2ab053c0afa7930d3769db626baf77fed91550836c46bc2b680c70b22f42d",
+    "bytes": 473506
+  },
+  "DCN_V2_main.pptx": {
+    "message_id": 64,
+    "source_uri": "telegram://-1005690629976/64",
+    "sha256": "a72527dd65b89f0ba7ed6426012a3eb3d0e17c42342401f137c9868943a34ae3",
+    "bytes": 77764
+  },
+  "DCN_V2_with_appendix.html": {
+    "message_id": 65,
+    "source_uri": "telegram://-1005690629976/65",
+    "sha256": "d9abc2b88520f09722f9420df7111807775693a740f7b064652f740bd5b4193d",
+    "bytes": 6487332
+  },
+  "DCN_V2_report_updated.pdf": {
+    "message_id": 66,
+    "source_uri": "telegram://-1005690629976/66",
+    "sha256": "d70c82ad8a684736e742b83ddb4e63e9a5c3b71c3dbc60b7e6fb315d2c6a135e",
+    "bytes": 119982
+  },
+  "design_system": {
+    "file_name": "slides-design-system (2).zip",
+    "sha256": "389fde6343ee4db28b6d19292708fc0d4afa91f9599150b05d9b4988597fb099",
+    "bytes": 7624350
   }
 }

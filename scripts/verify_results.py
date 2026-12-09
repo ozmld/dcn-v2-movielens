@@ -196,6 +196,9 @@ def verify_family(family, definition, runs, metrics):
             for output, original in zip(
                 ["adjusted_low", "adjusted_high"], adjusted_fields[row["adjustment"]]
             ):
+                # The new split package spells these keys without the underscore.
+                if original not in source and original.startswith("bonferroni_2_"):
+                    original = original.replace("bonferroni_2_", "bonferroni2_")
                 equal(row[output], source[original], f"{family}: adjusted source interval")
         else:
             require(
@@ -269,7 +272,8 @@ def main():
         f"{len(manifest['files'])} source hashes and {len(manifest['derived_files'])} derived artifacts verified."
     )
     print(
-        "13 retained comparisons preserve original nominal / Bonferroni-5 / -3 / -2 intervals; no training rerun."
+        f"{sum(family['comparison_count'] for family in manifest['families'].values())} "
+        "retained comparisons preserve their source intervals; no training rerun."
     )
 
 

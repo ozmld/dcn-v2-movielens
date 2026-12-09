@@ -8,7 +8,7 @@
 
 ```bash
 python scripts/run_config.py configs/baselines_ema/split2026/mlp_ema_seed42/config.json
-python scripts/run_config.py configs/splitcheck/split2027/element_0.1_seed42/config.json
+python scripts/run_config.py configs/splitcheck_ema/split2027/element_0.1_ema_seed42/config.json
 ```
 
 Без --train или --evaluate данные не скачиваются и обучение не запускается.
@@ -25,10 +25,12 @@ python scripts/run_config.py configs/baselines_ema/split2026/mlp_ema_seed42/conf
 Сверьте SHA256 исходного MovieLens, признаки и split с manifest. Smoke/max_rows
 не соответствуют отчётной оценке. Run-каталог не перезаписывается; для повторной
 попытки нужен новый output. Один seed не повторяет всю сводку. Финальные модели
-имеют seeds 42/43/44; screening по validation не входит в test-рейтинг.
+имеют seeds 42/43/44. Выбор вероятности dropout по validation в прежней серии
+сохранён отдельно от новой test-оценки с EMA.
 
 По умолчанию используется читаемая реализация cleaned. Для исторического кода
-есть main, mixema, unequal, baselines_ema, splitcheck. Выбирайте исходник той же серии.
+есть main, mixema, unequal, baselines_ema, dropout_ema и splitcheck_ema.
+Выбирайте исходник той же серии.
 
 ## Оценка и окружение
 

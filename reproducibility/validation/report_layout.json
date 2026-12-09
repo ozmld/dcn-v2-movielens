@@ -1,70 +1,53 @@
 {
-  "source": "report/REPORT.md",
-  "pdf": "report/dcn_v2_report.pdf",
-  "pages": 8,
-  "page_size": "A4",
-  "render_scale_to": 1600,
-  "reviewed_final_pages": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-  ],
-  "final_identical_to_initial_reviewed_pages": [
-    2,
-    3,
-    7
-  ],
-  "revised_pages_reinspected": [
-    1,
-    4,
-    5,
-    6,
-    8
-  ],
-  "visual_status": "PASS: no clipping, overlaps, orphan sections or missing Cyrillic glyphs; all tables and formulas readable",
-  "tables": 11,
-  "formulas": 3,
-  "words": 2578,
-  "source_sha256": "027d6e95518a4728f787894dc41a9e2cdb74a26491da9902f3f7d9fec2cc3925",
-  "pdf_sha256": "7a056f9ba59bf75dccad8d087586177e8fc14c751f29b91c8e4efd0260f1377e",
-  "generator_sha256": "eb47a492e85d77d6a510751383215d87cfa68e44e9a0618ea24342eb9247b5f3",
-  "scientific_training_rerun": false,
-  "scope": [
-    "replication_ema",
-    "layer_ranks",
-    "expert_ranks",
-    "embedding_dropout",
-    "dropout_splitcheck"
-  ],
-  "ema_flags": {
-    "replication": true,
-    "layer_ranks": false,
-    "expert_ranks": true,
-    "embedding_dropout": false,
-    "dropout_splitcheck": false
+  "status": "pass",
+  "basis": {
+    "path": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/received/latest_2026_12_09/DCN_V2_report_updated.pdf",
+    "sha256": "d70c82ad8a684736e742b83ddb4e63e9a5c3b71c3dbc60b7e6fb315d2c6a135e"
   },
-  "last_changes": "Added the verified private research-archive hyperlink; pages1/8 re-rendered and inspected.",
-  "final_unchanged_pages_after_link_update": [
-    3,
-    2,
-    6,
-    7,
-    5,
-    4
+  "outputs": {
+    "markdown_sha256": "71d2eabeaf0fbeb4b4ed30e76731a4f5467f59e937076f598875a27a6eaa9086",
+    "pdf_sha256": "0f7ee33badfee547081d687dac7edc640f67ffc290beeeecb207403db2e046d9",
+    "builder_sha256": "941be72b31e0bfa9078f74ee51eab00b0deee1c849ac096b4b904b2d30df3972"
+  },
+  "source_decimal_values": 88,
+  "missing_source_decimal_values_excluding_heading_numbers": [],
+  "tables": 8,
+  "formulas": 3,
+  "pages": 6,
+  "page_text_lengths": [
+    2279,
+    2365,
+    2505,
+    2489,
+    2083,
+    1562
   ],
-  "page_hashes": {
-    "page-1.png": "9ecca8b76f28e61fc762bb1c61ee39a934b362bb421017d182aeedf1864cba60",
-    "page-3.png": "0de32180538d961c9508593861dffe67ae740789ed0d68f52fb698d96c23f988",
-    "page-2.png": "cd82c52e209e33653feabdc39ef2e70d259e0f3f60a98720a61829a3bb1cf269",
-    "page-6.png": "575c8a3207274e5a55ecf4faa0fb1e4f1d794efa99c1dfa296023aa8a54df8fb",
-    "page-7.png": "c14309e1683623a5c0e3152cccb7a5332f52eb4a865def5bdd00e9122bc1ae50",
-    "page-5.png": "f469dca32516e99931bef96b6197e4e9d318a3d9c47eced5d544d74bd8022306",
-    "page-4.png": "2ff3128fbd5e3b771bad535a6170b7f56069717fc71a80c1c808a1725764496b",
-    "page-8.png": "6971bede735bfd76a1ef6ce35d03e099fac7f371ab869b0a47571d8d21636ab0"
+  "visual_review": {
+    "scale_to_pixels": 1600,
+    "inspected_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "clipping": false,
+    "overlap": false,
+    "orphan_table_captions": false,
+    "broken_cyrillic": false
+  },
+  "style": {
+    "base": "Dima latest PDF, 9 December 2026",
+    "separate_limitations_chapter": false,
+    "statistical_conditions": "one methods subsection",
+    "repeated_audit_or_self_defensive_framing": false
+  },
+  "limitations_of_this_check": "Decimal coverage and visual review; archive agent independently validates metrics against NPZ and primary CSV.",
+  "independent_numeric_validation": "audit_work/latest_archive/audit_result.json",
+  "primary_correction": "Latest ZIP contains EMA best.pt checkpoints, without best_raw. Text says model weights.",
+  "final_visual_review": {
+    "page_1": "Re-rendered and inspected after wording clarification",
+    "pages_2_to_6": "Pixel-identical to reviewed pages"
   }
 }

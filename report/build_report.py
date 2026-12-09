@@ -18,7 +18,6 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     HRFlowable,
-    KeepTogether,
     PageBreak,
     Paragraph,
     SimpleDocTemplate,
@@ -77,7 +76,7 @@ def styles():
             fontSize=15.3,
             leading=20,
             textColor=ACCENT,
-            spaceBefore=0,
+            spaceBefore=10,
             spaceAfter=10,
             keepWithNext=True,
         ),
@@ -94,11 +93,12 @@ def styles():
         "body": ParagraphStyle(
             "Body",
             fontName="Body",
-            fontSize=10.1,
-            leading=13.6,
+            fontSize=10.5,
+            leading=14.5,
             textColor=INK,
             alignment=TA_JUSTIFY,
             spaceAfter=6,
+            allowWidows=0,
         ),
         "small": ParagraphStyle(
             "Small",
@@ -169,6 +169,8 @@ def formula(text):
         "V_i^T": "V<sub>i</sub><super>T</super>",
         "U_i": "U<sub>i</sub>",
         "C_i": "C<sub>i</sub>",
+        "G_i": "G<sub>i</sub>",
+        "UV^T": "UV<super>T</super>",
     }
     for source, target in replacements.items():
         text = text.replace(source, target)
@@ -185,26 +187,30 @@ def make_table(lines, style):
         widths = [49 * mm, 121 * mm]
     elif count == 3:
         widths = (
-            [34 * mm, 25 * mm, 111 * mm]
-            if rows[0][0] == "Серия"
-            else [61 * mm, 54.5 * mm, 54.5 * mm]
+            [71 * mm, 29 * mm, 70 * mm]
+            if rows[0][-1] == "Скорректированный интервал"
+            else [72 * mm, 49 * mm, 49 * mm]
         )
     elif count == 4:
-        if rows[0][0] == "Split":
-            widths = [18 * mm, 47 * mm, 52.5 * mm, 52.5 * mm]
+        if rows[0][0] == "Ранг слоя 1":
+            widths = [38 * mm, 38 * mm, 47 * mm, 47 * mm]
         elif rows[0][0] == "Сравнение":
             widths = [62 * mm, 25 * mm, 41.5 * mm, 41.5 * mm]
         else:
-            widths = [47 * mm, 47 * mm, 47 * mm, 29 * mm]
+            widths = [49 * mm, 43 * mm, 39 * mm, 39 * mm]
     elif count == 5:
-        widths = [26 * mm, 35 * mm, 43 * mm, 43 * mm, 23 * mm]
+        widths = (
+            [23 * mm, 28 * mm, 34 * mm, 26 * mm, 59 * mm]
+            if rows[0][0] == "Seed разбиения"
+            else [32 * mm, 34.5 * mm, 34.5 * mm, 34.5 * mm, 34.5 * mm]
+        )
     else:
         widths = [WIDTH / count] * count
     contents = [
         [Paragraph(inline(cell), style["thead" if index == 0 else "cell"]) for cell in row]
         for index, row in enumerate(rows)
     ]
-    table = Table(contents, colWidths=widths, repeatRows=1, hAlign="LEFT")
+    table = Table(contents, colWidths=widths, repeatRows=1, hAlign="LEFT", splitByRow=0)
     table.setStyle(
         TableStyle(
             [
@@ -221,7 +227,7 @@ def make_table(lines, style):
             ]
         )
     )
-    return KeepTogether([table, Spacer(1, 5)])
+    return table
 
 
 def parse(markdown, style):
@@ -247,6 +253,7 @@ def parse(markdown, style):
                 table_lines.append(lines[index])
                 index += 1
             story.append(make_table(table_lines, style))
+            story.append(Spacer(1, 5))
             continue
         elif line.startswith("SUBTITLE: "):
             story.append(Paragraph(inline(line[10:]), style["subtitle"]))
@@ -268,7 +275,7 @@ def parse(markdown, style):
                     break
                 index += 1
                 paragraph.append(candidate)
-            story.append(Paragraph(inline(" ".join(paragraph)), style["body"]))
+            story.append(Paragraph(formula(" ".join(paragraph)), style["body"]))
         index += 1
     return story
 
@@ -284,8 +291,8 @@ def page_chrome(canvas, document):
     canvas.setFillColor(MUTED)
     canvas.drawString(20 * mm, height - 12 * mm, "DCN V2 на MovieLens-1M")
     canvas.drawRightString(width - 20 * mm, height - 12 * mm, "МФТИ × Сбер | 9 декабря 2026")
-    canvas.drawString(20 * mm, 10 * mm, "Рабочая версия для авторской вычитки")
-    canvas.drawRightString(width - 20 * mm, 10 * mm, f"{document.page} / 8")
+    canvas.drawString(20 * mm, 10 * mm, "Дмитрий Авербух, Иван Эйдлин")
+    canvas.drawRightString(width - 20 * mm, 10 * mm, str(document.page))
     canvas.restoreState()
 
 
@@ -295,8 +302,6 @@ def main():
     parser.add_argument("--output", type=Path, default=HERE / "dcn_v2_report.pdf")
     args = parser.parse_args()
     markdown = args.source.read_text(encoding="utf-8")
-    if markdown.count("<!-- PAGEBREAK -->") != 7:
-        raise ValueError("The report source must define exactly eight reviewed pages")
     if any(character in markdown for character in "\u2010\u2011\u2012\u2013\u2014"):
         raise ValueError("Use ASCII hyphens in the report source")
     register_fonts()
@@ -309,12 +314,10 @@ def main():
         bottomMargin=19 * mm,
         title="DCN V2 на MovieLens-1M: три гипотезы",
         author="Дмитрий Авербух; Иван Эйдлин",
-        subject="Репликация с EMA, распределение rank и регуляризация эмбеддингов",
+        subject="Воспроизведение DCN V2, распределение ранга и dropout эмбеддингов",
     )
     document.build(parse(markdown, styles()), onFirstPage=page_chrome, onLaterPages=page_chrome)
     reader = PdfReader(args.output)
-    if len(reader.pages) != 8:
-        raise ValueError(f"Expected 8 pages; rendered {len(reader.pages)}. Review page fit.")
     print(
         f"Built {args.output}: {len(reader.pages)} pages. Render and inspect every page before delivery."
     )

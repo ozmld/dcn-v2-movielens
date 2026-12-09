@@ -1,0 +1,159 @@
+<!-- deck: DCN V2 · MovieLens-1M -->
+<section class="slide title">
+  <span class="plate">Рекомендательные системы</span>
+  <h1>DCN V2</h1>
+  <p class="sub">Распределение ранга<br>и регуляризация эмбеддингов</p>
+  <p class="authors">Дмитрий Авербух<br>Иван Эйдлин</p>
+  <p class="sub2">По статье Ruoxi Wang et al., 2020<br>9 декабря 2026</p>
+  <aside class="notes">0:00–0:10. Мы реализовали DCN V2 на MovieLens-1M и проверили три гипотезы о распределении ранга и регуляризации эмбеддингов. Источник: Wang et al. https://arxiv.org/html/2008.13535v2</aside>
+</section>
+
+<section class="slide" data-part="01. Архитектура">
+  <h1>Parallel и stacked</h1>
+  <div class="body fill split-5-7">
+    <figure class="paper"><img src="assets/paper_figure_1.svg+xml" alt="Parallel DCN V2 из статьи, рисунок 1b"></figure>
+    <div class="stack architecture">
+      <p class="lead"><b>Parallel — наш вариант</b></p>
+      <p>Обе ветви получают один вход x₀.<br>Cross: 2 слоя. MLP: 128 и 64.<br>Конкатенация выходов: 180 + 64 = 244.</p>
+      <p class="case">MovieLens-1M: предсказываем, понравится ли фильм пользователю.<br><b>6 эмбеддингов по 30 = 180 координат</b></p>
+      <p class="lead"><b>Stacked — вариант статьи</b></p>
+      <p class="muted">Выход Cross Network поступает в MLP.</p>
+      <p class="sequence">x₀ <span>→</span> Cross <span>→</span> MLP <span>→</span> прогноз</p>
+    </div>
+  </div>
+  <aside class="notes">0:10–1:00. В статье используются две схемы соединения Cross и MLP. В нашей работе parallel, как в MovieLens-экспериментах статьи. Рисунок: Wang et al., рис.1b. https://arxiv.org/html/2008.13535v2</aside>
+</section>
+
+<section class="slide" data-part="01. Архитектура">
+  <h1>Взаимодействия признаков</h1>
+  <div class="body cross-body">
+    <div class="formula">h′ = h + x₀ ⊙ (Wh + b)</div>
+    <p class="small muted">h — вход слоя, x₀ — исходный вход, ⊙ — поэлементное произведение</p>
+    <div class="cross-columns">
+      <figure class="paper"><img src="assets/paper_figure_2.svg+xml" alt="Матричный cross-layer, рисунок 2 из статьи"></figure>
+      <div class="stack">
+        <p class="lead gold"><b>V1</b></p><p>Одна общая смесь для всех координат</p>
+        <p class="lead ink"><b>V2</b></p><p>Своя строка W для каждой координаты</p>
+      </div>
+    </div>
+    <p class="note">Матрица W смешивает координаты, произведение с x₀ создаёт cross-признаки</p>
+  </div>
+  <aside class="notes">1:00–1:45. Показываем, как cross-слой задаёт взаимодействия явно. Формула соответствует DCN V2. Рисунок: Wang et al., рис.2, §3.2. https://arxiv.org/html/2008.13535v2</aside>
+</section>
+
+<section class="slide" data-part="01. Архитектура">
+  <h1>Low-rank и смесь экспертов</h1>
+  <div class="body fill split-5-7">
+    <figure class="paper"><img src="assets/paper_figure_3.svg+xml" alt="Mixture of Low-rank Experts из статьи, рисунок 3b"></figure>
+    <div class="stack architecture">
+      <p class="lead"><b>r — внутренняя ширина эксперта</b></p>
+      <p class="formula">180 → r → r → 180</p>
+      <p>При r = 16 внутри остаётся 16 координат.<br>На выходе всегда 180 координат.</p>
+      <p class="case">Нелинейный Mix использует две tanh внутри каждого эксперта.</p>
+      <p class="lead ink"><b>Gate смешивает четыре выхода</b></p>
+      <p class="muted">Вычисляем всех экспертов для каждого входа. Parallel и stacked задают соединение Cross и MLP.</p>
+    </div>
+  </div>
+  <aside class="notes">1:45–2:25. Low-rank заменяет полную матрицу более узкими проекциями. В нашем нелинейном Mix между проекциями есть tanh, поэтому r называем внутренней шириной. Рисунок: Wang et al., рис.3b, формула4. https://arxiv.org/html/2008.13535v2</aside>
+</section>
+
+<section class="slide" data-part="02. Воспроизведение">
+  <h1>Сравнение архитектур</h1>
+  <div class="body top-al result-stack">
+    <p class="lead muted">MovieLens-1M. EMA 0,9999 во всех наших моделях</p>
+    <table class="t l"><thead><tr><th>Модель</th><th class="n">Статья<br>LogLoss ↓</th><th class="n">Статья<br>ROC-AUC ↑</th><th class="n">Наш<br>LogLoss ↓</th><th class="n">Наш<br>ROC-AUC ↑</th></tr></thead><tbody>
+      <tr><td>MLP</td><td class="n">0,3201</td><td class="n">0,8929</td><td class="n">0,312612</td><td class="n">0,898346</td></tr>
+      <tr><td>DCN V1</td><td class="n">0,3197</td><td class="n">0,8935</td><td class="n">0,311121</td><td class="n">0,899257</td></tr>
+      <tr class="hl"><td>DCN V2</td><td class="n">0,3170</td><td class="n">0,8950</td><td class="n">0,306699</td><td class="n">0,902725</td></tr>
+      <tr><td>DCN-Mix</td><td class="n">0,3160</td><td class="n">0,8964</td><td class="n">0,310745</td><td class="n">0,899421</td></tr>
+    </tbody></table>
+    <p class="note l">V2 лучше MLP и V1. Mix в нашем эксперименте уступает V2</p>
+    <p class="small muted">В статье 5 запусков, у нас 3. Поля, split и подбор параметров отличаются, поэтому сравниваем порядок моделей, а не абсолютные метрики двух работ.</p>
+  </div>
+  <aside class="notes">2:25–3:10. Дима: единое сравнение с EMA, baseline MLP и V1 также обучены с нуля. Таблица6 Wang et al. и наши results/replication_ema/summary.csv. https://arxiv.org/html/2008.13535v2#S7.T6</aside>
+</section>
+
+<section class="slide" data-part="03. Ранги слоёв" data-tag="Без EMA">
+  <h1>Ранги между слоями</h1>
+  <div class="body result-stack">
+    <p class="lead">Гипотеза: двум cross-слоям полезна разная ёмкость</p>
+    <div class="split-equal">
+      <div class="stack">
+        <p class="formula">W = UVᵀ</p>
+        <div class="rank-row"><span>32 / 32</span><div class="rank-bar"><span style="flex:32">32</span><span style="flex:32">32</span></div></div>
+        <div class="rank-row"><span>48 / 16</span><div class="rank-bar"><span style="flex:48">48</span><span style="flex:16">16</span></div></div>
+        <div class="rank-row"><span>16 / 48</span><div class="rank-bar"><span style="flex:16">16</span><span style="flex:48">48</span></div></div>
+        <p class="small muted">449 389 параметров во всех трёх вариантах.<br>Слева слой 1, справа слой 2</p>
+      </div>
+      <div class="stack">
+        <table class="t l"><thead><tr><th>Ранги</th><th class="n">LogLoss ↓</th><th class="n">ROC-AUC ↑</th></tr></thead><tbody>
+          <tr><td>32 / 32</td><td class="n">0,313694</td><td class="n">0,898162</td></tr>
+          <tr class="gl"><td>48 / 16</td><td class="n">0,313492</td><td class="n">0,898282</td></tr>
+          <tr><td>16 / 48</td><td class="n">0,314041</td><td class="n">0,897538</td></tr>
+        </tbody></table>
+        <p>48/16 к 32/32: <b>ΔLogLoss = −0,000202</b></p>
+        <p class="small muted">95% ДИ [−0,000735; +0,000323]</p>
+      </div>
+    </div>
+    <p class="note l">Убедительного преимущества перераспределения ранга нет</p>
+    <p class="small muted">Полная V2: LogLoss 0,312165. Low-rank сократил модель на 8,5%, но все варианты уступили ей по качеству.</p>
+  </div>
+  <aside class="notes">3:10–3:55. Иван: при одинаковой сумме рангов число параметров строго одинаково. Лучшая средняя метрика у 48/16, но доверительный интервал включает ноль. Три сида обучения, user-cluster bootstrap, 2000 повторов. Источник: results/layer_ranks.</aside>
+</section>
+
+<section class="slide" data-part="04. Ранги экспертов" data-tag="EMA">
+  <h1>Разная ёмкость экспертов</h1>
+  <div class="body result-stack">
+    <p class="lead">Гипотеза: умеренно разные ранги улучшат Mix</p>
+    <table class="t l"><thead><tr><th>Ранги экспертов</th><th class="n">LogLoss ↓</th><th class="n">ROC-AUC ↑</th><th class="n">ΔLogLoss</th></tr></thead><tbody>
+      <tr><td>16 / 16 / 16 / 16</td><td class="n">0,310745</td><td class="n">0,899421</td><td class="n">—</td></tr>
+      <tr class="hl"><td>8 / 8 / 24 / 24</td><td class="n">0,309991</td><td class="n">0,900046</td><td class="n">−0,000754</td></tr>
+      <tr><td>8 / 8 / 16 / 32</td><td class="n">0,310800</td><td class="n">0,899522</td><td class="n">+0,000055</td></tr>
+    </tbody></table>
+    <div class="split-equal">
+      <div class="stat up"><b>3 из 3</b><span>сида лучше у 8/8/24/24</span></div>
+      <div class="stack"><p class="note l">Умеренный перекос помог.<br>Более сильный — нет</p><p class="small muted">Для 8/8/24/24 ДИ разницы:<br>[−0,001368; −0,000131]</p></div>
+    </div>
+    <p class="small muted">Δ = вариант минус равномерный Mix с EMA. У новых вариантов на 512 и 768 параметров больше из-за матриц r × r. Полная V2 с EMA лучше: 0,306699.</p>
+  </div>
+  <aside class="notes">3:55–4:40. Иван: одинаковая сумма ширин 64. Число параметров немного отличается из-за квадратных матриц C. Bootstrap: 10 000 повторов, поправка Бонферрони на три контраста. Умеренный перекос улучшил равномерный Mix, но полной V2 он уступает. Источник: results/expert_ranks.</aside>
+</section>
+
+<section class="slide" data-part="05. Dropout эмбеддингов" data-tag="EMA">
+  <h1>Поэлементный dropout помог</h1>
+  <div class="body top-al dropout-stack">
+    <p class="muted">EMA 0,9999 во всех вариантах. Средние по 3 сидам</p>
+    <table class="t dropout-table"><thead><tr><th>Вариант</th><th class="n">LogLoss ↓</th><th class="n">ROC-AUC ↑</th><th class="n">ΔLogLoss</th><th class="n">ДИ разницы</th></tr></thead><tbody>
+      <tr><td>Без dropout</td><td class="n">0,306699</td><td class="n">0,902725</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr class="hl"><td>Элементы, p = 0,1</td><td class="n">0,305154</td><td class="n">0,903836</td><td class="n">−0,001545</td><td class="n ci">[−0,002214; −0,000861]</td></tr>
+      <tr><td>Поля, p = 0,05</td><td class="n">0,306648</td><td class="n">0,902669</td><td class="n">−0,000051</td><td class="n ci">[−0,000715; +0,000609]</td></tr>
+    </tbody></table>
+    <p class="note l">На двух новых разбиениях LogLoss лучше во всех 6 парах сидов</p>
+    <table class="t split-table"><thead><tr><th>Split</th><th class="n">V2 + EMA</th><th class="n">С dropout p = 0,1</th><th class="n">ДИ для ΔLogLoss</th></tr></thead><tbody>
+      <tr><td>2027</td><td class="n">0,307933</td><td class="n ink">0,306719</td><td class="n ci">[−0,001685; −0,000725]</td></tr>
+      <tr><td>2028</td><td class="n">0,312720</td><td class="n ink">0,311768</td><td class="n ci">[−0,001540; −0,000360]</td></tr>
+    </tbody></table>
+    <p class="small muted">Δ = dropout минус контроль. User-cluster bootstrap, 10 000 повторов. Поправка на 3 сравнения сверху и 2 снизу.</p>
+  </div>
+  <aside class="notes">4:40–5:45. Иван: поэлементный dropout обнуляет координаты, dropout по полям — весь 30-мерный вектор поля. Применяем его ко входу перед обеими ветвями. Вероятности зафиксированы по предыдущей validation-серии. Все обучения здесь с EMA. У поэлементного варианта улучшение в трёх основных и шести дополнительных парах. Источники: results/embedding_dropout и results/dropout_splitcheck.</aside>
+</section>
+
+<section class="slide" data-part="06. Результаты">
+  <h1>Итоги экспериментов</h1>
+  <div class="body results-body">
+    <div class="finding"><span class="bignum">01</span><div><p class="lead"><b>Ранг между слоями</b></p><p class="muted">Перераспределение не дало убедительного улучшения</p></div></div>
+    <div class="finding"><span class="bignum">02</span><div><p class="lead"><b>Ранг между экспертами</b></p><p class="muted">8/8/24/24 улучшил Mix, более сильный перекос не помог</p></div></div>
+    <div class="finding"><span class="bignum">03</span><div><p class="lead"><b>Dropout эмбеддингов</b></p><p class="muted">Поэлементный p = 0,1 полезен с EMA на трёх разбиениях</p></div></div>
+    <div class="best-result"><p class="lead ink"><b>Лучший результат: V2 + EMA + dropout</b></p><p>LogLoss <b>0,305154</b> <span class="muted">и</span> ROC-AUC <b>0,903836</b></p></div>
+  </div>
+  <aside class="notes">5:45–6:35. Дима: три гипотезы дали разные результаты. Лучший результат среди проверенных конфигураций на основном разбиении 2026. Затем можно ответить на вопросы по экспериментам и интервалам.</aside>
+</section>
+
+<section class="slide title closing">
+  <span class="plate">DCN V2</span>
+  <h1>Спасибо<br>за внимание</h1>
+  <p class="sub">Дмитрий Авербух и Иван Эйдлин</p>
+  <p class="sub2">Код и результаты экспериментов</p>
+  <a class="repo-link" href="https://github.com/ozmld/dcn-v2-movielens">github.com/ozmld/dcn-v2-movielens</a>
+  <aside class="notes">6:35–6:45. Вопросы. Резервные результаты и исходные материалы находятся в полном архиве: https://github.com/ozmld/dcn-v2-research-archive</aside>
+</section>

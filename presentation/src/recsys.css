@@ -1,0 +1,33 @@
+@font-face { font-family: "Fira Math"; src: url("../theme/fonts/font-fira-math.otf") format("opentype"); }
+.authors { color:var(--accent-ink); font-size:38px; line-height:1.28; margin:38px 0 16px; }
+.paper { margin:0; padding:24px; background:#fff; min-height:0; display:grid; place-items:center; }
+.paper img { max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; }
+.architecture { gap:28px; align-content:center; }
+.sequence { font-size:38px; color:var(--gold); }
+.sequence span { color:var(--text-subtle); padding:0 12px; }
+.formula { font-family:"Fira Math",serif; font-size:58px; line-height:1.15; }
+.cross-body { grid-template-rows:auto auto minmax(0,1fr) auto; align-content:stretch; gap:20px; }
+.cross-columns { display:grid; grid-template-columns:7fr 3fr; gap:48px; min-height:0; }
+.cross-columns .stack { align-content:center; gap:16px; }
+.split-equal { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.result-stack { gap:32px; }
+.rank-row { display:grid; grid-template-columns:150px 1fr; align-items:center; gap:20px; }
+.rank-bar { display:flex; gap:5px; height:64px; }
+.rank-bar span { display:grid; place-items:center; color:var(--bg); background:var(--data-1); font-weight:600; }
+.rank-bar span+span { background:var(--data-2); }
+.dropout-stack { gap:24px; }
+.dropout-table { font-size:31px!important; }
+.dropout-table td { padding-top:19px!important; padding-bottom:19px!important; }
+.split-table { font-size:33px!important; }
+.split-table td { padding-top:18px!important; padding-bottom:18px!important; }
+.ci { white-space:nowrap; font-size:29px; }
+.results-body { gap:36px; }
+.finding { display:grid; grid-template-columns:110px 1fr; align-items:center; gap:36px; }
+.finding .bignum { font-size:62px; }
+.finding p+p { margin-top:8px; }
+.best-result { border-top:2px solid var(--line); padding-top:28px; display:grid; gap:12px; }
+.repo-link { color:var(--gold); font-size:31px; margin-top:16px; text-decoration:none; }
+.closing h1 { font-size:100px!important; }
+.closing .sub { margin-top:10px; }
+@media screen { .slide { margin:auto auto 24px; } }
+@media print { .slide { margin:0; } }

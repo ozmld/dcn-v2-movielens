@@ -29,7 +29,16 @@ def main():
     parser.add_argument("config", type=Path, help="A saved config.json from configs/<stage>/<run>/")
     parser.add_argument(
         "--implementation",
-        choices=["cleaned", "main", "splitcheck", "mixema", "unequal", "baselines_ema"],
+        choices=[
+            "cleaned",
+            "main",
+            "splitcheck",
+            "mixema",
+            "unequal",
+            "baselines_ema",
+            "dropout_ema",
+            "splitcheck_ema",
+        ],
         default="cleaned",
     )
     parser.add_argument("--split-seed", type=int, default=None)

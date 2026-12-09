@@ -12,3 +12,4 @@ outputs/
 *.pt
 *.npz
 *.zip
+presentation/node_modules/

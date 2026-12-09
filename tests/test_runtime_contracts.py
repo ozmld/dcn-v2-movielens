@@ -104,7 +104,15 @@ class LaunchContracts(unittest.TestCase):
         with mock.patch.object(CLI, "load_implementation", return_value=implementation):
             self.invoke("--implementation", "splitcheck", "--train")
         self.assertEqual(implementation.train_run.call_args.kwargs, {})
-        for name in ["main", "splitcheck", "mixema", "unequal", "baselines_ema"]:
+        for name in [
+            "main",
+            "splitcheck",
+            "mixema",
+            "unequal",
+            "baselines_ema",
+            "dropout_ema",
+            "splitcheck_ema",
+        ]:
             with self.subTest(implementation=name), self.assertRaises(SystemExit) as error:
                 self.invoke("--implementation", name, "--historical-epoch-check")
             self.assertEqual(error.exception.code, 2)

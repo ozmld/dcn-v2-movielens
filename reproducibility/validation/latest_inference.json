@@ -1,0 +1,627 @@
+{
+  "status": "pass",
+  "core_sha256": "e03431fe6f9917517f78a71a2fc5e7f4c402d8a28a5a2851b95d3f0f1b24fa34",
+  "backend": "CPU torch 2.8.0, threads=1",
+  "backend_tolerance": 5e-06,
+  "validation_checkpoints": 18,
+  "test_checkpoints": 18,
+  "test_group_rows": 90,
+  "max_prediction_error": 5.364418029785156e-07,
+  "max_validation_metric_error": 3.5999796033081566e-08,
+  "max_test_group_metric_error": 2.3167497287257532e-07,
+  "checks": [
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/element_0.1_ema_seed42",
+      "split_seed": 2026,
+      "name": "element_0.1_ema",
+      "seed": 42,
+      "checkpoint_sha256": "24c71169e79f7532a0c6a8dd1d5af47ae6d0d5fa050eb1fbb445a47f3daee6c4",
+      "validation_errors": {
+        "logloss": 3.818840910163601e-09,
+        "auc": 2.6673988573477914e-09
+      },
+      "prediction_max_abs_error": 2.384185791015625e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 2.5625677746443642e-08,
+          "auc": 6.376642880390193e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.2812698235720177e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 3.4334834420057803e-09,
+          "auc": 6.493568571741548e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.9333222300854658e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 1.868192167631122e-08,
+          "auc": 7.184744799104692e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/element_0.1_ema_seed43",
+      "split_seed": 2026,
+      "name": "element_0.1_ema",
+      "seed": 43,
+      "checkpoint_sha256": "42107657d0f05ed7d4670f5366900d2214df74ba5907280b48b1f88fde42e380",
+      "validation_errors": {
+        "logloss": 1.324944992608934e-08,
+        "auc": 4.267838304983229e-09
+      },
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 2.1070017397484264e-09,
+          "auc": 2.656934450229187e-09
+        },
+        "user_id_rare": {
+          "logloss": 2.628978701402218e-10,
+          "auc": 1.1102230246251565e-16
+        },
+        "user_id_other": {
+          "logloss": 1.6152756909804111e-09,
+          "auc": 1.7709731459092382e-09
+        },
+        "movie_id_rare": {
+          "logloss": 2.0500930952849217e-09,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 1.2168294150072256e-08,
+          "auc": 2.763363426971921e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/element_0.1_ema_seed44",
+      "split_seed": 2026,
+      "name": "element_0.1_ema",
+      "seed": 44,
+      "checkpoint_sha256": "bb715f595634ccb4393c54a836b204eed9e43e0cc909a003621027080411d752",
+      "validation_errors": {
+        "logloss": 1.2226680334848083e-08,
+        "auc": 5.334798158784793e-10
+      },
+      "prediction_max_abs_error": 2.980232238769531e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.72914614848807e-08,
+          "auc": 1.5941606923419727e-09
+        },
+        "user_id_rare": {
+          "logloss": 2.204746574197003e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 1.0586363397013798e-08,
+          "auc": 1.7709732569315406e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.8374816057598053e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 3.4824107264519455e-08,
+          "auc": 2.2106907415775368e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/field_0.05_ema_seed42",
+      "split_seed": 2026,
+      "name": "field_0.05_ema",
+      "seed": 42,
+      "checkpoint_sha256": "9a7edf44b2978e1033fac6f66768fac23688637428b35cfd0de80fe89625b804",
+      "validation_errors": {
+        "logloss": 1.42800778979435e-08,
+        "auc": 9.602635797634207e-09
+      },
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.009404526630675e-08,
+          "auc": 5.313868234324559e-10
+        },
+        "user_id_rare": {
+          "logloss": 2.8027132892294304e-08,
+          "auc": 2.052556952181206e-07
+        },
+        "user_id_other": {
+          "logloss": 5.870365693549928e-09,
+          "auc": 0.0
+        },
+        "movie_id_rare": {
+          "logloss": 1.7232274163170302e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 7.552695080459415e-09,
+          "auc": 0.0
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/field_0.05_ema_seed43",
+      "split_seed": 2026,
+      "name": "field_0.05_ema",
+      "seed": 43,
+      "checkpoint_sha256": "823ab1c7a00bc91f7335981ba81d03cbef4449b8f599d2b23ccc7f0431b171ea",
+      "validation_errors": {
+        "logloss": 1.0678356365811936e-08,
+        "auc": 4.267838304983229e-09
+      },
+      "prediction_max_abs_error": 4.76837158203125e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 2.096708917598278e-09,
+          "auc": 3.7197082081164012e-09
+        },
+        "user_id_rare": {
+          "logloss": 6.914326389217962e-09,
+          "auc": 2.052556952181206e-07
+        },
+        "user_id_other": {
+          "logloss": 8.324593459008156e-09,
+          "auc": 2.3612978239384574e-09
+        },
+        "movie_id_rare": {
+          "logloss": 8.169598109120102e-09,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 1.2168310858928777e-08,
+          "auc": 4.974054057527155e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/dropout_ema/runs/field_0.05_ema_seed44",
+      "split_seed": 2026,
+      "name": "field_0.05_ema",
+      "seed": 44,
+      "checkpoint_sha256": "5566c9472dac8e222f74debb24adb8c19b509dd31a228a6e55ac8c7018f0402d",
+      "validation_errors": {
+        "logloss": 1.1774554442567364e-08,
+        "auc": 2.6673988573477914e-09
+      },
+      "prediction_max_abs_error": 3.5762786865234375e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.0361274060954884e-09,
+          "auc": 2.656934450229187e-09
+        },
+        "user_id_rare": {
+          "logloss": 2.8651258587863992e-09,
+          "auc": 2.052556952181206e-07
+        },
+        "user_id_other": {
+          "logloss": 3.914031287965969e-08,
+          "auc": 4.7225953148100075e-09
+        },
+        "movie_id_rare": {
+          "logloss": 3.720418162433958e-08,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 1.0457290977594624e-08,
+          "auc": 1.6580179451608501e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/element_0.1_ema_seed42",
+      "split_seed": 2027,
+      "name": "element_0.1_ema",
+      "seed": 42,
+      "checkpoint_sha256": "467d56221ec4d10bfcb1be978b7999067efd280ca0bcd7dc634ccce9c9a4248e",
+      "validation_errors": {
+        "logloss": 1.3305994750467676e-08,
+        "auc": 3.1931349786518126e-09
+      },
+      "prediction_max_abs_error": 2.384185791015625e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.6357256937826747e-08,
+          "auc": 6.345605041424562e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.5958567800566925e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 2.1766146107715656e-09,
+          "auc": 6.427522625251925e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.2301721252772069e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 6.272145025576492e-09,
+          "auc": 7.1224028896921254e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/element_0.1_ema_seed43",
+      "split_seed": 2027,
+      "name": "element_0.1_ema",
+      "seed": 43,
+      "checkpoint_sha256": "41c84a50db3a04aef67243c09b81af40b2cf0242639bb196305310a89c39edfc",
+      "validation_errors": {
+        "logloss": 8.206079649131226e-09,
+        "auc": 4.257513230854215e-09
+      },
+      "prediction_max_abs_error": 2.682209014892578e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.503265112390295e-08,
+          "auc": 7.93200638504743e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.2833441809245727e-08,
+          "auc": 2.2832071933098774e-07
+        },
+        "user_id_other": {
+          "logloss": 9.84400028158916e-09,
+          "auc": 9.349123586410713e-09
+        },
+        "movie_id_rare": {
+          "logloss": 8.756115998931335e-09,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 9.936156175616162e-09,
+          "auc": 7.670280188776246e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/element_0.1_ema_seed44",
+      "split_seed": 2027,
+      "name": "element_0.1_ema",
+      "seed": 44,
+      "checkpoint_sha256": "004316bc15ffd35f2adcdbbc56a8c61311bc96b03a41dd1bd909f639e07cc25c",
+      "validation_errors": {
+        "logloss": 6.894839421622834e-09,
+        "auc": 0.0
+      },
+      "prediction_max_abs_error": 3.5762786865234375e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 3.071231263751528e-08,
+          "auc": 1.5864013436228674e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.0738678501986954e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 2.9694492420517804e-08,
+          "auc": 1.7529607765354172e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.9305604392894082e-08,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 4.125820740608077e-09,
+          "auc": 5.478771880618183e-10
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/v2_ema_seed42",
+      "split_seed": 2027,
+      "name": "v2_ema",
+      "seed": 42,
+      "checkpoint_sha256": "0e67de1e0025f0e7ab9720f749f04b282e2b237100c9c85b5c3c4d1c7820f92c",
+      "validation_errors": {
+        "logloss": 4.378145845862491e-09,
+        "auc": 1.064378363224705e-09
+      },
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 8.982879440289082e-10,
+          "auc": 5.288004478742891e-10
+        },
+        "user_id_rare": {
+          "logloss": 1.0132049754751904e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 2.15362195854496e-08,
+          "auc": 1.7529606655131147e-09
+        },
+        "movie_id_rare": {
+          "logloss": 2.808983223800965e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 1.210641570326132e-08,
+          "auc": 5.478771880618183e-10
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/v2_ema_seed43",
+      "split_seed": 2027,
+      "name": "v2_ema",
+      "seed": 43,
+      "checkpoint_sha256": "3f3bd1ef71d5ea8c49b6f2fd6bc253dbc192de9299755c3ce7ea2b40a68d8bbc",
+      "validation_errors": {
+        "logloss": 1.5428505251158242e-08,
+        "auc": 2.66094579703946e-09
+      },
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.8081139363523846e-09,
+          "auc": 1.586401232600565e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.9663090766730562e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 6.210937986139697e-09,
+          "auc": 5.843203698674415e-10
+        },
+        "movie_id_rare": {
+          "logloss": 2.1508068770437205e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 2.797166887003044e-09,
+          "auc": 2.1915086412249707e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2027/v2_ema_seed44",
+      "split_seed": 2027,
+      "name": "v2_ema",
+      "seed": 44,
+      "checkpoint_sha256": "2ec54adfd1d11cfe7e2ccf1d543ef9e74256b20653967ee2e3a761a9e8068c14",
+      "validation_errors": {
+        "logloss": 3.5999796033081566e-08,
+        "auc": 5.321891816123525e-10
+      },
+      "prediction_max_abs_error": 3.5762786865234375e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 2.9057851125280365e-09,
+          "auc": 4.7592039198463e-09
+        },
+        "user_id_rare": {
+          "logloss": 3.4304187657152596e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 1.02054117379069e-08,
+          "auc": 3.5059213310262294e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.179269459861132e-10,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 1.0714700238168007e-08,
+          "auc": 4.383017171427639e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/element_0.1_ema_seed42",
+      "split_seed": 2028,
+      "name": "element_0.1_ema",
+      "seed": 42,
+      "checkpoint_sha256": "cccfb3a3164dc15369dd360755dad4b2592a7b7970369a801b075066ccbbc155",
+      "validation_errors": {
+        "logloss": 3.000272574826823e-08,
+        "auc": 2.114872055258843e-09
+      },
+      "prediction_max_abs_error": 2.384185791015625e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 2.0308190296081108e-08,
+          "auc": 5.299732874775032e-10
+        },
+        "user_id_rare": {
+          "logloss": 2.330236831271648e-08,
+          "auc": 1.1102230246251565e-16
+        },
+        "user_id_other": {
+          "logloss": 1.9540442708354533e-08,
+          "auc": 0.0
+        },
+        "movie_id_rare": {
+          "logloss": 3.0111149684763916e-09,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 5.320188178892238e-10,
+          "auc": 5.513167700144095e-10
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/element_0.1_ema_seed43",
+      "split_seed": 2028,
+      "name": "element_0.1_ema",
+      "seed": 43,
+      "checkpoint_sha256": "985abce723b14bf92258018ee24c42e31a2c5b76b2837302bfdc6f1cb41ebe25",
+      "validation_errors": {
+        "logloss": 5.723443607941192e-09,
+        "auc": 3.1723078608436595e-09
+      },
+      "prediction_max_abs_error": 2.086162567138672e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.696781271043335e-09,
+          "auc": 3.7098133454094295e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.797966203698209e-08,
+          "auc": 2.3167497287257532e-07
+        },
+        "user_id_other": {
+          "logloss": 2.2282344025459366e-08,
+          "auc": 0.0
+        },
+        "movie_id_rare": {
+          "logloss": 1.1541265720893534e-09,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 5.314109652321264e-09,
+          "auc": 3.859216834989354e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/element_0.1_ema_seed44",
+      "split_seed": 2028,
+      "name": "element_0.1_ema",
+      "seed": 44,
+      "checkpoint_sha256": "c6335dde9ade15a9d44c312f00042587a2ef501912a9ce749b5cfd829c50692f",
+      "validation_errors": {
+        "logloss": 7.501973264822936e-09,
+        "auc": 2.6435900135624024e-09
+      },
+      "prediction_max_abs_error": 2.384185791015625e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.28064910898118e-08,
+          "auc": 4.769759920364436e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.7532502005757067e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 4.3495014812044985e-09,
+          "auc": 5.8487191756384505e-09
+        },
+        "movie_id_rare": {
+          "logloss": 5.8009329562125345e-09,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 2.4850176250090783e-08,
+          "auc": 5.513167256054885e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/v2_ema_seed42",
+      "split_seed": 2028,
+      "name": "v2_ema",
+      "seed": 42,
+      "checkpoint_sha256": "6f9cc54b6e50e38428d7f95c43a65290aa6b6734e59c39dbeecc299e0f40dc25",
+      "validation_errors": {
+        "logloss": 1.816541050914111e-08,
+        "auc": 1.0574360276294215e-09
+      },
+      "prediction_max_abs_error": 5.364418029785156e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 9.842741621746143e-09,
+          "auc": 2.1198931499100127e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.0794338312081209e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 2.34657410169703e-08,
+          "auc": 1.1697437463098481e-09
+        },
+        "movie_id_rare": {
+          "logloss": 2.4008233068251172e-08,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 8.19646323035883e-09,
+          "auc": 2.7565836280274425e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/v2_ema_seed43",
+      "split_seed": 2028,
+      "name": "v2_ema",
+      "seed": 43,
+      "checkpoint_sha256": "b5b6ef51155786b7bcaf72b246e79ded2e8427aa194893a3e58b62a1480ebf4a",
+      "validation_errors": {
+        "logloss": 9.456363192494877e-09,
+        "auc": 1.057435916607119e-09
+      },
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 1.1194957627580493e-08,
+          "auc": 5.829706606341745e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.651457415263735e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 4.154582289306319e-09,
+          "auc": 2.9243594212857715e-09
+        },
+        "movie_id_rare": {
+          "logloss": 4.32175267794932e-09,
+          "auc": 1.1102230246251565e-16
+        },
+        "movie_id_other": {
+          "logloss": 1.1482936324025417e-08,
+          "auc": 4.9618504860404755e-09
+        }
+      }
+    },
+    {
+      "source_run": "DCN_V2_latest_EMA_handoff/experiments/splitcheck_ema/runs/split2028/v2_ema_seed44",
+      "split_seed": 2028,
+      "name": "v2_ema",
+      "seed": 44,
+      "checkpoint_sha256": "51fc7f939492d39bc00cb2463597e9033f5da0d90ef00bac0d5171b813e741bd",
+      "validation_errors": {
+        "logloss": 8.095698333931978e-09,
+        "auc": 4.2297437774507785e-09
+      },
+      "prediction_max_abs_error": 4.470348358154297e-07,
+      "test_group_errors": {
+        "all": {
+          "logloss": 6.069514613127325e-09,
+          "auc": 1.0599466859773088e-09
+        },
+        "user_id_rare": {
+          "logloss": 1.1970624158585963e-08,
+          "auc": 0.0
+        },
+        "user_id_other": {
+          "logloss": 3.0684900176325414e-09,
+          "auc": 1.7546157859982259e-09
+        },
+        "movie_id_rare": {
+          "logloss": 1.6073424313756135e-08,
+          "auc": 0.0
+        },
+        "movie_id_other": {
+          "logloss": 6.954033460182529e-10,
+          "auc": 1.102633317984214e-09
+        }
+      }
+    }
+  ],
+  "problems": []
+}

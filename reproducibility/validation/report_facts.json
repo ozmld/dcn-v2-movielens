@@ -1,34 +1,359 @@
 {
   "status": "pass",
-  "report_sha256": "027d6e95518a4728f787894dc41a9e2cdb74a26491da9902f3f7d9fec2cc3925",
-  "checks": 4783,
-  "issues": [],
-  "selected_counts": {
-    "completed_trainings": 50,
-    "final_models": 48,
-    "screening_only": 2,
-    "unique_metric_rows": 240
+  "report_sha256": "71d2eabeaf0fbeb4b4ed30e76731a4f5467f59e937076f598875a27a6eaa9086",
+  "tables_checked": 8,
+  "table_rows_checked": 30,
+  "body_numeric_checks": 19,
+  "decimal_occurrences": 108,
+  "saved_configs_checked": 48,
+  "regimes": {
+    "main": [
+      0
+    ],
+    "mixema": [
+      0.9999
+    ],
+    "unequal": [
+      0.9999
+    ],
+    "baselines_ema": [
+      0.9999
+    ],
+    "dropout_ema": [
+      0.9999
+    ],
+    "splitcheck_ema": [
+      0.9999
+    ]
   },
-  "tables": 11,
-  "formulas": 3,
-  "scope": "selected three core directions plus all-EMA replication and dropout split robustness",
-  "limitations": [
-    "No new training or delivered scripts executed.",
-    "No bootstrap replay repeated; source intervals previously independently audited.",
-    "No layout assessment from Markdown; PDF text and rendering handled separately."
+  "table_checks": [
+    {
+      "table": 1,
+      "row": "Функция потерь",
+      "values": [
+        "Бинарная кросс-энтропия, BCEWithLogitsLoss"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Оптимизатор",
+      "values": [
+        "Adam"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Learning rate",
+      "values": [
+        "0.001"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Weight decay",
+      "values": [
+        "0.00001"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Batch size",
+      "values": [
+        "128"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Максимум эпох",
+      "values": [
+        "20"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Early stopping",
+      "values": [
+        "patience 3, min_delta 0.00001 по validation LogLoss"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Ограничение нормы градиента",
+      "values": [
+        "10"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Сиды обучения",
+      "values": [
+        "42, 43, 44"
+      ]
+    },
+    {
+      "table": 1,
+      "row": "Устройство",
+      "values": [
+        "Одна NVIDIA A100 80 GB"
+      ]
+    },
+    {
+      "table": 2,
+      "row": "MLP",
+      "values": [
+        "0.3201",
+        "0.312612",
+        "0.8929",
+        "0.898346"
+      ]
+    },
+    {
+      "table": 2,
+      "row": "DCN V1",
+      "values": [
+        "0.3197",
+        "0.311121",
+        "0.8935",
+        "0.899257"
+      ]
+    },
+    {
+      "table": 2,
+      "row": "DCN V2",
+      "values": [
+        "0.3170",
+        "0.306699",
+        "0.8950",
+        "0.902725"
+      ]
+    },
+    {
+      "table": 2,
+      "row": "DCN-Mix",
+      "values": [
+        "0.3160",
+        "0.310745",
+        "0.8964",
+        "0.899421"
+      ]
+    },
+    {
+      "table": 3,
+      "row": "32",
+      "values": [
+        "32",
+        "0.313694",
+        "0.898162"
+      ]
+    },
+    {
+      "table": 3,
+      "row": "48",
+      "values": [
+        "16",
+        "0.313492",
+        "0.898282"
+      ]
+    },
+    {
+      "table": 3,
+      "row": "16",
+      "values": [
+        "48",
+        "0.314041",
+        "0.897538"
+      ]
+    },
+    {
+      "table": 4,
+      "row": "16/16/16/16",
+      "values": [
+        "475 917",
+        "0.310745",
+        "0.899421"
+      ]
+    },
+    {
+      "table": 4,
+      "row": "8/8/24/24",
+      "values": [
+        "476 429",
+        "0.309991",
+        "0.900046"
+      ]
+    },
+    {
+      "table": 4,
+      "row": "8/8/16/32",
+      "values": [
+        "476 685",
+        "0.310800",
+        "0.899522"
+      ]
+    },
+    {
+      "table": 5,
+      "row": "8/8/24/24",
+      "values": [
+        "-0.000754",
+        "[-0.001368; -0.000131]"
+      ]
+    },
+    {
+      "table": 5,
+      "row": "8/8/16/32",
+      "values": [
+        "+0.000055",
+        "[-0.000599; +0.000672]"
+      ]
+    },
+    {
+      "table": 6,
+      "row": "V2 без dropout",
+      "values": [
+        "0.306699",
+        "0.902725"
+      ]
+    },
+    {
+      "table": 6,
+      "row": "Поэлементный, p=0.1",
+      "values": [
+        "0.305154",
+        "0.903836"
+      ]
+    },
+    {
+      "table": 6,
+      "row": "По полям, p=0.05",
+      "values": [
+        "0.306648",
+        "0.902669"
+      ]
+    },
+    {
+      "table": 7,
+      "row": "Поэлементный минус V2",
+      "values": [
+        "-0.001545",
+        "[-0.002214; -0.000861]"
+      ]
+    },
+    {
+      "table": 7,
+      "row": "По полям минус V2",
+      "values": [
+        "-0.000051",
+        "[-0.000715; +0.000609]"
+      ]
+    },
+    {
+      "table": 7,
+      "row": "Поэлементный минус по полям",
+      "values": [
+        "-0.001493",
+        "[-0.002271; -0.000705]"
+      ]
+    },
+    {
+      "table": 8,
+      "row": "2027",
+      "values": [
+        "0.307933",
+        "0.306719",
+        "-0.001214",
+        "[-0.001685; -0.000725]"
+      ]
+    },
+    {
+      "table": 8,
+      "row": "2028",
+      "values": [
+        "0.312720",
+        "0.311768",
+        "-0.000952",
+        "[-0.001540; -0.000360]"
+      ]
+    }
   ],
-  "pdf": {
-    "path": "report/dcn_v2_report.pdf",
-    "sha256": "7a056f9ba59bf75dccad8d087586177e8fc14c751f29b91c8e4efd0260f1377e",
-    "pages": 8,
-    "visible_source_decimal_occurrences": 148,
-    "unique_visible_source_decimals": 124,
-    "missing_decimal_occurrences": {},
-    "signed_intervals_checked": 11,
-    "missing_intervals": [],
-    "source_hyperlink_targets": 8,
-    "all_hyperlink_targets_preserved": true,
-    "stale_mixed_protocol_baselines_found": [],
-    "scope": "Text/content only; no independent visual layout review."
-  }
+  "body_checks": [
+    {
+      "label": "V2EMA vs MLPEMA delta",
+      "expected": "-0.005913"
+    },
+    {
+      "label": "V2EMA vs MLPEMA CI",
+      "expected": "[-0.007193; -0.004586]"
+    },
+    {
+      "label": "V2EMA vs V1EMA delta",
+      "expected": "-0.004422"
+    },
+    {
+      "label": "V2EMA vs V1EMA CI",
+      "expected": "[-0.005579; -0.003220]"
+    },
+    {
+      "label": "MixEMA vs V2EMA delta",
+      "expected": "0.004046"
+    },
+    {
+      "label": "MixEMA vs V2EMA CI",
+      "expected": "[0.002793; 0.005308]"
+    },
+    {
+      "label": "rank delta",
+      "expected": "-0.000202"
+    },
+    {
+      "label": "rank CI",
+      "expected": "[-0.000735; +0.000323]"
+    },
+    {
+      "label": "parameter saving",
+      "expected": "8.5%"
+    },
+    {
+      "label": "full V2 without EMA",
+      "expected": "0.312165"
+    },
+    {
+      "label": "absolute dropout gain",
+      "expected": "0.001545"
+    },
+    {
+      "label": "dropout AUC delta",
+      "expected": "0.001111"
+    },
+    {
+      "label": "dropout seed42",
+      "expected": "-0.002021"
+    },
+    {
+      "label": "dropout seed43",
+      "expected": "-0.001255"
+    },
+    {
+      "label": "dropout seed44",
+      "expected": "-0.001357"
+    },
+    {
+      "label": "2027 v2_ema AUC",
+      "expected": "0.902176"
+    },
+    {
+      "label": "2027 element_0.1_ema AUC",
+      "expected": "0.902973"
+    },
+    {
+      "label": "2028 v2_ema AUC",
+      "expected": "0.899833"
+    },
+    {
+      "label": "2028 element_0.1_ema AUC",
+      "expected": "0.899907"
+    }
+  ],
+  "findings": [],
+  "paper_table6_verified_url": "https://arxiv.org/html/2008.13535v2#S7.T6"
 }

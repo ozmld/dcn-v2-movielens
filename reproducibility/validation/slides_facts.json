@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "slides": 10,
+  "tables_compared": 5,
+  "data_rows_compared": 15,
+  "reviewed_pngs": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "source_sha256": "b5419014464a18d6b691fbcfeff212c8617019cc13cd14f40fcf40efd4ce7e22",
+  "p1": [],
+  "p2": [],
+  "notes": [
+    "All slide tables match selected CSV values and source-paper values at displayed precision.",
+    "EMA conditions and layer/expert/dropout hypothesis order match the latest author report.",
+    "Every rendered slide was visually inspected; no clipping, broken wraps, overlapping table cells or unreadable essential text found."
+  ]
+}

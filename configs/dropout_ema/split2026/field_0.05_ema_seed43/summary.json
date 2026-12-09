@@ -1,0 +1,10 @@
+{
+  "name": "field_0.05_ema",
+  "seed": 43,
+  "best_valid_logloss": 0.3054591119289398,
+  "epochs": 14,
+  "train_seconds": 218.6588372476399,
+  "parameters": 491149,
+  "peak_vram_mb": 66.0546875,
+  "run": "runs/field_0.05_ema_seed43"
+}
