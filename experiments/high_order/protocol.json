@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "experiment": "high_order",
+  "status": "frozen_before_training",
+  "split_seed": 2026,
+  "cases": {
+    "full2": {
+      "recurrence": "anchor",
+      "cross_layers": 2,
+      "ranks": null,
+      "cross_branch_degree_bound": 3
+    },
+    "factor2": {
+      "recurrence": "anchor",
+      "cross_layers": 2,
+      "ranks": [
+        90,
+        90
+      ],
+      "cross_branch_degree_bound": 3
+    },
+    "anchor4": {
+      "recurrence": "anchor",
+      "cross_layers": 4,
+      "ranks": [
+        44,
+        45,
+        45,
+        45
+      ],
+      "cross_branch_degree_bound": 5
+    },
+    "self4": {
+      "recurrence": "self",
+      "cross_layers": 4,
+      "ranks": [
+        44,
+        45,
+        45,
+        45
+      ],
+      "cross_branch_degree_bound": 16
+    }
+  },
+  "modes": {
+    "lambda0": 0.0,
+    "lambda1": 1.0
+  },
+  "training_seeds": [
+    47,
+    48,
+    49,
+    50
+  ],
+  "trainings": 32,
+  "parameters": 491149,
+  "input_dimension": 180,
+  "frozen_config": {
+    "model": "dcn_v2",
+    "embedding_dim": 30,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout_kind": "element",
+    "dropout_p": 0.1,
+    "frequency_l2": 0.0,
+    "frequency_mode": "inverse_sqrt",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 128,
+    "max_epochs": 20,
+    "min_delta": 1e-05,
+    "workers": 0,
+    "ema_decay": 0.9999,
+    "gradient_clip_norm": 10,
+    "precision": "float32",
+    "optimizer": "Adam",
+    "tf32": false,
+    "amp": false,
+    "early_stopping": false
+  },
+  "recurrences": {
+    "anchor": "x_next = x + x0 * (W*x + b)",
+    "self": "x_next = x + x * (W*x + b)"
+  },
+  "objective": "0.5*(BCE(a,y)+BCE(b,y)) + lambda*0.5*(KL(Bern(sigmoid(a))||Bern(sigmoid(b))) + KL(Bern(sigmoid(b))||Bern(sigmoid(a))))",
+  "objective_reduction": "BCE and Bernoulli KL each mean over examples; gradients flow through both stochastic passes; no KL at evaluation.",
+  "views_per_update": 2,
+  "inference_passes": 1,
+  "training": "Exactly20epochs, no early stopping; best EMA validation BCE checkpoint using min_delta1e-5; same optimizer steps across cells",
+  "test_gate": "All32trainings complete and hash-verified before authorization manifest, before any32test evaluations; no tuning or test-based winner selection",
+  "contrasts": {
+    "P": {
+      "description": "self4.lambda1 minus full2.lambda1",
+      "weights": {
+        "self4.lambda1": 1,
+        "full2.lambda1": -1
+      }
+    },
+    "I": {
+      "description": "(self4.lambda1-self4.lambda0)-(anchor4.lambda1-anchor4.lambda0)",
+      "weights": {
+        "self4.lambda1": 1,
+        "self4.lambda0": -1,
+        "anchor4.lambda1": -1,
+        "anchor4.lambda0": 1
+      }
+    }
+  },
+  "inference": {
+    "bootstrap": "paired user-cluster percentile bootstrap",
+    "replicates": 10000,
+    "seed": 20261210,
+    "aggregation": "Average per-example BCE over the four training seeds, form contrasts, then sum resampled user-cluster losses divided by resampled row counts (microaverage)",
+    "alpha": 0.05,
+    "family_size": 2,
+    "ci_descriptive": [
+      0.025,
+      0.975
+    ],
+    "ci_bonferroni": [
+      0.0125,
+      0.9875
+    ],
+    "direction": "Negative supports planned contrast",
+    "interpretation": "Conditional on these four fitted seeds and reused split2026; no confidence interval over training randomness"
+  },
+  "execution": {
+    "nodes": 2,
+    "gpus_per_node": 4,
+    "independent_workers": true,
+    "ddp": false,
+    "global_slots": 8,
+    "waves": 4,
+    "dry_run_default": true,
+    "cost_opt_in": "--train"
+  },
+  "limits": [
+    "The historical MovieLens split2026 test has already been inspected; this is not external validation.",
+    "All cases have491149parameters; leading matrix weight budget differs by under0.6%; real latency and memory must be measured, not assumed equal.",
+    "factor2 and anchor4 are descriptive controls; depth changes rank distribution, so pure depth causality is not identified.",
+    "Degree bounds apply only to the cross branch over embedding coordinates; the complete MLP-plus-sigmoid predictor is not polynomial.",
+    "No automatic winning architecture is selected from test; only P and I are confirmatory contrasts."
+  ],
+  "prior_protocol_sha256": "3eeb702c79987c829806478f43eb0f77ec728b9d37a844b698ebba9a2037a33b",
+  "frozen_sources": {
+    "dcn_project.py": "e03431fe6f9917517f78a71a2fc5e7f4c402d8a28a5a2851b95d3f0f1b24fa34",
+    "configs/dropout_ema/split2026/element_0.1_ema_seed42/config.json": "d25d672b5e228f870337d1cb725a27c32f6ad7d5fe60d9e93b29cf4b4cc02ebf",
+    "configs/dropout_ema/split2026/element_0.1_ema_seed42/data_manifest.json": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+  }
+}
