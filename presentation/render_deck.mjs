@@ -21,7 +21,7 @@ try {
   const checks = await page.evaluate(() => [...document.querySelectorAll('section.slide')].map((slide, i) => {
     const bounds = slide.getBoundingClientRect();
     const footer = slide.querySelector('.foot').getBoundingClientRect();
-    const text = [...slide.querySelectorAll('h1,p,td,th,.formula,.rank-row,.repo-link')];
+    const text = [...slide.querySelectorAll('h1,p,td,th,.formula,svg text,.cover-sub,.cover-authors,.repo-link')];
     const issues = text.flatMap(el => {
       const box = el.getBoundingClientRect();
       const isHidden = box.width === 0 && box.height === 0;
@@ -33,7 +33,7 @@ try {
       return problems.map(problem => ({ problem, text: el.textContent.slice(0,100) }));
     });
     const images = [...slide.querySelectorAll('img')].map(img => ({ loaded: img.complete && img.naturalWidth > 0, alt: img.alt }));
-    return { slide: i + 1, title: slide.querySelector('h1').textContent, issues, images };
+    return { slide: i + 1, title: slide.dataset.title || slide.querySelector('h1')?.textContent, issues, images };
   }));
   for (let i=0; i<count; i++) await slides.nth(i).screenshot({ path: path.join(qaDirectory, `slide-${String(i+1).padStart(2,'0')}.png`) });
   await page.pdf({ path: source.replace(/\.html$/, '.pdf'), width:'1920px', height:'1080px', printBackground:true, preferCSSPageSize:true });

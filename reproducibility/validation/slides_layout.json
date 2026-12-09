@@ -9,36 +9,21 @@
     },
     {
       "slide": 2,
-      "title": "Parallel и stacked",
+      "title": "Наша модель",
       "issues": [],
-      "images": [
-        {
-          "loaded": true,
-          "alt": "Parallel DCN V2 из статьи, рисунок 1b"
-        }
-      ]
+      "images": []
     },
     {
       "slide": 3,
-      "title": "Взаимодействия признаков",
+      "title": "Cross-слои",
       "issues": [],
-      "images": [
-        {
-          "loaded": true,
-          "alt": "Матричный cross-layer, рисунок 2 из статьи"
-        }
-      ]
+      "images": []
     },
     {
       "slide": 4,
-      "title": "Low-rank и смесь экспертов",
+      "title": "Условия эксперимента",
       "issues": [],
-      "images": [
-        {
-          "loaded": true,
-          "alt": "Mixture of Low-rank Experts из статьи, рисунок 3b"
-        }
-      ]
+      "images": []
     },
     {
       "slide": 5,
@@ -48,62 +33,42 @@
     },
     {
       "slide": 6,
-      "title": "Ранги между слоями",
+      "title": "Ранг между слоями",
       "issues": [],
       "images": []
     },
     {
       "slide": 7,
-      "title": "Разная ёмкость экспертов",
+      "title": "Размеры экспертов",
       "issues": [],
       "images": []
     },
     {
       "slide": 8,
-      "title": "Поэлементный dropout помог",
+      "title": "Dropout эмбеддингов",
       "issues": [],
       "images": []
     },
     {
       "slide": 9,
-      "title": "Итоги экспериментов",
+      "title": "Новые разбиения",
       "issues": [],
       "images": []
     },
     {
       "slide": 10,
-      "title": "Спасибоза внимание",
+      "title": "Лучший результат",
       "issues": [],
       "images": []
     }
   ],
   "fonts": [
     {
+      "family": "Golos Text",
+      "status": "loaded"
+    },
+    {
       "family": "Dela Gothic One",
-      "status": "loaded"
-    },
-    {
-      "family": "Golos Text",
-      "status": "loaded"
-    },
-    {
-      "family": "JetBrains Mono",
-      "status": "loaded"
-    },
-    {
-      "family": "Caveat",
-      "status": "unloaded"
-    },
-    {
-      "family": "Fira Math",
-      "status": "loaded"
-    },
-    {
-      "family": "Golos Text",
-      "status": "loaded"
-    },
-    {
-      "family": "Golos Text",
       "status": "loaded"
     },
     {

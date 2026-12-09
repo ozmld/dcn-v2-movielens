@@ -19,8 +19,8 @@
 
 ## Материалы
 
-- [Актуальный PDF](report/dcn_v2_report.pdf) и [редактируемый текст](report/REPORT.md).
-- [Презентация для защиты, PDF](presentation/DCN_V2_moskovka.pdf) и [HTML](presentation/DCN_V2_moskovka.html) в дизайн-системе «Московка», также [PPTX для редактирования](presentation/DCN_V2_moskovka_editable.pptx).
+- [Актуальный PDF](report/dcn_v2_report.pdf) и [LaTeX-исходник](report/report.tex), [текст](report/REPORT.md).
+- [Презентация для защиты, PDF](presentation/DCN_V2.pdf), [HTML](presentation/DCN_V2.html) и [редактируемая PPTX-копия](presentation/DCN_V2_editable.pptx).
 - [Протокол](docs/PROTOCOL.md), [воспроизведение](docs/REPRODUCIBILITY.md), [проверки](docs/VALIDATION.md).
 - `selection_manifest.json`: выбранные запуски, источники и общие контрольные модели.
 
@@ -55,8 +55,8 @@ python -m unittest discover -s tests -v
 python scripts/verify_results.py --check-provenance
 ```
 
-Для Jupyter установите requirements-notebooks.txt, для сборки отчёта
-requirements-report.txt. По умолчанию runner только печатает настройки:
+Для Jupyter установите requirements-notebooks.txt. Отчёт собирается из
+LaTeX с помощью Tectonic: `python3 report/build_report.py`. По умолчанию runner только печатает настройки:
 
 ```bash
 python scripts/run_config.py configs/unequal/split2026/hetero_8_8_24_24_seed42/config.json

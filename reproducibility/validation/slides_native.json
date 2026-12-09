@@ -1,128 +1,110 @@
 {
-  "status": "pass_with_documented_portability_limits",
-  "pptx": "presentation/DCN_V2_moskovka_editable.pptx",
-  "sha256": "fa0f6ca4614c473afce4b8e82e927128d93e6fa14a1060b20af555d5039d675e",
+  "status": "pass",
+  "sha256": "33208f0614e89f80b80eb63cdf3b6c2f8a16dcc6c8846a5f40f0f6d9edea6474",
+  "bytes": 71794,
   "slides": [
     {
       "slide": 1,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 10,
-      "images": 0
+      "strings": 10,
+      "chart_lines": 0,
+      "chart_points": 0,
+      "status": "pass"
     },
     {
       "slide": 2,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 14,
-      "images": 1
+      "strings": 24,
+      "chart_lines": 0,
+      "chart_points": 0,
+      "status": "pass"
     },
     {
       "slide": 3,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 14,
-      "images": 1
+      "strings": 15,
+      "chart_lines": 0,
+      "chart_points": 0,
+      "status": "pass"
     },
     {
       "slide": 4,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 13,
-      "images": 1
+      "strings": 20,
+      "chart_lines": 0,
+      "chart_points": 0,
+      "status": "pass"
     },
     {
       "slide": 5,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 1,
-      "native_text_shapes": 9,
-      "images": 0
+      "strings": 21,
+      "chart_lines": 5,
+      "chart_points": 16,
+      "status": "pass"
     },
     {
       "slide": 6,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 1,
-      "native_text_shapes": 23,
-      "images": 0
+      "strings": 17,
+      "chart_lines": 9,
+      "chart_points": 3,
+      "status": "pass"
     },
     {
       "slide": 7,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 1,
-      "native_text_shapes": 15,
-      "images": 0
+      "strings": 19,
+      "chart_lines": 11,
+      "chart_points": 3,
+      "status": "pass"
     },
     {
       "slide": 8,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 2,
-      "native_text_shapes": 9,
-      "images": 0
+      "strings": 17,
+      "chart_lines": 9,
+      "chart_points": 3,
+      "status": "pass"
     },
     {
       "slide": 9,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 16,
-      "images": 0
+      "strings": 22,
+      "chart_lines": 11,
+      "chart_points": 14,
+      "status": "pass"
     },
     {
       "slide": 10,
-      "word_and_number_coverage": "exact after NFKC/case normalization",
-      "native_tables": 0,
-      "native_text_shapes": 8,
-      "images": 0
+      "strings": 12,
+      "chart_lines": 0,
+      "chart_points": 0,
+      "status": "pass"
     }
   ],
-  "native_tables": 5,
-  "original_svg_hashes": {
-    "paper_figure_1.svg+xml": "343bee98e4e5f5b2af34f0dbb4c71cf872982fabb8cb0313718cb3a35d0a5b7b",
-    "paper_figure_2.svg+xml": "1d90a1385cd30d6c62b78f476f073db9208a71357ade683fe4ffe628db2334f6",
-    "paper_figure_3.svg+xml": "6c4cdc71e2ccfebac9b4f5ef4b34a78ed02f67a1a4a2edbd963f3e6dcba91fd7"
-  },
-  "svg_bytes_preserved": true,
-  "fonts_used": [
-    "Dela Gothic One",
-    "Golos Text",
-    "JetBrains Mono",
-    "Fira Math"
-  ],
-  "embedded_font_parts": [],
-  "render_review": {
-    "all_slides_inspected": true,
-    "png_size": [
-      1440,
-      810
+  "raster_or_svg_media": 0,
+  "editability": "All text, chart intervals, points, axes and architecture elements are native shapes. Chart elements are edited individually, without an embedded Excel workbook.",
+  "fonts": "Font families preserved. Font files are not embedded; PDF/HTML are canonical for presentation.",
+  "canonical_html_sha256": "a9a932ad28509c5477891b809f2882bae52771155f0af45e0677396a46068645",
+  "visual_review": {
+    "slides_inspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
     ],
-    "folder": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/audit_work/latest_native_slides/build/png",
-    "overlap_or_clipping": false
+    "final_slide_2_and_4_rerendered": true,
+    "clipping": false,
+    "overlap": false,
+    "application": "Artifact Tool import/render, not Microsoft PowerPoint"
   },
-  "finalizer_receipt": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/audit_work/latest_native_slides/build/validation.json",
-  "layout_warnings": [
-    {
-      "available_bottom_in": 9.2469,
-      "columns": 4,
-      "declared_bottom_in": 9.2573,
-      "estimated_native_bottom_in": 9.2826,
-      "footer_object_ids": [
-        "36",
-        "37",
-        "38",
-        "39"
-      ],
-      "kind": "native_table_overflow",
-      "overflow_in": 0.0357,
-      "rows": 3,
-      "slide": 8,
-      "table_id": "27"
-    }
+  "split_bar_widths": [
+    1369.59375,
+    171.203125,
+    171.1875
   ],
-  "known_differences": [
-    "CSS letter spacing and variable font weight 600 become native text metrics and bold 700. Minor baseline/inline spacing differences remain.",
-    "Text stays native and editable as individual visual lines, preserving authored wrapping.",
-    "Fonts are referenced, not embedded. Install the supplied font files for matching PowerPoint rendering. PDF/HTML remain canonical for showing the deck.",
-    "Three original SVGs are preserved. Exporter writes transparent 1x1 PNG fallbacks, so a modern SVG-capable viewer is required."
+  "split_bar_ratios": [
+    0.800003650734254,
+    0.10000273805069045,
+    0.09999361121505562
   ],
-  "source_modified": false,
-  "published_or_sent": false
+  "delivered_path": "presentation/DCN_V2_editable.pptx"
 }

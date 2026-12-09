@@ -1,53 +1,41 @@
 {
   "status": "pass",
-  "basis": {
-    "path": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/received/latest_2026_12_09/DCN_V2_report_updated.pdf",
-    "sha256": "d70c82ad8a684736e742b83ddb4e63e9a5c3b71c3dbc60b7e6fb315d2c6a135e"
-  },
-  "outputs": {
-    "markdown_sha256": "71d2eabeaf0fbeb4b4ed30e76731a4f5467f59e937076f598875a27a6eaa9086",
-    "pdf_sha256": "0f7ee33badfee547081d687dac7edc640f67ffc290beeeecb207403db2e046d9",
-    "builder_sha256": "941be72b31e0bfa9078f74ee51eab00b0deee1c849ac096b4b904b2d30df3972"
-  },
-  "source_decimal_values": 88,
-  "missing_source_decimal_values_excluding_heading_numbers": [],
-  "tables": 8,
+  "pages": 5,
+  "tables": 6,
   "formulas": 3,
-  "pages": 6,
-  "page_text_lengths": [
-    2279,
-    2365,
-    2505,
-    2489,
-    2083,
-    1562
-  ],
-  "visual_review": {
-    "scale_to_pixels": 1600,
+  "distinct_decimal_values_preserved": 84,
+  "equivalent_numeric_notation": {
+    "0.00001": "10^{-5}"
+  },
+  "confidence_intervals_preserved": 11,
+  "summary_records_checked": 17,
+  "source_sha256": "668cce7ce9a4c3055d3227c96f35e0c2133a66a1c3c4c4c476e12cf8dc8c88b7",
+  "markdown_sha256": "68fec476b3380e1f374c2f2656295ef90551781a522d8be1b0ffbcd9fba0adc8",
+  "pdf_sha256": "d35d9e066f7798702ecb5c6c358f8b558e26357d2c01b7774faca9e6fd9fda8c",
+  "layout": {
     "inspected_pages": [
       1,
       2,
       3,
       4,
-      5,
-      6
+      5
     ],
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
     "clipping": false,
     "overlap": false,
-    "orphan_table_captions": false,
-    "broken_cyrillic": false
+    "all_fonts_embedded": true
   },
-  "style": {
-    "base": "Dima latest PDF, 9 December 2026",
-    "separate_limitations_chapter": false,
-    "statistical_conditions": "one methods subsection",
-    "repeated_audit_or_self_defensive_framing": false
-  },
-  "limitations_of_this_check": "Decimal coverage and visual review; archive agent independently validates metrics against NPZ and primary CSV.",
-  "independent_numeric_validation": "audit_work/latest_archive/audit_result.json",
-  "primary_correction": "Latest ZIP contains EMA best.pt checkpoints, without best_raw. Text says model weights.",
-  "final_visual_review": {
-    "page_1": "Re-rendered and inspected after wording clarification",
-    "pages_2_to_6": "Pixel-identical to reviewed pages"
-  }
+  "editorial_changes": [
+    "Removed repeated opening summary and ritual local conclusions.",
+    "Collapsed introductory explanations and removed service/audit material from the research narrative.",
+    "Combined the two capacity experiments into one section.",
+    "Collected the full interval table and bootstrap conditions in a single appendix.",
+    "Replaced reportlab styling with a plain article layout and genuine TeX math."
+  ],
+  "result_rows_checked": 15,
+  "confidence_interval_rows_checked": 11,
+  "row_values_and_associations": "exact at the displayed precision",
+  "table6_source": "selected result CSVs; correct nominal/adjusted field per family",
+  "builder_sha256": "695895bf61fd3eca790f4142656b58daa232cb58a02b0ed2226daa5dad8ccf8c"
 }

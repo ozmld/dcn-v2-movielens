@@ -1,9 +1,6 @@
 {
   "status": "pass",
-  "slides": 10,
-  "tables_compared": 5,
-  "data_rows_compared": 15,
-  "reviewed_pngs": [
+  "reviewed_slides": [
     1,
     2,
     3,
@@ -15,12 +12,34 @@
     9,
     10
   ],
-  "source_sha256": "b5419014464a18d6b691fbcfeff212c8617019cc13cd14f40fcf40efd4ce7e22",
-  "p1": [],
-  "p2": [],
-  "notes": [
-    "All slide tables match selected CSV values and source-paper values at displayed precision.",
-    "EMA conditions and layer/expert/dropout hypothesis order match the latest author report.",
-    "Every rendered slide was visually inspected; no clipping, broken wraps, overlapping table cells or unreadable essential text found."
-  ]
+  "visual_findings": [],
+  "source_findings": [],
+  "coverage": {
+    "cover": "Clear typographic split; restrained palette and large title.",
+    "model": "Integrated geometry and inputs, requiring the routing repair above.",
+    "cross_variants": "Minimal mathematical comparison; no unrelated paper image.",
+    "setup": "Useful visual split and adequate type hierarchy.",
+    "replication": "One comparison and one exception to the paper ordering.",
+    "layer_ranks": "Reference zero and intervals communicate uncertainty.",
+    "experts": "Selected variant highlighted; parameter count condition visible.",
+    "dropout": "One experiment per slide and clear relative scale.",
+    "splits": "Six matched seed comparisons make robustness tangible.",
+    "ending": "Best configuration and metrics, with no unnecessary thanks page."
+  },
+  "layout": "No clipping, overlap, missing glyphs, awkward image background, or unreadable essential text found.",
+  "review_standard": "Direct inspection of every rendered PNG; not inferred from overflow metadata.",
+  "revisions_verified": {
+    "slide_2": "Continuous two-branch input-to-concatenation route; labels and dimensions stay integrated.",
+    "slide_5": "Visible distinction between per-run small points and mean large points.",
+    "notes": "All ten speaker notes rewritten as readable Russian sentences."
+  },
+  "metric_semantics": {
+    "slide_5": "Absolute test LogLoss; three seeds and mean, all EMA.",
+    "slide_6": "Delta to rank32/32; nominal95% intervals; no EMA.",
+    "slide_7": "Delta to uniform Mix; intervals adjusted for three comparisons; all EMA.",
+    "slide_8": "Delta to V2EMA; intervals adjusted for three comparisons; coordinate versus field dropout.",
+    "slide_9": "Six matched per-seed test LogLoss pairs; not confidence intervals.",
+    "formula_check": "V1 bias outside x0 multiplication; V2 bias inside x0 elementwise multiplication, as implemented."
+  },
+  "source_sha256": "e9cabfe40d88b629762b4905601f8a8b26de44ce1293075dbc3257d66ed1befc"
 }
