@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "experiment": "embedding_dropout_ema_rdrop",
+  "status": "frozen_before_training",
+  "split_seed": 2026,
+  "question": "Does symmetric Bernoulli R-Drop improve frozen element-dropout p=0.1 EMA DCN-V2 beyond an equal-two-forward-pass control?",
+  "frozen_config": {
+    "model": "dcn_v2",
+    "embedding_dim": 30,
+    "hidden": [
+      128,
+      64
+    ],
+    "cross_layers": 2,
+    "ranks": null,
+    "dropout_kind": "element",
+    "dropout_p": 0.1,
+    "frequency_l2": 0.0,
+    "frequency_mode": "inverse_sqrt",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 128,
+    "max_epochs": 20,
+    "patience": 3,
+    "min_delta": 1e-05,
+    "workers": 0,
+    "ema_decay": 0.9999,
+    "gradient_clip_norm": 10,
+    "precision": "float32",
+    "optimizer": "Adam",
+    "tf32": false,
+    "amp": false
+  },
+  "conditions": {
+    "single": {
+      "passes": 1,
+      "lambda": 0.0,
+      "objective": "BCE(a,y)"
+    },
+    "double0": {
+      "passes": 2,
+      "lambda": 0.0,
+      "objective": "0.5*(BCE(a,y)+BCE(b,y))"
+    },
+    "rdrop0.5": {
+      "passes": 2,
+      "lambda": 0.5
+    },
+    "rdrop1.0": {
+      "passes": 2,
+      "lambda": 1.0
+    }
+  },
+  "rdrop_objective": "0.5*(BCE(a,y)+BCE(b,y)) + lambda*0.5*(KL(Bern(sigmoid(a))||Bern(sigmoid(b))) + KL(Bern(sigmoid(b))||Bern(sigmoid(a))))",
+  "objective_reduction": "BCE and Bernoulli KL each mean over examples; gradients flow through both stochastic passes; no KL at evaluation.",
+  "checkpoint_selection": {
+    "metric": "validation_bce",
+    "direction": "min",
+    "model": "EMA",
+    "forward_passes": 1,
+    "early_stopping": "frozen patience/min_delta; training objective and AUC are not selection criteria"
+  },
+  "stage_a": {
+    "conditions": [
+      "single",
+      "double0",
+      "rdrop0.5",
+      "rdrop1.0"
+    ],
+    "seeds": [
+      42,
+      43
+    ],
+    "runs": 8,
+    "purpose": "exploratory validation tuning",
+    "lambda_candidates": [
+      0.5,
+      1.0
+    ],
+    "selection_metric": "arithmetic mean of best EMA validation BCE across seeds 42,43",
+    "selection_direction": "min",
+    "tie_break": "smaller lambda",
+    "test_evaluation": "forbidden before selection; this package never evaluates Stage A test"
+  },
+  "stage_b": {
+    "conditions": [
+      "single",
+      "double0",
+      "selected_rdrop"
+    ],
+    "seeds": [
+      44,
+      45,
+      46
+    ],
+    "runs": 9,
+    "gpu_waves": [
+      8,
+      1
+    ],
+    "purpose": "new confirmatory training; no retuning",
+    "test_evaluation": "only after all nine runs completed and Stage A selection manifest is frozen"
+  },
+  "claims": {
+    "primary": "selected_rdrop minus double0 test BCE",
+    "secondary": "selected_rdrop minus single test BCE",
+    "direction": "negative means improvement",
+    "familywise_alpha": 0.05,
+    "comparisons": 2,
+    "correction": "Bonferroni: two-sided 97.5% interval per comparison (also report descriptive 95% intervals)"
+  },
+  "inference": {
+    "bootstrap": "paired user-cluster percentile bootstrap",
+    "replicates": 10000,
+    "seed": 20261209,
+    "point_estimate": "arithmetic mean per-example BCE over the three fresh training seeds, then microaverage rows",
+    "resampling": "sample observed user clusters with replacement; retain all rows, preserving pairings across conditions and seeds; each replicate is sum(loss differences)/sum(row counts)",
+    "interpretation": "conditional test-user sampling interval for these three fitted seeds, not a confidence interval over training randomness; row-random split allows users in train and test"
+  },
+  "execution": {
+    "parallelism": "eight independent workers, one visible CUDA device per process; no DDP",
+    "cache": "prepare once serially; workers read the same immutable arrays.npz and metadata",
+    "dry_run_default": true,
+    "cost_opt_in": "--train",
+    "resume": "only completed runs with verified hashes; incomplete output is never overwritten"
+  },
+  "limits": [
+    "The split and dataset are reused; the historical test was already inspected. This is not a new unseen dataset.",
+    "Seed 44 occurred historically; all Stage B models are newly trained and excluded from lambda tuning.",
+    "No positive result is assumed. The only tuning candidates are lambda 0.5 and 1.0.",
+    "Stage A is exploratory; only the fixed Stage B comparison supports the planned conditional claim."
+  ],
+  "frozen_sources": {
+    "dcn_project.py": "e03431fe6f9917517f78a71a2fc5e7f4c402d8a28a5a2851b95d3f0f1b24fa34",
+    "configs/dropout_ema/split2026/element_0.1_ema_seed42/config.json": "d25d672b5e228f870337d1cb725a27c32f6ad7d5fe60d9e93b29cf4b4cc02ebf",
+    "configs/dropout_ema/split2026/element_0.1_ema_seed42/data_manifest.json": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+  }
+}
