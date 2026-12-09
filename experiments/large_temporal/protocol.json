@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "experiment": "large_temporal",
+  "status": "frozen_before_training",
+  "dataset": "MovieLens32M",
+  "data_format": "ml32m_clean_polarity_global_chrono_v1",
+  "data_manifest_sha256": "662717a0805c988fc2d0e012e08f93fd1ff775a4e92f0f9c4bd56f51ecf3b8bd",
+  "arrays_sha256": "a1c9b1d0dfcb7db9a92590fceeadc1d782b268f27c070a7a20ea38fee792b636",
+  "cache_metadata_sha256": "2c03bfa3ca06f41da0770f2c70e0c1092b3caae5f3b20f2eb325205a49bc128d",
+  "vocab_sha256": "5f0a36eb00132b3b736dc084defc0d827608d04ad885363bb68012c367748cd8",
+  "archive_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "rows": 19969723,
+  "split_policy": "Global chronological80/10/10 over retained interactions. Cut timestamp is sorted_timestamp[floor(N*fraction)]; all timestamps equal to cut go to the later split. No timestamp tie crosses splits.",
+  "cut_timestamps": [
+    1535199268,
+    1602361882
+  ],
+  "splits": {
+    "train": 15975778,
+    "valid": 1996972,
+    "test": 1996973
+  },
+  "features": [
+    "user_id",
+    "movie_id",
+    "genres_combination",
+    "release_year"
+  ],
+  "sizes": [
+    169786,
+    41404,
+    1499,
+    136
+  ],
+  "input_dimension": 120,
+  "parameters": 6437719,
+  "cases": {
+    "full2": {
+      "recurrence": "anchor",
+      "cross_layers": 2,
+      "ranks": null,
+      "cross_branch_degree_bound": 3
+    },
+    "anchor4": {
+      "recurrence": "anchor",
+      "cross_layers": 4,
+      "ranks": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "cross_branch_degree_bound": 5
+    },
+    "self4": {
+      "recurrence": "self",
+      "cross_layers": 4,
+      "ranks": [
+        29,
+        30,
+        30,
+        30
+      ],
+      "cross_branch_degree_bound": 16
+    }
+  },
+  "modes": {
+    "lambda0": 0.0,
+    "lambda1": 1.0
+  },
+  "training_seeds": [
+    51,
+    52,
+    53
+  ],
+  "trainings": 18,
+  "frozen_config": {
+    "model": "dcn_v2",
+    "embedding_dim": 30,
+    "hidden": [
+      128,
+      64
+    ],
+    "dropout_kind": "element",
+    "dropout_p": 0.1,
+    "frequency_l2": 0.0,
+    "frequency_mode": "inverse_sqrt",
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "batch_size": 2048,
+    "max_epochs": 10,
+    "min_delta": 1e-05,
+    "workers": 0,
+    "ema_decay": 0.9984011994401821,
+    "gradient_clip_norm": 10,
+    "precision": "float32",
+    "optimizer": "Adam",
+    "tf32": false,
+    "amp": false,
+    "early_stopping": false
+  },
+  "recurrences": {
+    "anchor": "x_next = x + x0 * (W*x + b)",
+    "self": "x_next = x + x * (W*x + b)"
+  },
+  "objective": "0.5*(BCE(a,y)+BCE(b,y)) + lambda*0.5*(KL(Bern(sigmoid(a))||Bern(sigmoid(b))) + KL(Bern(sigmoid(b))||Bern(sigmoid(a))))",
+  "objective_reduction": "BCE and Bernoulli KL each mean over examples; gradients flow through both stochastic passes; no KL at evaluation.",
+  "views_per_update": 2,
+  "inference_passes": 1,
+  "training": "Exactly10epochs without early stopping; best EMA validation BCE checkpoint with min_delta1e-5; same optimizer steps across cells",
+  "ema_rationale": "EMA=.9999**16 compensates16times larger minibatch2048 versus128 to approximate equal per-example decay",
+  "test_gate": "All18 complete hash-verified trainings before immutable evaluation_manifest and any test inference; no model selection or retuning from priorML1Mtest",
+  "contrasts": {
+    "P": {
+      "description": "self4.lambda1 minus full2.lambda1",
+      "weights": {
+        "self4.lambda1": 1,
+        "full2.lambda1": -1
+      }
+    },
+    "I": {
+      "description": "(self4.lambda1-self4.lambda0)-(anchor4.lambda1-anchor4.lambda0)",
+      "weights": {
+        "self4.lambda1": 1,
+        "self4.lambda0": -1,
+        "anchor4.lambda1": -1,
+        "anchor4.lambda0": 1
+      }
+    }
+  },
+  "inference": {
+    "bootstrap": "paired user-cluster percentile bootstrap",
+    "replicates": 10000,
+    "seed": 20261211,
+    "aggregation": "Mean per-example BCE over three seeds, then paired RAW-user cluster bootstrap with replacement; sum selected row losses divided by selected row count",
+    "alpha": 0.05,
+    "family_size": 2,
+    "ci_descriptive": [
+      0.025,
+      0.975
+    ],
+    "ci_bonferroni": [
+      0.0125,
+      0.9875
+    ],
+    "direction": "Negative supports planned contrast",
+    "interpretation": "Conditional on three fitted seeds under this fixed temporal split; test-user sampling interval, not training-randomness CI; raw_user_id mandatory, encoded OOV0 forbidden as cluster ID"
+  },
+  "descriptive_groups": [
+    "all",
+    "user_warm",
+    "user_cold",
+    "movie_warm",
+    "movie_cold",
+    "both_warm",
+    "both_cold",
+    "warm_user_cold_movie",
+    "cold_user_warm_movie"
+  ],
+  "primary_population": "ALL test rows; slices descriptive only, no slice selection",
+  "execution": {
+    "nodes": 2,
+    "gpus_per_node": 4,
+    "global_slots": 8,
+    "waves": [
+      8,
+      8,
+      2
+    ],
+    "jobs_per_node": [
+      9,
+      9
+    ],
+    "dry_run_default": true,
+    "cost_opt_in": "--train",
+    "ddp": false
+  },
+  "limits": [
+    "The32Mrelease and temporal split change feature schema, label filtering, time horizon and cold-start mix; differences versusML1M are not a pure scaling effect.",
+    "Test has1762704/1996973=88.27%cold-user rows; both-warm rows161278. Primary endpoint includes every test row.",
+    "MovieLens32M andML1M come from the same MovieLens family and are not guaranteed historically disjoint corpora or a new advertising domain.",
+    "Metadata is a2023snapshot, not historically versioned.",
+    "Cross-branch degree bound is3forfull2,5foranchor4,16forself4; the fullMLP+sigmoid predictor is not polynomial.",
+    "Depth and rank distributions change together; no pure depth causal claim. Actual latency and memory are measured, not assumed equal.",
+    "No complete-case subset inference if any prescribed training/evaluation fails; no positive result assumed."
+  ],
+  "frozen_sources": {
+    "dcn_project.py": "e03431fe6f9917517f78a71a2fc5e7f4c402d8a28a5a2851b95d3f0f1b24fa34",
+    "experiments/high_order/models.py": "c2252d62b45dae5cac8c5de143b7ec8cb2f06537341d479f3f210df5913fd09c",
+    "experiments/high_order/analyze.py": "58c3effe5781575e9da96b0ab327f22673bf265ee3a9281869e2d4fd720b54cd"
+  },
+  "frozen_data": {
+    "format": "ml32m_clean_polarity_global_chrono_v1",
+    "arrays_sha256": "a1c9b1d0dfcb7db9a92590fceeadc1d782b268f27c070a7a20ea38fee792b636",
+    "data_manifest_sha256": "662717a0805c988fc2d0e012e08f93fd1ff775a4e92f0f9c4bd56f51ecf3b8bd"
+  }
+}
