@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "input_root": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/audit_work/rdrop_ready/results_d942/runs",
+  "method": "Independent CPU NumPy implementation, no project analyzer imported; original FP32 epsilon clipping then FP64 row BCE, seed-average rows, paired user-cluster micro bootstrap, shared draws",
+  "reviewed_at_utc": "2026-12-09T21:20:43.396701+00:00",
+  "final_analysis_sha256": "ad959908c38b00483a33d5b70e6a349f0f38e5406c40ae989243c0d7a96124fe",
+  "selection_sha256": "bac7070ffe643f497e0e85534b6c00b5d8a52567a07bf3e745434f66e353ee6c",
+  "completed_trainings": 17,
+  "completed_test_evaluations": 9,
+  "selection": {
+    "seeds": [
+      42,
+      43
+    ],
+    "criterion": "mean best EMA validation BCE only",
+    "candidate_means": {
+      "rdrop0.5": 0.302484855055809,
+      "rdrop1.0": 0.30126555263996124
+    },
+    "winner": "rdrop1.0",
+    "selected_at_utc": "2026-12-09T21:09:42.206581+00:00",
+    "stage_a_test_artifacts_absent": true
+  },
+  "stage_b_seeds": [
+    44,
+    45,
+    46
+  ],
+  "test_rows": 73902,
+  "test_users": 5878,
+  "mean_seed_bce": {
+    "single": 0.3055180209120485,
+    "double0": 0.3052844177482075,
+    "rdrop1.0": 0.30369472865985325
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "rng_seed": 20261209,
+    "quantiles_bonferroni2": [
+      0.0125,
+      0.9875
+    ],
+    "unit": "observed user cluster",
+    "aggregation": "sum loss differences / sum interaction counts"
+  },
+  "comparisons": [
+    {
+      "comparison": "rdrop1.0 minus double0",
+      "delta_bce": -0.001589689088354264,
+      "ci95": [
+        -0.0021200190330105608,
+        -0.0010575895047210046
+      ],
+      "ci97_5_bonferroni": [
+        -0.00220127004315266,
+        -0.0009888634558946688
+      ],
+      "per_seed_delta_bce": {
+        "44": -0.0018279899862733815,
+        "45": -0.001809741726569994,
+        "46": -0.0011313355522194165
+      },
+      "all_three_seeds_improve": true,
+      "improvement_supported_familywise_0_05": true
+    },
+    {
+      "comparison": "rdrop1.0 minus single",
+      "delta_bce": -0.0018232922521951801,
+      "ci95": [
+        -0.002413164633213302,
+        -0.0012192120733545096
+      ],
+      "ci97_5_bonferroni": [
+        -0.002503134454038414,
+        -0.0011363397481352836
+      ],
+      "per_seed_delta_bce": {
+        "44": -0.0019642300021520073,
+        "45": -0.001805693540965012,
+        "46": -0.001699953213468519
+      },
+      "all_three_seeds_improve": true,
+      "improvement_supported_familywise_0_05": true
+    }
+  ],
+  "timing": {
+    "selection_before_all_B_starts": true,
+    "latest_B_training_finish_utc": "2026-12-09T21:16:04.681038+00:00",
+    "earliest_test_evaluation_utc": "2026-12-09T21:16:10.186247+00:00",
+    "all_B_finished_before_all_tests": true,
+    "minimum_barrier_gap_seconds": 5.505209
+  },
+  "maximum_abs_saved_logloss_reconciliation_error": 2.2749230388363628e-08,
+  "all_reported_numbers_match_absolute_tolerance": 1e-12,
+  "run_evidence": [
+    {
+      "mode": "single",
+      "seed": 44,
+      "prediction_sha256": "19241595bed982febe139cdb58d8efc68df7ebc82d025040acf1b69634c2a854",
+      "mean_bce": 0.3054836413938035,
+      "saved_metric_error": 2.1535386252047317e-09,
+      "training_created_at_utc": "2026-12-09T21:09:45.253389+00:00",
+      "training_finished_at_utc": "2026-12-09T21:12:13.009938+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:10.975091+00:00"
+    },
+    {
+      "mode": "single",
+      "seed": 45,
+      "prediction_sha256": "02d005762061062011a13fd6ba9147d04f5faef39048536b4f8448ae863f23bf",
+      "mean_bce": 0.3052403180049978,
+      "saved_metric_error": -1.5075293957611535e-08,
+      "training_created_at_utc": "2026-12-09T21:09:45.493571+00:00",
+      "training_finished_at_utc": "2026-12-09T21:12:02.944076+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:10.238641+00:00"
+    },
+    {
+      "mode": "single",
+      "seed": 46,
+      "prediction_sha256": "3f4e14d568930f071aec04c701d09e423d95e3a931fcbc8a077c10cb3c06aa90",
+      "mean_bce": 0.3058301033373441,
+      "saved_metric_error": -1.7703000121382928e-08,
+      "training_created_at_utc": "2026-12-09T21:09:45.489699+00:00",
+      "training_finished_at_utc": "2026-12-09T21:12:02.255366+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:10.186247+00:00"
+    },
+    {
+      "mode": "double0",
+      "seed": 44,
+      "prediction_sha256": "b3cb543dd96fb12120e83758daec06f0ece5f63a62529a786ce301d799611201",
+      "mean_bce": 0.3053474013779249,
+      "saved_metric_error": -1.1446705860951312e-08,
+      "training_created_at_utc": "2026-12-09T21:09:45.405525+00:00",
+      "training_finished_at_utc": "2026-12-09T21:12:41.857095+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:10.287414+00:00"
+    },
+    {
+      "mode": "double0",
+      "seed": 45,
+      "prediction_sha256": "3196ff7e7f7bbfdb2c2651454c08c63666d6b3df7d029495d0705875c3b85d68",
+      "mean_bce": 0.30524436619060275,
+      "saved_metric_error": -2.0005533729605673e-08,
+      "training_created_at_utc": "2026-12-09T21:10:33.157378+00:00",
+      "training_finished_at_utc": "2026-12-09T21:12:50.196604+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:52.373887+00:00"
+    },
+    {
+      "mode": "double0",
+      "seed": 46,
+      "prediction_sha256": "9186257b90a60dc292480dd6df0a48d8dabc088eaab9ce51eb3bde1b6bc61d25",
+      "mean_bce": 0.305261485676095,
+      "saved_metric_error": 2.2749230388363628e-08,
+      "training_created_at_utc": "2026-12-09T21:10:33.031234+00:00",
+      "training_finished_at_utc": "2026-12-09T21:13:01.254436+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:52.171484+00:00"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 44,
+      "prediction_sha256": "af0d6c49efdf9660f19d54caa4c7238963de86f48fb2562a43dc7877a8945e00",
+      "mean_bce": 0.30351941139165145,
+      "saved_metric_error": 1.3417637168000596e-08,
+      "training_created_at_utc": "2026-12-09T21:10:33.437352+00:00",
+      "training_finished_at_utc": "2026-12-09T21:13:44.209018+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:52.400222+00:00"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 45,
+      "prediction_sha256": "45f74fbffc0eb7ea8c239b98a5ae3f516787145fa9e034aed15831fc2af670d3",
+      "mean_bce": 0.30343462446403274,
+      "saved_metric_error": -1.5705110933961208e-08,
+      "training_created_at_utc": "2026-12-09T21:10:33.144024+00:00",
+      "training_finished_at_utc": "2026-12-09T21:13:47.529535+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:52.379772+00:00"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 46,
+      "prediction_sha256": "2f54907ee2aef9c5eaa893d909013902eeb06cb8e1eef4cd16e21e8616284116",
+      "mean_bce": 0.3041301501238756,
+      "saved_metric_error": 1.3157170297706244e-08,
+      "training_created_at_utc": "2026-12-09T21:12:45.182490+00:00",
+      "training_finished_at_utc": "2026-12-09T21:16:04.681038+00:00",
+      "test_evaluated_at_utc": "2026-12-09T21:16:14.868901+00:00"
+    }
+  ],
+  "limitations": "Conditional on three fitted seeds and reused split2026; bootstrap does not quantify new training-seed or new-dataset uncertainty.",
+  "elapsed_seconds": 0.8633568749937695
+}

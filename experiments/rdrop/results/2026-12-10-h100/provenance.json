@@ -1,0 +1,21 @@
+{
+  "job_name": "lm-mpi-job-d94287f5-2882-4f02-9470-1e4a7fa132d6",
+  "registry_id": "6c8b4181-7a8e-4960-8d33-d0a7ea3b2a7d",
+  "source_commit": "f193fae",
+  "remote_root": "/workspace-SR008.nfs3/eidlin/recsys_rdrop_20261209T204657",
+  "queue": "giga-audio",
+  "priority": "medium",
+  "gpu": "8 x NVIDIA H100 80GB HBM3 (2 nodes x4)",
+  "precision": "FP32, no AMP/TF32",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu129",
+  "numpy": "2.5.4",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "protocol_sha256": "3eeb702c79987c829806478f43eb0f77ec728b9d37a844b698ebba9a2037a33b",
+  "payload_manifest_sha256": "c70377f822fa0d4484092b640e19c68a9865301d192a57359ff4d02d73b5a202",
+  "full_archive_sha256": "c063bef55318846a96aad905d64e24cb91b69940f1e6f8d19c5cac3a0dedbdc2",
+  "completed_trainings": 17,
+  "completed_test_evaluations": 9,
+  "both_ranks_success": true
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "protocol_sha256": "3eeb702c79987c829806478f43eb0f77ec728b9d37a844b698ebba9a2037a33b",
+  "selection_manifest_sha256": "bac7070ffe643f497e0e85534b6c00b5d8a52567a07bf3e745434f66e353ee6c",
+  "selected_mode": "rdrop1.0",
+  "training_seeds": [
+    44,
+    45,
+    46
+  ],
+  "test_rows": 73902,
+  "test_users": 5878,
+  "mean_seed_bce": {
+    "single": 0.3055180209120485,
+    "double0": 0.3052844177482075,
+    "rdrop1.0": 0.30369472865985325
+  },
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261209,
+  "comparisons": [
+    {
+      "comparison": "rdrop1.0 minus double0",
+      "role": "primary",
+      "delta_bce": -0.0015896890883542768,
+      "ci95": [
+        -0.0021200190330105608,
+        -0.0010575895047210046
+      ],
+      "ci97_5_bonferroni": [
+        -0.00220127004315266,
+        -0.0009888634558946688
+      ],
+      "improvement_supported_familywise_0_05": true,
+      "per_seed_delta_bce": {
+        "44": -0.0018279899862733815,
+        "45": -0.001809741726569994,
+        "46": -0.0011313355522194167
+      }
+    },
+    {
+      "comparison": "rdrop1.0 minus single",
+      "role": "secondary",
+      "delta_bce": -0.0018232922521951955,
+      "ci95": [
+        -0.0024131646332133027,
+        -0.0012192120733545096
+      ],
+      "ci97_5_bonferroni": [
+        -0.002503134454038414,
+        -0.0011363397481352836
+      ],
+      "improvement_supported_familywise_0_05": true,
+      "per_seed_delta_bce": {
+        "44": -0.0019642300021520073,
+        "45": -0.001805693540965012,
+        "46": -0.001699953213468519
+      }
+    }
+  ],
+  "interpretation": "conditional test-user sampling interval for these three fitted seeds, not a confidence interval over training randomness; row-random split allows users in train and test",
+  "dataset_limitations": [
+    "The split and dataset are reused; the historical test was already inspected. This is not a new unseen dataset.",
+    "Seed 44 occurred historically; all Stage B models are newly trained and excluded from lambda tuning.",
+    "No positive result is assumed. The only tuning candidates are lambda 0.5 and 1.0.",
+    "Stage A is exploratory; only the fixed Stage B comparison supports the planned conditional claim."
+  ],
+  "run_evidence": [
+    {
+      "mode": "single",
+      "seed": 44,
+      "run": "stage_b/single_seed44",
+      "checkpoint_sha256": "39a131d8f8bde8b6dbf5e0dc67f2388c5652e314f46645488705bdb7239c128e",
+      "predictions_sha256": "19241595bed982febe139cdb58d8efc68df7ebc82d025040acf1b69634c2a854"
+    },
+    {
+      "mode": "single",
+      "seed": 45,
+      "run": "stage_b/single_seed45",
+      "checkpoint_sha256": "3c2b37f6e3e6571c7272548d455809d6b1db09e2f489150ceb3eb2cf4d6323a9",
+      "predictions_sha256": "02d005762061062011a13fd6ba9147d04f5faef39048536b4f8448ae863f23bf"
+    },
+    {
+      "mode": "single",
+      "seed": 46,
+      "run": "stage_b/single_seed46",
+      "checkpoint_sha256": "ad9ca233fab7d087c1958afeb6b5668b027e22eb1ed19342e9d30344f6b4ea18",
+      "predictions_sha256": "3f4e14d568930f071aec04c701d09e423d95e3a931fcbc8a077c10cb3c06aa90"
+    },
+    {
+      "mode": "double0",
+      "seed": 44,
+      "run": "stage_b/double0_seed44",
+      "checkpoint_sha256": "82c967b24a2246fe51ef1081076dbe71f995906e8c943b1d5db5169e772e9b10",
+      "predictions_sha256": "b3cb543dd96fb12120e83758daec06f0ece5f63a62529a786ce301d799611201"
+    },
+    {
+      "mode": "double0",
+      "seed": 45,
+      "run": "stage_b/double0_seed45",
+      "checkpoint_sha256": "e8675ded5319eccb7f1a7a297bade96e0b76ed2acf297fca2cf9361b66b4bdbc",
+      "predictions_sha256": "3196ff7e7f7bbfdb2c2651454c08c63666d6b3df7d029495d0705875c3b85d68"
+    },
+    {
+      "mode": "double0",
+      "seed": 46,
+      "run": "stage_b/double0_seed46",
+      "checkpoint_sha256": "335823c4daa525d2b4c4516da009c3de91c5b19ecf1ff7becac8ed0097523ade",
+      "predictions_sha256": "9186257b90a60dc292480dd6df0a48d8dabc088eaab9ce51eb3bde1b6bc61d25"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 44,
+      "run": "stage_b/rdrop1.0_seed44",
+      "checkpoint_sha256": "08ff9938222d527093475b1f7750024558a9d475036d4a83bf9e5b16ad43c5dd",
+      "predictions_sha256": "af0d6c49efdf9660f19d54caa4c7238963de86f48fb2562a43dc7877a8945e00"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 45,
+      "run": "stage_b/rdrop1.0_seed45",
+      "checkpoint_sha256": "6ce77ddd85df913b6181b782843c03d4e587007222ccdba4f056a61c9bc2b2ea",
+      "predictions_sha256": "45f74fbffc0eb7ea8c239b98a5ae3f516787145fa9e034aed15831fc2af670d3"
+    },
+    {
+      "mode": "rdrop1.0",
+      "seed": 46,
+      "run": "stage_b/rdrop1.0_seed46",
+      "checkpoint_sha256": "d7e3c4c2686ce35c0db56c9010b4897c4a26d9cf49f2368d0372b0c4fea2f2be",
+      "predictions_sha256": "2f54907ee2aef9c5eaa893d909013902eeb06cb8e1eef4cd16e21e8616284116"
+    }
+  ]
+}

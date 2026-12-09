@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "selected",
+  "stage": "A",
+  "protocol_sha256": "3eeb702c79987c829806478f43eb0f77ec728b9d37a844b698ebba9a2037a33b",
+  "split_seed": 2026,
+  "selection_metric": "mean_validation_bce",
+  "training_seeds": [
+    42,
+    43
+  ],
+  "winner_mode": "rdrop1.0",
+  "winner_lambda": 1.0,
+  "candidate_means": {
+    "rdrop0.5": 0.302484855055809,
+    "rdrop1.0": 0.30126555263996124
+  },
+  "run_evidence": [
+    {
+      "relative_run": "stage_a/single_seed42",
+      "mode": "single",
+      "seed": 42,
+      "validation_bce": 0.3041139245033264,
+      "metadata_sha256": "370eb1a0d247a5169831fb40619b1e88e4b7fa22f528d34f7b82bf3c92c8045b",
+      "best_validation_sha256": "3c65bc4b1390b4713e7962f92765214dc5b1c66366a10c5438a988e65f75a4e9",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/single_seed43",
+      "mode": "single",
+      "seed": 43,
+      "validation_bce": 0.30317163467407227,
+      "metadata_sha256": "aa1891a852ab1a2149df5ba373224da3aa8989b6732153d5abfb2c84ae9ab74b",
+      "best_validation_sha256": "56d36782692a59d1b432218e48ce7882666877b182bfadb49cc344ad0f55157a",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/double0_seed42",
+      "mode": "double0",
+      "seed": 42,
+      "validation_bce": 0.3038741946220398,
+      "metadata_sha256": "3839e8f98f7d69b3ab178e2c346078ccbb9d7f5902dfb02aea0035d1b87c75ba",
+      "best_validation_sha256": "6d69b98c6e296a7a59c07f994f1dcf7b40a7fe2b787e78a59befeb22bb8a6ce1",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/double0_seed43",
+      "mode": "double0",
+      "seed": 43,
+      "validation_bce": 0.30301716923713684,
+      "metadata_sha256": "51651927462f3fb9a8eb5367479af87f0399ecff67ec9f0765b4855350b5ce29",
+      "best_validation_sha256": "49b622ecd976905d13bde113e185691e360dac276d04b704fe6a5e1c270ad268",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/rdrop0.5_seed42",
+      "mode": "rdrop0.5",
+      "seed": 42,
+      "validation_bce": 0.3028596043586731,
+      "metadata_sha256": "1db65890102708eabbf0ec46c4e34c937cf90c863bd8c799c98cca5d45442747",
+      "best_validation_sha256": "5b507d8c9cb2f313ace8683f6af1410cbae2b30e86b6a2c6fbedd710386cdf07",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/rdrop0.5_seed43",
+      "mode": "rdrop0.5",
+      "seed": 43,
+      "validation_bce": 0.30211010575294495,
+      "metadata_sha256": "e241c7a3abea2494053d8354e3bdb3a41e7f36dee323c0a79617c285e70ff6a8",
+      "best_validation_sha256": "54e69617be666d5f180f8f2ebd1fd6ae8490fc2b170d121977de4ad6cbf3bb48",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/rdrop1.0_seed42",
+      "mode": "rdrop1.0",
+      "seed": 42,
+      "validation_bce": 0.30152246356010437,
+      "metadata_sha256": "d89e26514d8786524fa221d2e782d2824984702797c9a6fad0d02cf14873f2d9",
+      "best_validation_sha256": "78abf016cb7286f3d276172111cd1e846542111767a6fd2399f2312cfad9ec41",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "relative_run": "stage_a/rdrop1.0_seed43",
+      "mode": "rdrop1.0",
+      "seed": 43,
+      "validation_bce": 0.3010086417198181,
+      "metadata_sha256": "456d87d64a3f1c8edd2da8841d82ee35f3c82f5ab7b558e7df638d93eb50b1a8",
+      "best_validation_sha256": "5a195fcbfdc2a560ce80764a4c7c99823d1128eaf71f4043b83dbfd0a2af76c7",
+      "data_manifest_sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    }
+  ],
+  "selected_at_utc": "2026-12-09T21:09:42.206581+00:00"
+}
