@@ -1,89 +1,79 @@
-<!-- deck: DCN V2 -->
-<section class="slide cover" data-title="DCN V2">
- <div class="cover-top">Рекомендательные системы <span>МФТИ, 2026</span></div>
- <div class="cover-title">DCN<br><span>V2</span></div>
- <div class="cover-sub">Взаимодействия признаков<br>и регуляризация<br>на MovieLens-1M</div>
- <div class="cover-authors">Дмитрий Авербух<br>Иван Эйдлин</div>
- <aside class="notes">0:00–0:15. Воспроизвели DCN V2 на MovieLens-1M и проверили три изменения: ранг между слоями, размеры экспертов Mix и dropout эмбеддингов. Основной источник: Wang et al. https://arxiv.org/abs/2008.13535v2</aside>
+<!-- === COVER === -->
+<section class="slide active cover" data-title="DCN V2">
+ <p class="cover-context">MovieLens-1M</p><p class="cover-date">МФТИ, 9 декабря 2026</p>
+ <h1 class="cover-title reveal" data-edit>DCN V2</h1>
+ <p class="cover-sub reveal" data-edit>Взаимодействия признаков.<br>Три эксперимента.</p>
+ <div class="cover-visual reveal">{{cover_matrix}}</div>
+ <p class="cover-caption">Средние модули весов cross-слоя.<br>Блоки по 30 × 30 координат.</p>
+ <p class="cover-authors">Дмитрий Авербух<br>Иван Эйдлин</p><div class="cover-rule"></div>
+ <aside class="notes">0:00–0:15. Воспроизвели DCN V2 на MovieLens-1M и проверили три гипотезы о распределении ёмкости и регуляризации. На обложке средние модули весов первого cross-слоя обученной V2 с EMA, по блокам 30×30. Это визуализация весов, не оценка важности признаков. Wang et al. https://arxiv.org/abs/2008.13535v2</aside>
 </section>
-<section class="slide" data-title="Наша модель">
- <header><span>Модель</span><span>02</span></header>
- <h1>Один вход, две ветви</h1>
- <div class="model-canvas">
-  <div class="model-input"><div class="fields"><span>user</span><span>movie</span><span>gender</span><span>age</span><span>occupation</span><span>zip</span></div><div class="vector"><i></i><i></i><i></i><i></i><i></i><i></i></div><p>6 эмбеддингов по 30</p><div class="dimension">x₀ <small>180</small></div></div>
-  <div class="split-wire"></div>
-  <div class="branch cross"><span class="branch-name">Cross</span><span>2 слоя</span><strong>180</strong></div>
-  <div class="branch deep"><span class="branch-name">MLP</span><span>128 / 64</span><strong>64</strong></div>
-  <div class="join-wire"></div>
-  <div class="model-output"><span>Конкатенация</span><strong>244</strong><span>Линейная голова</span><b>logit</b></div>
- </div>
- <p class="below-model">Рейтинги 1–2: отрицательная метка. 4–5: положительная. Рейтинг 3 исключаем.</p>
- <aside class="notes">0:15–0:55. Используем parallel: один вектор из шести эмбеддингов независимо поступает в Cross и MLP. Выходы длины 180 и 64 конкатенируем, линейная голова выдаёт logit. В MLP-бейзлайне cross-ветви нет. Источник: dcn_project.py.</aside>
+<!-- === REPRODUCTION: RANKING WITHIN EACH PROTOCOL === -->
+<section class="slide light" data-title="Воспроизведение">
+ <h2 data-edit>В статье выигрывает Mix.<br>У нас V2</h2>
+ <p class="lede" data-edit>Сравниваем порядок моделей в каждой постановке</p>
+ <div class="visual">{{ranking}}</div>
+ <p class="caption">В нашей реализации все четыре модели обучены с EMA, по три сида.</p><span class="foot">2 / 10</span>
+ <aside class="notes">0:15–1:00. На графиках разница со своей V2, поэтому здесь видно изменение порядка моделей, а не соревнование абсолютных метрик двух протоколов. Статья, LogLoss: MLP0.3201, V1 0.3197, V2 0.3170, Mix0.3160. У нас: MLP0.312612, V1 0.311121, V2 0.306699, Mix0.310745. V2 лучше MLP и V1 на всех трёх соответствующих сидах. В статье пять запусков, у нас три; отличаются split, поля, инициализация и подбор параметров. Источники: таблица 6 статьи, results/replication_ema.</aside>
 </section>
-<section class="slide" data-title="Cross-слои">
- <header><span>Архитектура</span><span>03</span></header>
- <h1>Что меняется в Cross</h1>
- <div class="cross-compare">
-  <div><div class="variant">V1</div><div class="formula">h′ = h + x₀(wᵀh) + b</div><p>Одна комбинация<br>для всех координат</p></div>
-  <div><div class="variant accent">V2</div><div class="formula">h′ = h + x₀ ⊙ (Wh + b)</div><p>Своя строка W<br>для каждой координаты</p></div>
- </div>
- <div class="mix-line"><span class="mix-label">Mix</span><div><span class="formula">180 → r → r → 180</span><p>Четыре нелинейных эксперта. Softmax-gate смешивает их выходы.</p></div></div>
- <aside class="notes">0:55–1:40. В V1 скаляр wᵀh общий для координат. В V2 матрица W задаёт отдельные веса для каждой координаты. В нашем нелинейном Mix работают четыре эксперта с двумя tanh внутри каждого; r обозначает внутреннюю ширину. Источник: Wang et al., §3.2 и формула 4. https://arxiv.org/html/2008.13535v2</aside>
+<!-- === THE CROSS OPERATION === -->
+<section class="slide" data-title="Cross и Mix">
+ <h2 data-edit>Как Cross строит<br>взаимодействия</h2>
+ <p class="lede" data-edit>V1, полная матрица V2 и смесь четырёх экспертов</p>
+ <div class="visual">{{mechanism}}</div><span class="foot">3 / 10</span>
+ <aside class="notes">1:00–1:50. V1 использует скаляр wᵀh, общий для координат. В V2 каждой координате соответствует собственная строка W. Cross-член умножается поэлементно на исходный x0 и складывается с текущим h. В V1 bias находится снаружи произведения, в V2 внутри. Mix вычисляет все четыре нелинейных эксперта; softmax-gate зависит от текущего представления и смешивает выходы. Внутри эксперта две tanh, поэтому r означает внутреннюю ширину. Источник: Wang et al., §3.2, формула 4; dcn_project.py.</aside>
 </section>
-<section class="slide" data-title="Условия эксперимента">
- <header><span>Эксперимент</span><span>04</span></header>
- <h1>MovieLens-1M</h1>
- <div class="protocol-top"><div><strong>739 012</strong><p>взаимодействий после фильтрации</p></div><div class="seeds"><span>Сиды обучения</span><b>42 / 43 / 44</b></div></div>
- <div class="split-chart"><div style="flex:8">80%<span>train</span></div><div style="flex:1">10%<span>validation</span></div><div style="flex:1">10%<span>test</span></div></div>
- <div class="protocol-bottom"><p><b>Adam</b><span>lr = 0,001</span></p><p><b>До 20 эпох</b><span>early stopping</span></p><p><b>EMA 0,9999</b><span>кроме серии рангов слоёв</span></p></div>
- <aside class="notes">1:40–2:05. Основное случайное разбиение имеет seed 2026; словари строятся только по train. Batch 128, weight decay 1e-5, clip norm 10, patience 3 и min_delta 1e-5. Везде, кроме опыта с рангами слоёв, validation и test оцениваем с EMA. Полные условия обучения и bootstrap описаны в отчёте.</aside>
+<!-- === IMPLEMENTATION AS A MAP OF THE EXPERIMENTS === -->
+<section class="slide" data-title="Карта гипотез">
+ <h2 data-edit>Три изменения<br>в устройстве модели</h2>
+ <p class="lede" data-edit>Dropout на входе, ранги слоёв и размеры экспертов</p>
+ <div class="visual">{{architecture}}</div><span class="foot">4 / 10</span>
+ <aside class="notes">1:50–2:30. Используем parallel: один вектор x0 поступает в Cross и MLP. Шесть категориальных эмбеддингов по 30 дают 180 координат. В Cross два слоя, у MLP размеры 128 и 64; выходы 180 и 64 конкатенируются в 244 и поступают в линейную голову. H3 находится до раздвоения на обе ветви. H1 и H2 относятся к разным вариантам cross-ветви и проверялись в отдельных сериях; это не три одновременно включённые модификации. Поля: user_id, movie_id, gender, age, occupation, zip.</aside>
 </section>
-<section class="slide" data-title="Сравнение архитектур">
- <header><span>Воспроизведение</span><span>05</span></header>
- <h1>Полная V2 оказалась лучше</h1>
- <p class="subhead">EMA во всех четырёх моделях</p>
- <div class="chart" data-chart="architectures"></div>
- <p class="chart-note">В статье лучший результат у Mix. В нашей конфигурации выигрывает V2.</p>
- <aside class="notes">2:05–2:50. Мелкие точки показывают три отдельных запуска, крупные точки их среднее. Полная V2 с EMA получила LogLoss 0.306699 и превзошла MLP и V1, как в статье. Mix с LogLoss 0.310745 в нашей конфигурации уступил V2. Протоколы отличаются, поэтому абсолютные метрики двух работ напрямую не сравниваем. Источники: results/replication_ema и таблица 6 статьи.</aside>
+<!-- === ONE COMMON EXPERIMENT PROTOCOL === -->
+<section class="slide" data-title="Протокол">
+ <h2 data-edit>Общие данные<br>и настройки обучения</h2>
+ <p class="lede" data-edit>Рейтинги 1–2: метка 0. Рейтинги 4–5: метка 1. Рейтинг 3 исключаем.</p>
+ <div class="visual">{{protocol}}</div><span class="foot">5 / 10</span>
+ <aside class="notes">2:30–3:00. Основной random split seed 2026 в пропорции 80/10/10; словари и статистики только по train, неизвестной категории присваиваем 0. BCE, Adam lr 0.001, weight decay1e-5, batch 128, clip 10, максимум 20 эпох, early stopping patience 3/min_delta 1e-5. Веса выбираем по validation LogLoss. Для архитектур, экспертов и итогового dropout EMA 0.9999; для рангов слоёв EMA выключена. Внутри каждого сравнения режим одинаковый. Средние метрики трёх запусков, без ансамблирования. Bootstrap пересэмплирует пользователей при фиксированных моделях; полные условия в отчёте.</aside>
 </section>
-<section class="slide" data-title="Ранг между слоями">
- <header><span>Гипотеза 1</span><span>06</span></header>
- <h1>Перераспределили ранг между слоями</h1>
- <p class="subhead">W = UVᵀ, одинаковые 449 389 параметров, без EMA</p>
- <div class="chart" data-chart="layers"></div>
- <p class="chart-note">Оба интервала разницы пересекают ноль.</p>
- <aside class="notes">2:50–3:35. При суммарном ранге 64 сравнили 32/32, 48/16 и 16/48. Оба интервала разницы с 32/32 включают ноль. Полная V2 без EMA получила LogLoss 0.312165; факторизация сократила число параметров на 8.5%, но все три варианта уступили полной матрице. Интервалы номинальные 95%, user-cluster bootstrap, 2000 повторов. Источник: results/layer_ranks.</aside>
+<!-- === H1: REALLOCATION UNDER AN EXACT PARAMETER BUDGET === -->
+<section class="slide" data-title="Ранги слоёв">
+ <h2 data-edit>Перенос ранга<br>не дал явного выигрыша</h2>
+ <p class="lede" data-edit>Суммарный ранг 64. Во всех вариантах 449 389 параметров, без EMA.</p>
+ <div class="visual">{{layers}}</div><span class="foot">6 / 10</span>
+ <aside class="notes">3:00–3:45. При W=UVᵀ сравнили ранги 32/32, 48/16 и 16/48. Средние LogLoss 0.313694, 0.313492, 0.314041. Для 48/16 разница−0.000202, интервал[−0.000735; +0.000323]; для 16/48 +0.000347, интервал[−0.000116; +0.000820]. Оба включают ноль. Номинальные 95% интервалы, 2000 повторов. Полная V2 без EMA имеет 491149 параметров и LogLoss 0.312165: факторизация сократила модель на 8.5%, но эти варианты хуже полной матрицы. Скорость не измеряли. Источник: results/layer_ranks.</aside>
 </section>
+<!-- === H2: WIDTH IS A VISIBLE EXPERIMENTAL VARIABLE === -->
 <section class="slide" data-title="Размеры экспертов">
- <header><span>Гипотеза 2</span><span>07</span></header>
- <h1>Умеренно разные эксперты помогли</h1>
- <p class="subhead">Контроль: 16 / 16 / 16 / 16. Все варианты с EMA</p>
- <div class="chart" data-chart="experts"></div>
- <p class="chart-note">У вариантов на 512 и 768 параметров больше, чем у контроля.</p>
- <aside class="notes">3:35–4:20. Умеренный вариант 8/8/24/24 получил LogLoss 0.309991 против 0.310745 у равномерного Mix, улучшение есть на всех трёх сидах. Более сильный перекос не помог. Из-за матриц C размера r×r бюджеты немного различаются. Полная V2 с EMA остаётся лучше. Интервалы: 10000 повторов, user-cluster bootstrap, поправка на три контраста. Источник: results/expert_ranks.</aside>
+ <h2 data-edit>Умеренно разные<br>эксперты помогли Mix</h2>
+ <p class="lede" data-edit>Четыре эксперта, суммарная ширина 64, EMA во всех вариантах</p>
+ <div class="visual">{{experts}}</div>
+ <p class="caption">На 512 / 768 параметров больше контроля. Полная V2 лучше: 0,306699.</p><span class="foot">7 / 10</span>
+ <aside class="notes">3:45–4:25. Полосы показывают внутренние ширины экспертов; это не доли вероятности gate. Умеренный вариант 8/8/24/24 получил LogLoss 0.309991 против 0.310745 у uniform16/16/16/16, лучше на всех 3 сидах. Скорректированный интервал разницы[−0.001368; −0.000131]. Более сильный 8/8/16/32 получил 0.310800, разница+0.000055, интервал[−0.000599; +0.000672]. Из-за матриц C размера r×r бюджеты немного различаются. Полная V2 с EMA остаётся лучше. User-cluster bootstrap 10000, поправка на 3 контраста. Источник: results/expert_ranks.</aside>
 </section>
-<section class="slide" data-title="Dropout эмбеддингов">
- <header><span>Гипотеза 3</span><span>08</span></header>
- <h1>Dropout координат снизил LogLoss</h1>
- <p class="subhead">Dropout перед обеими ветвями, EMA во всех вариантах</p>
- <div class="chart" data-chart="dropout"></div>
- <p class="chart-note">Поэлементный p = 0,1. По полям p = 0,05.</p>
- <aside class="notes">4:20–5:05. Поэлементный dropout обнуляет координаты, dropout по полям весь 30-мерный вектор. Вероятности выбраны по прежней validation-серии и здесь не менялись. У поэлементного варианта LogLoss 0.305154 и ROC-AUC 0.903836, выигрыш по LogLoss есть на всех трёх сидах. Интервалы: 10000 повторов, user-cluster bootstrap, поправка на три сравнения. Источник: results/embedding_dropout.</aside>
+<!-- === H3: THE OPERATION AND ITS EFFECT === -->
+<section class="slide" data-title="Dropout">
+ <h2 data-edit>Dropout координат<br>улучшил полную V2</h2>
+ <p class="lede" data-edit>Операция применяется перед обеими ветвями, все модели с EMA</p>
+ <div class="visual">{{dropout}}</div><span class="foot">8 / 10</span>
+ <aside class="notes">4:25–5:15. Слева схемы, не сохранённые активации. Поэлементный dropout независимо обнуляет координаты. Dropout по полям с вероятностью 0.05 отключает весь 30-мерный вектор; показан случай отключения. Вероятности выбраны по прежней validation-серии и здесь не менялись. V2 с EMA:LogLoss 0.306699/ROC-AUC 0.902725; координаты:0.305154/0.903836; поля:0.306648/0.902669. Поэлементный вариант лучше на всех трёх сидах, поля убедительного выигрыша не дали. Интервалы 10000 повторов, поправка на 3 сравнения. Источник: results/embedding_dropout.</aside>
 </section>
-<section class="slide" data-title="Новые разбиения">
- <header><span>Проверка dropout</span><span>09</span></header>
- <h1>Выигрыш сохранился на двух разбиениях</h1>
- <p class="subhead">V2 с EMA и поэлементным dropout p = 0,1</p>
- <div class="chart" data-chart="splits"></div>
- <p class="chart-note">LogLoss улучшился во всех шести парах сидов.</p>
- <aside class="notes">5:05–5:45. На разбиениях 2027 и 2028 обучили контроль и dropout с EMA, по три сида: всего 12 обучений. Каждая пара на графике относится к одному сиду. Средние разницы LogLoss равны −0.001214 и −0.000952. Оба интервала с поправкой на два сравнения исключают ноль. Это тот же MovieLens с частично пересекающимися взаимодействиями. Источник: results/dropout_splitcheck.</aside>
+<!-- === REPEAT THE EFFECT ON TWO NEW SPLITS === -->
+<section class="slide" data-title="Три разбиения">
+ <h2 data-edit>Dropout помог<br>на трёх разбиениях</h2>
+ <p class="lede" data-edit>Та же вероятность p = 0,1 и те же настройки обучения</p>
+ <div class="visual">{{stability}}</div>
+ <p class="caption">Тот же MovieLens-1M, новые разбиения 2027 и 2028.</p><span class="foot">9 / 10</span>
+ <aside class="notes">5:15–6:00. Девять пар относятся к LogLoss:3trainingseeds×3splits2026/2027/2028. На дополнительных split обучили 12 моделей, по 2 варианта×3 сида×2split. Средние разницы 2026−0.001545, 2027−0.001214, 2028−0.000952. Интервалы 2026[−0.002214; −0.000861], 2027[−0.001685; −0.000725], 2028[−0.001540; −0.000360]. Все исключают 0. Поправки:3 контраста для 2026, 2 длядополнительныхразбиений, 10000bootstrap повторов. Разбиения частично пересекаются; это не независимые датасеты. 9/9 не относится к ROC-AUC. Источники: results/embedding_dropout и dropout_splitcheck.</aside>
 </section>
-<section class="slide ending" data-title="Лучший результат">
- <header><span>Результат</span><span>10</span></header>
- <h1>V2 + EMA + dropout</h1>
- <p class="end-sub">Лучшая из проверенных конфигураций на основном разбиении</p>
- <div class="end-metrics"><div><strong>0,305154</strong><span>LogLoss</span></div><div><strong>0,903836</strong><span>ROC-AUC</span></div></div>
- <p class="end-caption">Поэлементный dropout p = 0,1.<br>Выигрыш по LogLoss на трёх разбиениях.</p>
- <a href="https://github.com/ozmld/dcn-v2-movielens">github.com/ozmld/dcn-v2-movielens</a>
- <aside class="notes">5:45–6:20. Лучший результат на основном разбиении получила полная V2 с EMA и поэлементным dropout. Регуляризация улучшила LogLoss также на двух новых разбиениях. Полные метрики, интервалы и остальные эксперименты доступны в отчёте и репозитории.</aside>
+<!-- === THE CONFIGURATION WE KEEP === -->
+<section class="slide light" data-title="Итог">
+ <h2 class="final-title" data-edit>V2 + EMA +<br>dropout координат</h2>
+ <p class="final-sub" data-edit>Лучшая проверенная конфигурация на основном разбиении</p>
+ <div class="metric loss"><b>0,305154</b><span>LogLoss</span></div>
+ <div class="metric auc"><b>0,903836</b><span>ROC-AUC</span></div>
+ <p class="final-path" data-edit>Ранги слоёв: явного выигрыша нет.<br>Размеры экспертов улучшили Mix.<br>Dropout помог на трёх разбиениях.</p>
+ <a class="repo" href="https://github.com/ozmld/dcn-v2-movielens">github.com/ozmld/dcn-v2-movielens</a><span class="foot">10 / 10</span>
+ <aside class="notes">6:00–6:40. V2 сохранила преимущество над MLP и V1. Распределение ранга не дало явного улучшения, умеренно неодинаковые эксперты улучшили свой Mix-контроль. Лучший результат среди проверенных конфигураций на split 2026 дала полная V2 с EMA и dropoutp0.1. Выигрыш по LogLoss сохранился ещё на двух разбиениях. Полные таблицы и интервалы есть в отчёте и репозитории. Дальше вопросы.</aside>
 </section>

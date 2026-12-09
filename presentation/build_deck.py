@@ -1,14 +1,19 @@
-"""Build a self-contained research presentation from its text and saved results."""
+"""Build the self-contained C-direction deck from saved experimental results."""
 
 import base64
 import csv
 import html
+import json
+import math
 from pathlib import Path
+import random
 import re
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT.parent / "results"
-INK, MUTED, ACCENT, LINE = "#252126", "#817777", "#7A1C34", "#DAD2CB"
+FG, MUTED, ACCENT, LINE = "#E3F3EB", "#A8CDCB", "#C2F2DB", "#37666B"
+LIGHT = {"fg": "#052B31", "muted": "#3F6667", "accent": "#0B6A71", "line": "#A0C2BC"}
+DARK = {"fg": FG, "muted": MUTED, "accent": ACCENT, "line": LINE}
 
 
 def rows(family, filename):
@@ -16,13 +21,32 @@ def rows(family, filename):
         return list(csv.DictReader(source))
 
 
+def summary(family, name, split=2026):
+    return next(
+        r
+        for r in rows(family, "summary.csv")
+        if r["name"] == name and r["group"] == "all" and int(r["split_seed"]) == split
+    )
+
+
+def comparison(family, name, split=2026):
+    return next(
+        r
+        for r in rows(family, "comparisons.csv")
+        if r["model_a"] == name and int(r["split_seed"]) == split
+    )
+
+
 def number(value, digits=6, signed=False):
-    spec = f"{'+' if signed else ''}.{digits}f"
-    return format(float(value), spec).replace("-", "−").replace(".", ",")
+    return (
+        format(float(value), f"{'+' if signed else ''}.{digits}f")
+        .replace("-", "−")
+        .replace(".", ",")
+    )
 
 
-def text(x, y, value, size=30, color=INK, anchor="start", weight=400):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" text-anchor="{anchor}" font-weight="{weight}">{html.escape(str(value))}</text>'
+def text(x, y, value, size=32, color=FG, weight=400, anchor="start", font="Manrope"):
+    return f'<text x="{x}" y="{y}" font-family="{font}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>'
 
 
 def line(x1, y1, x2, y2, color=LINE, width=2):
@@ -31,163 +55,295 @@ def line(x1, y1, x2, y2, color=LINE, width=2):
     )
 
 
-def circle(x, y, radius=12, color=ACCENT):
+def rect(x, y, width, height, color, radius=0):
+    return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{color}" rx="{radius}"/>'
+
+
+def dot(x, y, color=ACCENT, radius=13):
     return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}"/>'
 
 
-def svg(content, label):
+def svg(elements, label, width=1728, height=600):
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1728 580" role="img" aria-label="'
-        + html.escape(label)
-        + '">'
-        + "".join(content)
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(label)}">'
+        + "".join(elements)
         + "</svg>"
     )
 
 
-def axes(content, minimum, maximum, ticks, label, left=530, right=1460):
+def interval(elements, x, y, row, color=ACCENT):
+    low = row["adjusted_low"] or row["ci95_low"]
+    high = row["adjusted_high"] or row["ci95_high"]
+    left, right = x(float(low)), x(float(high))
+    elements.append(line(left, y, right, y, color, 5))
+    elements.extend(line(edge, y - 10, edge, y + 10, color, 3) for edge in [left, right])
+    elements.append(dot(x(float(row["mean_logloss_delta"])), y, color))
+
+
+def axis(elements, left, right, top, bottom, minimum, maximum, ticks, palette=DARK):
     def position(value):
         return left + (float(value) - minimum) / (maximum - minimum) * (right - left)
 
+    digits = 4 if any(abs(t * 1000 - round(t * 1000)) > 1e-8 for t in ticks) else 3
     for value in ticks:
-        x = position(value)
-        content.append(line(x, 68, x, 485, INK if value == 0 else LINE, 2 if value == 0 else 1))
-        content.append(
-            text(
-                x,
-                535,
-                number(
-                    value, 4 if any(abs(t * 1000 - round(t * 1000)) > 1e-8 for t in ticks) else 3
-                ),
-                27,
-                MUTED,
-                "middle",
+        px = position(value)
+        elements.append(
+            line(
+                px,
+                top,
+                px,
+                bottom,
+                palette["muted"] if value == 0 else palette["line"],
+                2 if value == 0 else 1,
             )
         )
-    content.append(text(left, 28, label, 25, MUTED))
+        elements.append(
+            text(px, bottom + 48, number(value, digits), 26, palette["muted"], anchor="middle")
+        )
     return position
 
 
-def architectures():
-    family = "replication_ema"
-    summaries = {r["name"]: r for r in rows(family, "summary.csv") if r["group"] == "all"}
-    seeds = rows(family, "per_seed.csv")
+def cover_matrix():
+    values = json.loads((ROOT / "assets/cross_blocks.json").read_text())["values"]
+    low, high = min(map(min, values)), max(map(max, values))
     content = []
-    x = axes(
-        content,
-        0.3058,
-        0.3140,
-        [0.306, 0.308, 0.310, 0.312, 0.314],
-        "LogLoss, меньше лучше",
-        530,
-        1450,
+    angle = math.radians(-8)
+
+    def rotate(x, y):
+        return (
+            350 + (x - 350) * math.cos(angle) - (y - 350) * math.sin(angle),
+            350 + (x - 350) * math.sin(angle) + (y - 350) * math.cos(angle),
+        )
+
+    for i, row in enumerate(values):
+        for j, value in enumerate(row):
+            shade = ((value - low) / (high - low)) ** 0.52
+            color = (
+                "rgb("
+                + ",".join(
+                    str(round(a + (b - a) * shade)) for a, b in zip((11, 65, 73), (194, 242, 219))
+                )
+                + ")"
+            )
+            x, y = 60 + j * 98, 60 + i * 98
+            points = [rotate(x, y), rotate(x + 88, y), rotate(x + 88, y + 88), rotate(x, y + 88)]
+            path = "M " + " L ".join(f"{a:.3f} {b:.3f}" for a, b in points) + " Z"
+            content.append(f'<path d="{path}" fill="{color}"/>')
+    return svg(content, "Средние модули весов первого cross-слоя, блоки 30 на 30", 700, 700)
+
+
+def ranking():
+    content = []
+    p = LIGHT
+    paper = {"MLP": 0.3201, "V1": 0.3197, "V2": 0.3170, "Mix": 0.3160}
+    mapping = [("MLP", "mlp_ema"), ("V1", "dcn_v1_ema"), ("V2", "v2_ema"), ("Mix", "mix_ema")]
+    actual = {
+        label: float(summary("replication_ema", name)["logloss_mean"]) for label, name in mapping
+    }
+    for column, (title, data, winner) in enumerate(
+        [("Статья", paper, "Mix"), ("Наша реализация", actual, "V2")]
+    ):
+        offset = column * 890
+        content.append(text(offset, 34, title, 43, p["fg"], 500))
+        x = axis(
+            content, offset + 190, offset + 540, 96, 460, -0.0012, 0.0064, [0, 0.003, 0.006], p
+        )
+        for index, (label, _) in enumerate(mapping):
+            y = 135 + index * 99
+            value = data[label] - data["V2"]
+            color = p["accent"] if label == winner else p["muted"]
+            content.extend(
+                [
+                    text(offset, y + 12, label, 39, color, 600 if label == winner else 400),
+                    dot(x(value), y, color, 15 if label == winner else 10),
+                    text(
+                        offset + 800,
+                        y + 12,
+                        number(value, 4 if column == 0 else 6, signed=True),
+                        31,
+                        color,
+                        anchor="end",
+                    ),
+                ]
+            )
+    content.append(text(0, 583, "Разница LogLoss со своей V2. Меньше лучше", 28, p["muted"]))
+    return svg(
+        content, "Порядок архитектур в статье и нашей реализации относительно собственной V2"
     )
-    labels = [
-        ("MLP", "mlp_ema"),
-        ("DCN V1", "dcn_v1_ema"),
-        ("DCN V2", "v2_ema"),
-        ("DCN-Mix", "mix_ema"),
+
+
+def protocol():
+    c = [
+        text(0, 90, "739 012", 106, FG, 500),
+        text(0, 143, "взаимодействий после фильтрации", 31, MUTED),
+        text(1260, 74, "Сиды обучения", 29, MUTED),
+        text(1260, 132, "42 / 43 / 44", 48, FG, 500),
     ]
-    for index, (label, name) in enumerate(labels):
-        y = 110 + index * 110
-        color = ACCENT if name == "v2_ema" else INK
-        content.append(text(0, y + 13, label, 45, color, weight=500))
-        seed_rows = sorted(
-            (r for r in seeds if r["name"] == name and r["group"] == "all"),
-            key=lambda r: int(r["seed"]),
-        )
-        for offset, row in zip([-13, 0, 13], seed_rows):
-            content.append(circle(x(row["logloss"]), y + offset, 6, "#B5A7A5"))
-        content.append(circle(x(summaries[name]["logloss_mean"]), y, 14, color))
-        content.append(
-            text(1720, y + 12, number(summaries[name]["logloss_mean"]), 40, color, "end", 500)
-        )
-    content.append(text(0, 577, "Малые точки: отдельные запуски. Крупные: среднее", 23, MUTED))
-    return svg(content, "Test LogLoss четырёх архитектур с EMA, отдельные сиды и среднее")
+    x = 0
+    for width, color, title, part in [
+        (1280, ACCENT, "80%", "train"),
+        (160, "#79B2B4", "10%", "validation"),
+        (160, "#36717A", "10%", "test"),
+    ]:
+        c.append(rect(x, 235, width, 145, color))
+        ink = "#052B31" if color != "#36717A" else FG
+        c.extend([text(x + 24, 296, title, 48, ink, 500), text(x + 24, 344, part, 23, ink)])
+        x += width
+    for xpos, title, body in [
+        (0, "Adam", "lr 0,001, batch 128"),
+        (610, "До 20 эпох", "early stopping по validation"),
+        (1210, "EMA 0,9999", "ранги слоёв без EMA"),
+    ]:
+        c.extend([text(xpos, 485, title, 37, FG, 500), text(xpos, 537, body, 27, MUTED)])
+    return svg(c, "Данные и общий протокол экспериментов: 80/10/10 и три сида")
 
 
-def forest(family, baseline, variants, minimum, maximum, ticks, label):
-    comparisons = rows(family, "comparisons.csv")
-    content = []
-    x = axes(content, minimum, maximum, ticks, label)
-    points = [(baseline, 0.0, None, None, False)]
-    for name, model, highlight in variants:
-        row = next(r for r in comparisons if r["model_a"] == model)
-        low, high = (
-            (row["adjusted_low"], row["adjusted_high"])
-            if row["adjusted_low"]
-            else (row["ci95_low"], row["ci95_high"])
+def layers():
+    c = [
+        text(0, 28, "Ранги двух слоёв", 28, MUTED),
+        text(790, 28, "Разница LogLoss к 32/32", 28, MUTED),
+    ]
+    x = axis(c, 790, 1460, 80, 480, -0.001, 0.001, [-0.001, 0, 0.001])
+    for i, (first, second, name) in enumerate(
+        [(32, 32, "rank_32_32"), (48, 16, "rank_48_16"), (16, 48, "rank_16_48")]
+    ):
+        y = 140 + i * 145
+        width = 540
+        one = width * first / 64
+        c.extend(
+            [
+                rect(0, y - 38, one, 76, "#79B2B4", 8),
+                rect(one + 5, y - 38, width - one, 76, "#C2F2DB", 8),
+                text(one / 2, y + 12, first, 36, "#052B31", 500, "middle"),
+                text(one + 5 + (width - one) / 2, y + 12, second, 36, "#052B31", 500, "middle"),
+            ]
         )
-        points.append((name, float(row["mean_logloss_delta"]), float(low), float(high), highlight))
-    for index, (name, mean, low, high, highlight) in enumerate(points):
-        y = 115 + index * 145
-        color = ACCENT if highlight else (MUTED if index == 0 else INK)
-        content.append(text(0, y + 12, name, 39, color, weight=500 if highlight else 400))
-        if low is not None:
-            content.append(line(x(low), y, x(high), y, color, 4))
-            for edge in [low, high]:
-                content.append(line(x(edge), y - 10, x(edge), y + 10, color, 3))
-        content.append(circle(x(mean), y, 14, color))
-        content.append(
+        if i == 0:
+            c.extend([dot(x(0), y, MUTED), text(1715, y + 10, "Контроль", 28, MUTED, anchor="end")])
+        else:
+            row = comparison("layer_ranks", name)
+            interval(c, x, y, row, FG)
+            c.append(
+                text(
+                    1715,
+                    y + 10,
+                    number(row["mean_logloss_delta"], signed=True),
+                    31,
+                    FG,
+                    anchor="end",
+                )
+            )
+    c.append(text(1715, 590, "Номинальные 95% интервалы", 24, MUTED, anchor="end"))
+    return svg(c, "Три перераспределения ранга при одинаковом числе параметров")
+
+
+def experts():
+    c = [
+        text(0, 28, "Внутренняя ширина четырёх экспертов", 29, MUTED),
+        text(1715, 28, "Test LogLoss", 29, MUTED, anchor="end"),
+    ]
+    colors = ["#487F85", "#79B2B4", "#9BCCCA", "#C2F2DB"]
+    variants = [
+        ([16, 16, 16, 16], "mix_ema"),
+        ([8, 8, 24, 24], "hetero_8_8_24_24"),
+        ([8, 8, 16, 32], "hetero_8_8_16_32"),
+    ]
+    for i, (widths, name) in enumerate(variants):
+        y = 145 + i * 135
+        x = 0
+        for width, color in zip(widths, colors):
+            w = 1000 * width / 64
+            c.extend(
+                [
+                    rect(x, y - 42, w - 7, 84, color, 8),
+                    text(x + (w - 7) / 2, y + 12, width, 37, "#052B31", 500, "middle"),
+                ]
+            )
+            x += w
+        value = summary("expert_ranks", name)["logloss_mean"]
+        c.append(text(1715, y + 18, number(value), 59, ACCENT if i == 1 else MUTED, 500, "end"))
+    row = comparison("expert_ranks", "hetero_8_8_24_24")
+    c.extend(
+        [
+            text(0, 570, "8/8/24/24 лучше на трёх сидах", 35, ACCENT, 500),
             text(
-                1720,
+                1715,
+                570,
+                "Разница " + number(row["mean_logloss_delta"], signed=True),
+                31,
+                ACCENT,
+                anchor="end",
+            ),
+        ]
+    )
+    return svg(c, "Сравнение трёх распределений внутренней ширины экспертов Mix")
+
+
+def dropout():
+    c = [
+        text(0, 28, "Схема обнуления 30-мерного эмбеддинга", 27, MUTED),
+        text(870, 28, "Разница LogLoss к V2 с EMA", 27, MUTED),
+    ]
+    x = axis(c, 870, 1500, 90, 480, -0.0025, 0.001, [-0.002, -0.001, 0])
+    masked = set(random.Random(42).sample(range(30), 3))
+    for i, (label, name) in enumerate(
+        [("Координаты, p = 0,1", "element_0.1_ema"), ("Целое поле, p = 0,05", "field_0.05_ema")]
+    ):
+        y = 170 + i * 230
+        c.append(text(0, y - 60, label, 37, FG, 500))
+        for j in range(30):
+            off = i == 1 or j in masked
+            c.append(rect(j * 24, y - 22.5, 19, 45, "#17464D" if off else ACCENT, 3))
+        row = comparison("embedding_dropout", name)
+        interval(c, x, y, row, ACCENT if i == 0 else MUTED)
+        c.append(
+            text(
+                1715,
                 y + 12,
-                "Контроль" if index == 0 else number(mean, signed=True),
-                37 if index else 29,
-                color,
+                number(row["mean_logloss_delta"], signed=True),
+                37,
+                ACCENT if i == 0 else MUTED,
+                500,
                 "end",
-                500 if highlight else 400,
             )
         )
-    correction = (
-        "Номинальные 95% ДИ" if family == "layer_ranks" else "ДИ с поправкой на 3 сравнения"
-    )
-    content.append(text(1720, 577, correction, 23, MUTED, "end"))
-    return svg(content, label + ". Точки: средняя разница. Отрезки: доверительные интервалы.")
+    c.append(text(0, 562, "Во втором случае показано отключённое поле", 25, MUTED))
+    c.append(text(1715, 590, "ДИ с поправкой на 3 сравнения", 24, MUTED, anchor="end"))
+    return svg(c, "Поэлементный dropout и dropout поля: операция и измеренная разница качества")
 
 
-def splits():
-    content = []
-    x = axes(
-        content,
-        0.3057,
-        0.3143,
-        [0.306, 0.308, 0.310, 0.312, 0.314],
-        "Test LogLoss, меньше лучше",
-        500,
-        1670,
-    )
-    data = rows("dropout_splitcheck", "per_seed.csv")
-    content += [
-        circle(500, 573, 7, MUTED),
-        text(518, 580, "Без dropout", 24, MUTED),
-        circle(800, 573, 7, ACCENT),
-        text(818, 580, "С dropout", 24, ACCENT),
+def stability():
+    c = [
+        text(0, 205, "9/9", 137, ACCENT, 500),
+        text(0, 275, "пар сидов улучшили", 32, FG),
+        text(0, 319, "LogLoss", 32, FG),
+        text(650, 28, "Разница LogLoss к контролю", 28, MUTED),
     ]
-    for group_index, split in enumerate([2027, 2028]):
-        content.append(text(0, 170 + group_index * 245, split, 58, INK, weight=500))
-        for seed_index, seed in enumerate([42, 43, 44]):
-            y = 105 + group_index * 245 + seed_index * 61
-            # Each segment is one paired training seed, without averaging.
-            selected = {
-                r["name"]: float(r["logloss"])
-                for r in data
-                if int(r["split_seed"]) == split and int(r["seed"]) == seed and r["group"] == "all"
-            }
-            left, right = x(selected["element_0.1_ema"]), x(selected["v2_ema"])
-            content.append(text(270, y + 9, f"seed {seed}", 27, MUTED))
-            content += [
-                line(left, y, right, y, "#B5A7A5", 3),
-                circle(right, y, 9, MUTED),
-                circle(left, y, 12, ACCENT),
-            ]
-    return svg(content, "Шесть парных сравнений LogLoss на разбиениях 2027 и 2028")
+    x = axis(c, 800, 1500, 90, 480, -0.0025, 0, [-0.002, -0.001, 0])
+    for i, split in enumerate([2026, 2027, 2028]):
+        y = 140 + i * 145
+        family = "embedding_dropout" if split == 2026 else "dropout_splitcheck"
+        row = comparison(family, "element_0.1_ema", split)
+        c.extend([text(580, y + 12, split, 42, FG, 500)])
+        interval(c, x, y, row, ACCENT)
+        c.append(
+            text(
+                1715,
+                y + 12,
+                number(row["mean_logloss_delta"], signed=True),
+                29,
+                MUTED,
+                anchor="end",
+            )
+        )
+    c.append(text(1715, 590, "ДИ: поправки внутри каждой серии", 24, MUTED, anchor="end"))
+    return svg(c, "Сохранение выигрыша по LogLoss на трёх разбиениях MovieLens")
 
 
 def inline_css(path):
     def replace(match):
         asset = path.parent / match[1]
-        mime = "font/woff2" if asset.suffix == ".woff2" else "font/otf"
+        mime = "font/ttf" if asset.suffix == ".ttf" else "font/otf"
         payload = base64.b64encode(asset.read_bytes()).decode("ascii")
         return f'url("data:{mime};base64,{payload}")'
 
@@ -195,58 +351,35 @@ def inline_css(path):
 
 
 def build():
-    charts = {
-        "architectures": architectures(),
-        "layers": forest(
-            "layer_ranks",
-            "32 / 32",
-            [("48 / 16", "rank_48_16", False), ("16 / 48", "rank_16_48", False)],
-            -0.001,
-            0.001,
-            [-0.001, 0, 0.001],
-            "ΔLogLoss к 32/32, меньше лучше",
-        ),
-        "experts": forest(
-            "expert_ranks",
-            "16 / 16 / 16 / 16",
-            [
-                ("8 / 8 / 24 / 24", "hetero_8_8_24_24", True),
-                ("8 / 8 / 16 / 32", "hetero_8_8_16_32", False),
-            ],
-            -0.0016,
-            0.00085,
-            [-0.0015, -0.001, -0.0005, 0, 0.0005],
-            "ΔLogLoss к равномерному Mix, меньше лучше",
-        ),
-        "dropout": forest(
-            "embedding_dropout",
-            "Без dropout",
-            [("Координаты", "element_0.1_ema", True), ("Целые поля", "field_0.05_ema", False)],
-            -0.00245,
-            0.0009,
-            [-0.002, -0.001, 0],
-            "ΔLogLoss к V2 с EMA, меньше лучше",
-        ),
-        "splits": splits(),
+    visuals = {
+        "cover_matrix": cover_matrix(),
+        "ranking": ranking(),
+        "protocol": protocol(),
+        "layers": layers(),
+        "experts": experts(),
+        "dropout": dropout(),
+        "stability": stability(),
     }
+    for name in ["mechanism", "architecture"]:
+        visuals[name] = (ROOT / "assets" / f"{name}.svg").read_text()
     source = (ROOT / "src/slides.html").read_text()
-    for name, chart in charts.items():
-        source = source.replace(
-            f'<div class="chart" data-chart="{name}"></div>',
-            f'<div class="chart" data-chart="{name}">{chart}</div>',
-        )
-    slides = re.findall(r"<section\b.*?</section>", source, re.S)
-    assert len(slides) == 10
-    for index, slide in enumerate(slides):
-        slides[index] = slide.replace(
-            "</section>", '<footer class="foot">DCN V2 · MovieLens-1M</footer></section>'
-        )
+    for key, value in visuals.items():
+        source = source.replace("{{" + key + "}}", value)
+    assert len(re.findall(r"<section\b", source)) == 10
+    assert not re.search(r"\{\{\w+\}\}", source)
+    styles = (ROOT / "src/viewport-base.css").read_text() + inline_css(ROOT / "src/recsys.css")
+    runtime = (ROOT / "src/runtime.js").read_text()
+    controls = '<nav class="deck-controls" aria-label="Номер слайда"></nav><div class="edit-hotzone"></div><button class="edit-toggle" title="Править текст (E)">Править</button><aside class="notes-panel" aria-live="polite"></aside>'
     document = (
-        '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>DCN V2 — Авербух, Эйдлин</title><style>'
-        + inline_css(ROOT / "src/recsys.css")
-        + "</style></head><body>"
-        + "\n".join(slides)
-        + "</body></html>"
+        '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DCN V2 — Авербух, Эйдлин</title><style>'
+        + styles
+        + '</style></head><body><div class="deck-viewport"><main class="deck-stage">'
+        + source
+        + "</main></div>"
+        + controls
+        + "<script>"
+        + runtime
+        + "</script></body></html>"
     )
     target = ROOT / "DCN_V2.html"
     target.write_text(document)

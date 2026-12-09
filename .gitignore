@@ -13,3 +13,4 @@ outputs/
 *.npz
 *.zip
 presentation/node_modules/
+.frontend-slides/

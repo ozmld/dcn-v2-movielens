@@ -1,110 +1,182 @@
 {
   "status": "pass",
-  "sha256": "33208f0614e89f80b80eb63cdf3b6c2f8a16dcc6c8846a5f40f0f6d9edea6474",
-  "bytes": 71794,
+  "sha256": "be2a6bb96b8cc540e7dc914c5487c31f195f770d3e35513ad659afcf645e8370",
+  "bytes": 94745,
+  "sourceSha256": "d4608738d6bee18fdec51aa776e7e4b44ccfb5c1f34f99094ab76ad13ba07631",
+  "slideCount": 10,
+  "canvas": [
+    1920,
+    1080
+  ],
+  "rasterOrSVGMedia": 0,
   "slides": [
     {
       "slide": 1,
-      "strings": 10,
-      "chart_lines": 0,
-      "chart_points": 0,
+      "nativeShapes": 46,
+      "elements": {
+        "text": 9,
+        "path": 36,
+        "rect": 1
+      },
+      "fonts": {
+        "Manrope": 96,
+        "Unbounded": 12
+      },
       "status": "pass"
     },
     {
       "slide": 2,
-      "strings": 24,
-      "chart_lines": 0,
-      "chart_points": 0,
+      "nativeShapes": 44,
+      "elements": {
+        "text": 30,
+        "line": 6,
+        "ellipse": 8
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 336
+      },
       "status": "pass"
     },
     {
       "slide": 3,
-      "strings": 15,
-      "chart_lines": 0,
-      "chart_points": 0,
+      "nativeShapes": 191,
+      "elements": {
+        "text": 88,
+        "rect": 21,
+        "ellipse": 7,
+        "path": 75
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 132,
+        "Fira Math": 900
+      },
       "status": "pass"
     },
     {
       "slide": 4,
-      "strings": 20,
-      "chart_lines": 0,
-      "chart_points": 0,
+      "nativeShapes": 92,
+      "elements": {
+        "text": 24,
+        "rect": 11,
+        "path": 56,
+        "ellipse": 1
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 156,
+        "Fira Math": 108
+      },
       "status": "pass"
     },
     {
       "slide": 5,
-      "strings": 21,
-      "chart_lines": 5,
-      "chart_points": 16,
+      "nativeShapes": 23,
+      "elements": {
+        "text": 20,
+        "rect": 3
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 216
+      },
       "status": "pass"
     },
     {
       "slide": 6,
-      "strings": 17,
-      "chart_lines": 9,
-      "chart_points": 3,
+      "nativeShapes": 37,
+      "elements": {
+        "text": 19,
+        "line": 9,
+        "rect": 6,
+        "ellipse": 3
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 204
+      },
       "status": "pass"
     },
     {
       "slide": 7,
-      "strings": 19,
-      "chart_lines": 11,
-      "chart_points": 3,
+      "nativeShapes": 36,
+      "elements": {
+        "text": 24,
+        "rect": 12
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 264
+      },
       "status": "pass"
     },
     {
       "slide": 8,
-      "strings": 17,
-      "chart_lines": 9,
-      "chart_points": 3,
+      "nativeShapes": 86,
+      "elements": {
+        "text": 15,
+        "line": 9,
+        "rect": 60,
+        "ellipse": 2
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 156
+      },
       "status": "pass"
     },
     {
       "slide": 9,
-      "strings": 22,
-      "chart_lines": 11,
-      "chart_points": 14,
+      "nativeShapes": 34,
+      "elements": {
+        "text": 19,
+        "line": 12,
+        "ellipse": 3
+      },
+      "fonts": {
+        "Unbounded": 24,
+        "Manrope": 204
+      },
       "status": "pass"
     },
     {
       "slide": 10,
-      "strings": 12,
-      "chart_lines": 0,
-      "chart_points": 0,
+      "nativeShapes": 12,
+      "elements": {
+        "text": 12
+      },
+      "fonts": {
+        "Unbounded": 48,
+        "Manrope": 96
+      },
       "status": "pass"
     }
   ],
-  "raster_or_svg_media": 0,
-  "editability": "All text, chart intervals, points, axes and architecture elements are native shapes. Chart elements are edited individually, without an embedded Excel workbook.",
-  "fonts": "Font families preserved. Font files are not embedded; PDF/HTML are canonical for presentation.",
-  "canonical_html_sha256": "a9a932ad28509c5477891b809f2882bae52771155f0af45e0677396a46068645",
-  "visual_review": {
-    "slides_inspected": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10
+  "sourceFontWeights": [
+    400,
+    500,
+    600,
+    650
+  ],
+  "editability": "All text, chart intervals, points, axes and architecture elements are native shapes. Chart elements edit individually; no embedded workbook.",
+  "limitations": [
+    "The local document render was inspected through Artifact Tool. PowerPoint and Google Slides were not opened.",
+    "Font files are not embedded. Manrope, Unbounded and Fira Math must be installed for faithful editing.",
+    "PPTX uses regular/bold text; intermediate CSS weights map to the nearest regular/bold choice.",
+    "Inline SVG text anchors use local Skia text measurement; document layout and glyph metrics may differ slightly between applications."
+  ],
+  "deliveredPath": "/Users/ivdeidlin/Documents/ChatGPT/MIPT/RecSys/dcn-v2/presentation/DCN_V2_editable.pptx",
+  "nativeShapeCount": 601,
+  "nativeTextShapeCount": 260,
+  "visualReview": {
+    "renderer": "Artifact Tool with local Skia fonts",
+    "allTenFinalSlidesRenderedAt": [
+      1920,
+      1080
     ],
-    "final_slide_2_and_4_rerendered": true,
-    "clipping": false,
-    "overlap": false,
-    "application": "Artifact Tool import/render, not Microsoft PowerPoint"
-  },
-  "split_bar_widths": [
-    1369.59375,
-    171.203125,
-    171.1875
-  ],
-  "split_bar_ratios": [
-    0.800003650734254,
-    0.10000273805069045,
-    0.09999361121505562
-  ],
-  "delivered_path": "presentation/DCN_V2_editable.pptx"
+    "allTenFinalSlidesInspected": true,
+    "clippingOrUnintendedGlyphOverlapObserved": false,
+    "layoutWarningsReviewed": "Five text-frame overlap warnings on slide 3 correspond to neighboring math tspan runs and their 14px empty frame padding. Final PNG glyphs do not visibly collide."
+  }
 }

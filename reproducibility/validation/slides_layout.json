@@ -1,79 +1,20 @@
 {
   "slides": 10,
-  "checks": [
-    {
-      "slide": 1,
-      "title": "DCN V2",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 2,
-      "title": "Наша модель",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 3,
-      "title": "Cross-слои",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 4,
-      "title": "Условия эксперимента",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 5,
-      "title": "Сравнение архитектур",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 6,
-      "title": "Ранг между слоями",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 7,
-      "title": "Размеры экспертов",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 8,
-      "title": "Dropout эмбеддингов",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 9,
-      "title": "Новые разбиения",
-      "issues": [],
-      "images": []
-    },
-    {
-      "slide": 10,
-      "title": "Лучший результат",
-      "issues": [],
-      "images": []
-    }
-  ],
-  "fonts": [
-    {
-      "family": "Golos Text",
-      "status": "loaded"
-    },
-    {
-      "family": "Dela Gothic One",
-      "status": "loaded"
-    },
-    {
-      "family": "Fira Math",
-      "status": "loaded"
-    }
+  "renderer": "WeasyPrint69/Pango + Poppler",
+  "network_requests": "disabled; embedded assets only",
+  "javascript_execution": false,
+  "html_runtime_verification": "separate static controller test; no browser used",
+  "pdf_sha256": "9e43ec3a3d9da58ee88f0562db78c07dcf7a36239898cecc57ea19e2096dad51",
+  "reviewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
   ]
 }

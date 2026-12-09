@@ -1,0 +1,97 @@
+{
+  "chosen_direction": "C: custom deep teal",
+  "applied_skills": [
+    {
+      "name": "frontend-slides",
+      "repo": "https://github.com/zarazhangrui/frontend-slides",
+      "path": "plugins/frontend-slides/skills/frontend-slides",
+      "commit": "9906a34d640d2111f724544cbc50f7f130569ae1",
+      "installed": true,
+      "skill_sha256": "832994fe1dfcce2aa7ceca9a1b7b708eca94becef242713999855f4e946cf4d5"
+    },
+    {
+      "name": "presentation-creator",
+      "repo": "https://github.com/mblode/agent-skills",
+      "path": "skills/presentation-creator",
+      "commit": "6e591042c56b80dab013822d4d17f4cb0d143dcc",
+      "installed": true,
+      "skill_sha256": "5efcf8cba40995f44ab7686e93b50edf9606d7cb48819a79b2f52f7a5ac22e23"
+    },
+    {
+      "name": "frontend-design",
+      "repo": "https://github.com/anthropics/skills",
+      "path": "skills/frontend-design",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "installed": true,
+      "skill_sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    }
+  ],
+  "cover_matrix": {
+    "source": "v2_ema_seed42/cross.0.kernel.weight",
+    "aggregation": "mean absolute weight, 30x30 blocks",
+    "values": [
+      [
+        0.02689487300813198,
+        0.07839540392160416,
+        0.029632046818733215,
+        0.037073295563459396,
+        0.019748585298657417,
+        0.018635692074894905
+      ],
+      [
+        0.10618774592876434,
+        0.031399376690387726,
+        0.03192567080259323,
+        0.06628814339637756,
+        0.04481684789061546,
+        0.091974176466465
+      ],
+      [
+        0.011616922914981842,
+        0.015694281086325645,
+        0.004611711949110031,
+        0.011561158113181591,
+        0.0043103680945932865,
+        0.009608805179595947
+      ],
+      [
+        0.013855013996362686,
+        0.030237603932619095,
+        0.007731176447123289,
+        0.011736203916370869,
+        0.008672382682561874,
+        0.012403439730405807
+      ],
+      [
+        0.007068515755236149,
+        0.015734605491161346,
+        0.006770935375243425,
+        0.008562919683754444,
+        0.00633773161098361,
+        0.006118511315435171
+      ],
+      [
+        0.01985151506960392,
+        0.05107025429606438,
+        0.024853065609931946,
+        0.030871788039803505,
+        0.018307067453861237,
+        0.022690994665026665
+      ]
+    ]
+  },
+  "fonts": [
+    {
+      "file": "theme/fonts/Manrope.ttf",
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6"
+    },
+    {
+      "file": "theme/fonts/Unbounded.ttf",
+      "sha256": "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f"
+    },
+    {
+      "file": "theme/fonts/font-fira-math.otf",
+      "sha256": "2028cbd3dd4d8c0cf1608520eb4759956a83a67931d7b6d8e7c313520186e35b"
+    }
+  ]
+}
