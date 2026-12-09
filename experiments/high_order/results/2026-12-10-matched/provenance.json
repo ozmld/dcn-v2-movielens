@@ -1,0 +1,23 @@
+{
+  "job_name": "lm-mpi-job-423ab2e0-371a-441d-97cf-4c83d12c9684",
+  "registry_uuid": "41a9918b-55d6-4e84-a2bf-83ff9f1b08aa",
+  "status": "Completed",
+  "completed_utc": "2026-12-09T22:19:22Z",
+  "source_commit": "5cec906",
+  "protocol_sha256": "c75abc78478a8995d9f56be634dfc50fe772ab0038724ec4007906e2bf4d8756",
+  "payload_manifest_sha256": "eddf8bd976ebe2055979d97454ad21d41a55660f1684d812a0087979392133e1",
+  "light_archive_sha256": "599366cf6c192c8fd3eee4fae40cc940d5ad4f2afcb8511a7844f7e0c7775850",
+  "local_checkpoint_weights_included": false,
+  "checkpoint_weights_retained": "/workspace-SR008.nfs3/eidlin/recsys_high_order_20261209T215233/runs/runs",
+  "completed_trainings": 32,
+  "completed_tests": 32,
+  "gpu_count": 8,
+  "queue": "giga-audio",
+  "precision": "FP32 noAMP/TF32",
+  "seeds": [
+    47,
+    48,
+    49,
+    50
+  ]
+}
