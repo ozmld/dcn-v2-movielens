@@ -1,0 +1,10 @@
+{
+  "name": "mix_ema",
+  "seed": 44,
+  "best_valid_logloss": 0.30887410044670105,
+  "epochs": 13,
+  "train_seconds": 458.8862708359957,
+  "parameters": 475917,
+  "peak_vram_mb": 65.7265625,
+  "run": "runs/mix_ema_seed44"
+}

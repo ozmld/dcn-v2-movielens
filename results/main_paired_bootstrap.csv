@@ -1,9 +1,0 @@
-model_a,model_b,mean_logloss_delta,ci95_low,ci95_high,seeds,bootstrap_replicates,unit
-dcn_v1,mlp,-0.0013870106452065487,-0.002183354473841267,-0.0005851164326588324,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-dcn_v2,mlp,-0.0051116053148054195,-0.006222163130939642,-0.00404023556968992,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-dcn_v2,dcn_v1,-0.0037245946695988697,-0.004766488344496781,-0.0027656330497807012,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-rank_48_16,rank_32_32,-0.00020238523019491046,-0.0007352439409243035,0.0003226933508159628,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-rank_16_48,rank_32_32,0.0003474762379552158,-0.00011596130445327038,0.0008198792643887887,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-element_0.1,dcn_v2,-0.0014918712240238369,-0.0022176104860858917,-0.0007412841319699633,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-field_0.05,dcn_v2,-0.0006714749068914604,-0.0013422880135483184,9.42462743911715e-06,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI
-field_0.05,element_0.1,0.0008203963171323764,8.108011635819984e-05,0.0015316219329933917,3,2000,user cluster; training-seed averaged loss; fixed split; not across-dataset CI

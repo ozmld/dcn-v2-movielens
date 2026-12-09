@@ -1,0 +1,10 @@
+{
+  "name": "mlp_ema",
+  "seed": 44,
+  "best_valid_logloss": 0.30919256806373596,
+  "epochs": 13,
+  "train_seconds": 152.4931193124503,
+  "parameters": 425809,
+  "peak_vram_mb": 64.5517578125,
+  "run": "runs/mlp_ema_seed44"
+}

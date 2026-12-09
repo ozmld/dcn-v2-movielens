@@ -1,6 +1,0 @@
-{
-  "scope": "16 new trainings: normalization, constant/adaptive gate, cross residual dropout",
-  "gpu_count": 1,
-  "new_resource_allocation": false,
-  "started_utc": "2026-12-07T19:39:08Z"
-}

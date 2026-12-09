@@ -1,0 +1,697 @@
+{
+  "status": "pass",
+  "new_trainings": 6,
+  "reused_controls": 12,
+  "raw_prediction_records": 18,
+  "raw_group_rows_verified": 90,
+  "reused_control_files_hash_verified": 108,
+  "ema_configs_verified": 12,
+  "ema_decay": 0.9999,
+  "max_raw_metric_logloss_error": 4.482348026080274e-08,
+  "max_raw_metric_auc_error": 2.220446049250313e-16,
+  "architecture_ema_summary": [
+    {
+      "name": "dcn_v1_ema",
+      "logloss_mean": 0.31112058957417804,
+      "logloss_std": 0.00013953417212812097,
+      "auc_mean": 0.8992568069220976,
+      "auc_std": 0.00010122852362902375
+    },
+    {
+      "name": "mix_ema",
+      "logloss_mean": 0.3107447524865468,
+      "logloss_std": 0.0006841658754607406,
+      "auc_mean": 0.8994210435570009,
+      "auc_std": 0.0006490137210267145
+    },
+    {
+      "name": "mlp_ema",
+      "logloss_mean": 0.3126119077205658,
+      "logloss_std": 0.00022951327668676417,
+      "auc_mean": 0.898345725305959,
+      "auc_std": 0.00014560048574628119
+    },
+    {
+      "name": "v2_ema",
+      "logloss_mean": 0.30669882893562317,
+      "logloss_std": 0.00028738647429227726,
+      "auc_mean": 0.9027245703469535,
+      "auc_std": 0.00010002311492669886
+    }
+  ],
+  "bootstrap_comparisons": [
+    {
+      "contrast": "EMA in MLP",
+      "mean_delta": -0.004664257708435137,
+      "ci95_low": -0.005277894909404799,
+      "ci95_high": -0.004064780071218495,
+      "bonferroni5_low": -0.00547544754419526,
+      "bonferroni5_high": -0.0038810580283785232
+    },
+    {
+      "contrast": "EMA in V1",
+      "mean_delta": -0.004768544556670047,
+      "ci95_low": -0.005325082634552108,
+      "ci95_high": -0.004221344085216725,
+      "bonferroni5_low": -0.0054898365836805844,
+      "bonferroni5_high": -0.004057536567638492
+    },
+    {
+      "contrast": "V2EMA vs MLPEMA",
+      "mean_delta": -0.0059130614876044315,
+      "ci95_low": -0.00689635846259601,
+      "ci95_high": -0.0049334514266355985,
+      "bonferroni5_low": -0.0071927297510472775,
+      "bonferroni5_high": -0.004585523609035217
+    },
+    {
+      "contrast": "V2EMA vs V1EMA",
+      "mean_delta": -0.004421763994162973,
+      "ci95_low": -0.005335935813208604,
+      "ci95_high": -0.0035104148993604515,
+      "bonferroni5_low": -0.00557883008437998,
+      "bonferroni5_high": -0.003220204255042007
+    },
+    {
+      "contrast": "MixEMA vs V2EMA",
+      "mean_delta": 0.004045910246168579,
+      "ci95_low": 0.003087029037105816,
+      "ci95_high": 0.00498127615912873,
+      "bonferroni5_low": 0.0027934252035816784,
+      "bonferroni5_high": 0.005307543702646726
+    }
+  ],
+  "fresh_cpu_checkpoints": [
+    {
+      "name": "dcn_v1_ema",
+      "seed": 42,
+      "prediction_max_abs_error": 5.066394805908203e-07,
+      "max_group_metric_error": 1.8212027996789004e-08,
+      "ema_validation_logloss_error": 1.5037193046296693e-08,
+      "raw_validation_logloss_error": 2.0804390599149514e-08,
+      "ema_steps_at_best": 50809,
+      "best_epoch": 11
+    },
+    {
+      "name": "dcn_v1_ema",
+      "seed": 43,
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "max_group_metric_error": 1.7049227418741708e-08,
+      "ema_validation_logloss_error": 8.964084030615993e-09,
+      "raw_validation_logloss_error": 1.0593932175950727e-08,
+      "ema_steps_at_best": 46190,
+      "best_epoch": 10
+    },
+    {
+      "name": "dcn_v1_ema",
+      "seed": 44,
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "max_group_metric_error": 2.052556951070983e-07,
+      "ema_validation_logloss_error": 6.060328516799274e-09,
+      "raw_validation_logloss_error": 1.4756443678098918e-08,
+      "ema_steps_at_best": 50809,
+      "best_epoch": 11
+    },
+    {
+      "name": "mlp_ema",
+      "seed": 42,
+      "prediction_max_abs_error": 6.258487701416016e-07,
+      "max_group_metric_error": 2.0301126668620384e-08,
+      "ema_validation_logloss_error": 1.8142426394529565e-08,
+      "raw_validation_logloss_error": 4.973158718168946e-09,
+      "ema_steps_at_best": 46190,
+      "best_epoch": 10
+    },
+    {
+      "name": "mlp_ema",
+      "seed": 43,
+      "prediction_max_abs_error": 4.76837158203125e-07,
+      "max_group_metric_error": 4.359899397066158e-08,
+      "ema_validation_logloss_error": 2.0003908363097622e-08,
+      "raw_validation_logloss_error": 8.014166330561068e-09,
+      "ema_steps_at_best": 46190,
+      "best_epoch": 10
+    },
+    {
+      "name": "mlp_ema",
+      "seed": 44,
+      "prediction_max_abs_error": 4.172325134277344e-07,
+      "max_group_metric_error": 2.866500264930849e-08,
+      "ema_validation_logloss_error": 1.6475096287216218e-08,
+      "raw_validation_logloss_error": 2.5900331879213923e-09,
+      "ema_steps_at_best": 46190,
+      "best_epoch": 10
+    }
+  ],
+  "core_snapshot_sha256": "6afcf3312b058b7495c55817ca54042a98614e1b4615224f5078f7ac15735bdd",
+  "source_snapshot_sha256": "a6221bd6caed04ae64dc00cec203bb32a3fd3f6675ddb92f6a2ad208c1801909",
+  "reused_control_hashes": [
+    {
+      "run": "dcn_v1:42",
+      "file": "config.json",
+      "sha256": "c565ca0bc7d1bfa1aab940e8c1d234d2ef628dbff4826b147e5898f5e82fe2ac"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "summary.json",
+      "sha256": "3ec2fd162db29f05b62e92460f9ad391b67119873faef4909b40a1b4020a4b68"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "history.csv",
+      "sha256": "d0fbd002512acd82aa7fde21a832bbbc3d3d20fc37f2cb69f135b94887df4462"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "best_validation.json",
+      "sha256": "ea0f5a95cc8a166f73aaaeb8973bc74c3b851d735a3f0239c2d165332ca0154c"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "best.pt",
+      "sha256": "67fde9e0d51ca8a595fef5fd20fb39896bb67de2436ee4e4a5f50e5e5369a1a0"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "test_predictions.npz",
+      "sha256": "17a2fa7fd25b6488059552348eac3038ce2d5b3a56f66b58d970290871725e41"
+    },
+    {
+      "run": "dcn_v1:42",
+      "file": "test_metrics.json",
+      "sha256": "c4ec23d8a3459c3093647f45e96679597b353cb0939f4a28018eff4afdbc3abd"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "config.json",
+      "sha256": "266485583c8bebef71d24a69237993d7e98b3e673a5e62a4022dbdb05917bedb"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "summary.json",
+      "sha256": "4460c65508581cb7d593785d72798367487314049736f7654860a5631ba3e664"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "history.csv",
+      "sha256": "81ffad1ee5452ea68b2eed6df24cf9587007f6f7de80ceac724614938d0d70e4"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "best_validation.json",
+      "sha256": "ed5411b6461ed6a83789c417e0e45d789089a3f6e3bfd74ba6c37f640d85841b"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "best.pt",
+      "sha256": "d6fecf8fcc5c3aec39ef388a4c5ce7a9d188e905c379898d58d8121adfa76174"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "test_predictions.npz",
+      "sha256": "b982993242170642625d1ed035bea536e6bafb71fdeaa39cae19d5172c18c39b"
+    },
+    {
+      "run": "dcn_v1:43",
+      "file": "test_metrics.json",
+      "sha256": "fee20bbbc9b4da807a37fc6357905c93f6b7e2787f3085cd11224ddb56884038"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "config.json",
+      "sha256": "1892fb4d7a92c2eb6be14165b1e8e10702b5c2c4f8aecd2499da71acb8319234"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "summary.json",
+      "sha256": "fcfd143e40de4aa551ccd5906964427164832750d8335e7ef4aa1c8ab6157502"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "history.csv",
+      "sha256": "9ce6327ac0776b9149f0b9ed7f8aa23194862261dd8c7fa9de3bf607468d329e"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "best_validation.json",
+      "sha256": "ef3023721aca6b7c9f12add792b7a02b828e7452b808b34183b1f5633a62bdfb"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "best.pt",
+      "sha256": "be00f33a08c66ae48a0f626f1becce3183eea6a723d6904cd8a6b3c25f7ec179"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "test_predictions.npz",
+      "sha256": "3541d27dbac54835b5db3e861bc8c33c9803963661bf933a2f9d6af60e2996ac"
+    },
+    {
+      "run": "dcn_v1:44",
+      "file": "test_metrics.json",
+      "sha256": "38475501fb37975ec998d6b21b2efa40fed87dc885a4bd7af5f6157d7f3dbd0e"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "config.json",
+      "sha256": "4ba4cecdf285c7418f6e508e666a62ee5261cb23bd6fede0950d621a6a934ffc"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "summary.json",
+      "sha256": "086085354ad2e646fed8072ccc1806cdd9f19a37f94e4d485906e12acbd54d97"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "history.csv",
+      "sha256": "22dd4e70267861ea5e114fcbd582e77f59a69816a9dc14e95bcdd9f2313536bd"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "best_validation.json",
+      "sha256": "c15adb6b400bd8fff8a73c6408da077eb5afb5a16b061e6c555d57f20379d1c2"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "best.pt",
+      "sha256": "69d675548a06fd691823d0acab03587d98176575468c4061b975da8f5d4f3787"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "test_predictions.npz",
+      "sha256": "b1ca7b749732f6544b9a08968395ea20e868a2be3b494d0dd8e3ad334ee1cc9c"
+    },
+    {
+      "run": "mix_ema:42",
+      "file": "test_metrics.json",
+      "sha256": "b30628ff7d8cb2d2e3d2cac726cca614580c8e1b496d97e06d8933d6b3991f09"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "config.json",
+      "sha256": "6dd5b5cbc32dbf4a4c237f9217248dd60972c6c596cde7550e576e2760d24c8e"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "summary.json",
+      "sha256": "a915eb2c1fafeb8572881bb7c7861bdd93f46a23ba5a3a2e0481ce401c788dba"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "history.csv",
+      "sha256": "37f939fc90a5643b50a70e39135ceb564b9d9aba653db43734785e438252e3ba"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "best_validation.json",
+      "sha256": "d1c47e60427b683ef67218eb75395264adb0b01528fee61a43927d2c3ab8d108"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "best.pt",
+      "sha256": "e2342901bd5ee647572ea9f572722a2efbf134e92b8eb6d4dce40b35ceda8a92"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "test_predictions.npz",
+      "sha256": "4df676a08b35b03df972c506ddef4712fc4df984d4a10a760228c0edee5f4aeb"
+    },
+    {
+      "run": "mix_ema:43",
+      "file": "test_metrics.json",
+      "sha256": "f0b9cc2cd45b679ecde2110433f2ac6992f1fe11038bfd8736cbc87376a6a04f"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "config.json",
+      "sha256": "70d1b1595d2ee0cae4b0f325f37929263ce02e982602ca4b8c0fb8ee7220044f"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "summary.json",
+      "sha256": "21c8d7fd47d58b71f3501400e0c19be05e4a4578d6ad448c57e40db7da05ef00"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "history.csv",
+      "sha256": "d2892b32617e1990d05f7856589c37b2c50abd5751e08e10581c6c4f8bffe652"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "best_validation.json",
+      "sha256": "bdbd9679e6305afdf325dd194efde8f1c739123c43b488e7c34f0722351b8421"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "best.pt",
+      "sha256": "36ea1e022c2b4a9e8431d15c1d5f7245444d951fd5c211c338b2eeaacf7336b6"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "test_predictions.npz",
+      "sha256": "0346cfce2315bc3196958aa55c96dd6f7a304d46424355f4f464c16fb4359b0a"
+    },
+    {
+      "run": "mix_ema:44",
+      "file": "test_metrics.json",
+      "sha256": "19a7cfa0eb1c4d6766a407ce1152e99e7069887ef738dc40f645a3dee43aced7"
+    },
+    {
+      "run": "mlp:42",
+      "file": "config.json",
+      "sha256": "747e5f33b38346e5cb20cae76e8e0088f3b1670437beeec4057c18166f48cde9"
+    },
+    {
+      "run": "mlp:42",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mlp:42",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mlp:42",
+      "file": "summary.json",
+      "sha256": "a7302fbb8401b4ef8acf0547b3b5b09e7c421ad70762e19bc055858ee5971057"
+    },
+    {
+      "run": "mlp:42",
+      "file": "history.csv",
+      "sha256": "a33c03a75ed5ab03357c161ca36adb1191be5a53b0487626d9ef3980c9125160"
+    },
+    {
+      "run": "mlp:42",
+      "file": "best_validation.json",
+      "sha256": "e9a04d9a8caec94f41006969eb1bbc3ab1d7799d6c5023013967b1755fa1b50e"
+    },
+    {
+      "run": "mlp:42",
+      "file": "best.pt",
+      "sha256": "7d8c30bf152bdee68e59ac340bf39bf9a972e5b8e2c4cfda26adf90e57f53ab5"
+    },
+    {
+      "run": "mlp:42",
+      "file": "test_predictions.npz",
+      "sha256": "4e52e645f6eeac9370ce274a9690f63f6af7cdd7dbe269022ed5ced2d98acaa3"
+    },
+    {
+      "run": "mlp:42",
+      "file": "test_metrics.json",
+      "sha256": "9557b394bee995c6ffe0f8dde044b8cf75e0ae3782a212bd7d06ff4e40ff5b3d"
+    },
+    {
+      "run": "mlp:43",
+      "file": "config.json",
+      "sha256": "f91673b76cc157cef8de4ae4e8985e6c3bc7e5e74fb5e85347be105dc1636452"
+    },
+    {
+      "run": "mlp:43",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mlp:43",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mlp:43",
+      "file": "summary.json",
+      "sha256": "d44a4df2c1305313069715df3bd1e89537b0732da9407690b766c588807f77b7"
+    },
+    {
+      "run": "mlp:43",
+      "file": "history.csv",
+      "sha256": "a957dfcd7aa4c17165a27f36da1cd5b4d6f91118c7d048609f27bfedafbff913"
+    },
+    {
+      "run": "mlp:43",
+      "file": "best_validation.json",
+      "sha256": "fcec64f496c139ae7878460367a82dff6e995d1f09e947730056345dc44af8e8"
+    },
+    {
+      "run": "mlp:43",
+      "file": "best.pt",
+      "sha256": "0b252ee1beb8e7d75b61360968945f6e7a7a462cdb0b0b26c8617bd66d4d84db"
+    },
+    {
+      "run": "mlp:43",
+      "file": "test_predictions.npz",
+      "sha256": "aeeb4fcb0ea87a0925cf32c89b868397c13593428ae0f4f6dafbb863f5ff8b8d"
+    },
+    {
+      "run": "mlp:43",
+      "file": "test_metrics.json",
+      "sha256": "a7e123419b824ad516405a1a8bd8d945f3f68899d7d3bcb88bb39e9869780f3f"
+    },
+    {
+      "run": "mlp:44",
+      "file": "config.json",
+      "sha256": "326f9a7a866881984f0882c6cd165e11dc1adfdf66581765919e8c78a6eb7fad"
+    },
+    {
+      "run": "mlp:44",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "mlp:44",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "mlp:44",
+      "file": "summary.json",
+      "sha256": "db6f5ffa6ca9b769076153d16178a067140f5b235965d9c3174748efeb0f1b19"
+    },
+    {
+      "run": "mlp:44",
+      "file": "history.csv",
+      "sha256": "baef8a430f21d0ec14fbb5eb92344ac8b8edd28c91413f03f50b90ec31a835dc"
+    },
+    {
+      "run": "mlp:44",
+      "file": "best_validation.json",
+      "sha256": "22e472f8f32398785add4571175083b403f3add1b247e3abbca3f8a1f3a7fc87"
+    },
+    {
+      "run": "mlp:44",
+      "file": "best.pt",
+      "sha256": "b061efd6fb83566731f05b0990f2c14198133aa6622259d560ccc5f9138d68b0"
+    },
+    {
+      "run": "mlp:44",
+      "file": "test_predictions.npz",
+      "sha256": "41278351bc8394f0595537a705c8df9bb138acfdde5a6f3230b8944f2aa3d7b3"
+    },
+    {
+      "run": "mlp:44",
+      "file": "test_metrics.json",
+      "sha256": "5c113c92238c3f9a31f79c726ba0b24e44ac00e553d0dd33c9de1c9d138b4559"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "config.json",
+      "sha256": "c424596574bb4b5501754fb3102f6dfc64db3ceb79219bcf63b2c7a74bd72dc4"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "summary.json",
+      "sha256": "188183da8c4524040dabaa35c669b2c85fc5627abc9965cb839b1a2733e3b5cf"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "history.csv",
+      "sha256": "af7f14568c59b928f8abd9baf3cda3a8fa4accf55b0da1a43950539b3ef4e909"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "best_validation.json",
+      "sha256": "d5a7021c886896c57975b568d2ededa639444ef473e7ac64ac008e177c6ea8f9"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "best.pt",
+      "sha256": "f86b7cea9ad389f52381cd383bb57ca3a319bb3a09b640ccc29c10bd42a3e420"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "test_predictions.npz",
+      "sha256": "74a7bd8d5db6c5578e07acf1857676c3f7e8417a9eb95ae378cc2a86388b7563"
+    },
+    {
+      "run": "v2_ema:42",
+      "file": "test_metrics.json",
+      "sha256": "c79856f21daef38327f83f7826c8e345986c7abe6a866bf28f27344b2c7836f9"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "config.json",
+      "sha256": "521a68ad3b0276c56202c5b8c6e717f5d626dccc187bcc7b509aba1697df9c49"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "summary.json",
+      "sha256": "33b2bc5860b77db57b657e77500592a1b4cd8261855a15de9ccdb158bcb5e2bc"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "history.csv",
+      "sha256": "ad3d7c54bc432fd78e2b4f1a747c7bc97776f8ab45361aae63d1f14ce1edcdd2"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "best_validation.json",
+      "sha256": "fae0e194b33f4e869054ae29f9be42f03606206d792bf19501f98bafc767e29c"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "best.pt",
+      "sha256": "0fd2efdc5c806f4f2f89dd41f95e0f9d104d2d8778d8eee2186cb59260eded47"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "test_predictions.npz",
+      "sha256": "340808e6c27fdbc4ce41dc9a9fce05423afab6bca59a00c1d41b8afb2387c98c"
+    },
+    {
+      "run": "v2_ema:43",
+      "file": "test_metrics.json",
+      "sha256": "78df7816606e48439cfb484a4c778e79b38d00b0f31d80742306b59e9cf67381"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "config.json",
+      "sha256": "6228aaa251433ace726a539c77544598b4e7ce1f9fc4d3f3f210268d3ca470e9"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "data_manifest.json",
+      "sha256": "67c7844ba65af02bd9b55ec44a5f5defb090f62bae5c7a5f37a5e8f24548cbdd"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "environment.json",
+      "sha256": "7df28253eb1901406db0894a5583936c6c2e0765ac7d9c4e8f752c8e844043d9"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "summary.json",
+      "sha256": "aceb1588a91034f1a57c7f4dba81e4b3330a4674900da301053a693d9beac64b"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "history.csv",
+      "sha256": "cb6733d1be77a633fca54adaf75e98fa9b49995c5d8d43069b4c93bf556a65aa"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "best_validation.json",
+      "sha256": "5dc5e0723ff5c80e2f0508f30975a54f107d14ad9880684129f85112ddbfcd93"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "best.pt",
+      "sha256": "de1362c9628b633bd3bb5740d4bc30a99ebe009c4fcd0ef9fd6e67094886228b"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "test_predictions.npz",
+      "sha256": "6337f71ed07e25e70429cb6144bfc6b9674339243153cd86162cd8fa61b59cde"
+    },
+    {
+      "run": "v2_ema:44",
+      "file": "test_metrics.json",
+      "sha256": "1fc5b9fe9b3479446872d3915851a65b8932da7859bd9760ff3a5837006cb1ec"
+    }
+  ],
+  "problems": [],
+  "limitations": [
+    "No training or CUDA performed.",
+    "Bootstrap is conditional on trained checkpoints and the reused split; it does not cover new training seeds or hyperparameter search.",
+    "Config/source/history/checkpoints support EMA=0.9999; a final checkpoint alone cannot reconstruct every historical optimizer/EMA update.",
+    "Global project totals are not independently inventoried by this bounded package audit."
+  ]
+}

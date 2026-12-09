@@ -1,0 +1,10 @@
+{
+  "name": "v2_ema",
+  "seed": 43,
+  "best_valid_logloss": 0.30409276485443115,
+  "epochs": 12,
+  "train_seconds": 176.2681068237871,
+  "parameters": 491149,
+  "peak_vram_mb": 66.0546875,
+  "run": "runs/v2_ema_seed43"
+}

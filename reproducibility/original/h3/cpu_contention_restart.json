@@ -1,6 +1,0 @@
-{
-  "reason": "Shared host load >200; training slowed after four completed runs",
-  "interrupted_kernel_pid": 2246292,
-  "completed_runs_preserved": 4,
-  "new_cpu_threads": 1
-}

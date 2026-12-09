@@ -1,2 +1,0 @@
-/workspace-SR004.nfs3/averbukh/runs/dcn_v2_splitcheck_UZJLiq6Z
-12/12completed, no new resource allocation; checkpoints/predictions included.

@@ -1,4 +1,4 @@
-"""Compare the readable module with the frozen handoff, without real data or training."""
+"""Preserve selected models, EMA, RNG and preprocessing against frozen source versions."""
 
 import importlib.util
 import inspect
@@ -19,11 +19,13 @@ from torch.utils.data import DataLoader, TensorDataset
 import dcn_project as current
 
 
-def load_reference():
-    path = Path(__file__).resolve().parents[1] / "reproducibility/original/h456/dcn_project.py"
-    spec = importlib.util.spec_from_file_location("dcn_h456_reference", path)
+def load_reference(stage):
+    path = (
+        Path(__file__).resolve().parents[1] / "reproducibility/original" / stage / "dcn_project.py"
+    )
+    spec = importlib.util.spec_from_file_location(f"dcn_{stage}_reference", path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module  # dataclasses resolves annotations through sys.modules.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
@@ -32,19 +34,22 @@ class RefactorEquivalence(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         torch.set_num_threads(1)
-        cls.reference = load_reference()
+        cls.reference = load_reference("unequal")
+        cls.main_reference = load_reference("main")
 
     def assert_tensor_equal(self, actual, expected):
         torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
     def test_public_signatures_and_default_configs(self):
         self.assertEqual(asdict(current.Config()), asdict(self.reference.Config()))
-        names = [
+        for name in [
             "write_json",
             "seed_all",
             "device_auto",
             "prepare_data",
             "CrossLayer",
+            "MixCrossLayer",
+            "ModelEMA",
             "Recommender",
             "ResidentLoader",
             "loader",
@@ -54,44 +59,29 @@ class RefactorEquivalence(unittest.TestCase):
             "train_run",
             "load_model",
             "evaluate_frozen",
-            "experiments",
-            "optional_frequency_configs",
             "validation_table",
-            "select_for_final",
-        ]
-        optional_parameters = {
-            "loader": {"device": None},
-            "train_run": {"historical_epoch_check": False},
-        }
-        for name in names:
+        ]:
             with self.subTest(name=name):
-                actual = inspect.signature(getattr(current, name))
-                expected = inspect.signature(getattr(self.reference, name))
-                if name not in optional_parameters:
-                    self.assertEqual(actual, expected)
-                    continue
-                actual_parameters = list(actual.parameters.values())
-                expected_parameters = list(expected.parameters.values())
-                self.assertEqual(actual_parameters[: len(expected_parameters)], expected_parameters)
-                additions = actual_parameters[len(expected_parameters) :]
-                self.assertEqual(
-                    {parameter.name: parameter.default for parameter in additions},
-                    optional_parameters[name],
+                actual = list(inspect.signature(getattr(current, name)).parameters.values())
+                expected = list(
+                    inspect.signature(getattr(self.reference, name)).parameters.values()
                 )
-                self.assertTrue(
-                    all(
-                        parameter.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD
-                        for parameter in additions
-                    )
-                )
-        for name in ["experiments", "optional_frequency_configs"]:
-            self.assertEqual(
-                [asdict(config) for config in getattr(current, name)()],
-                [asdict(config) for config in getattr(self.reference, name)()],
-            )
+                self.assertEqual(actual[: len(expected)], expected)
+                additions = {value.name: value.default for value in actual[len(expected) :]}
+                required = {
+                    "loader": {"device": None},
+                    "train_run": {"historical_epoch_check": False},
+                }.get(name, {})
+                self.assertEqual(additions, required)
+        configs = current.experiments()
+        self.assertNotIn("optional_frequency_configs", vars(current))
+        self.assertTrue(all(config.frequency_l2 == 0 for config in configs))
+        self.assertEqual(
+            {config.model for config in configs}, {"mlp", "dcn_v1", "dcn_v2", "dcn_mix"}
+        )
 
-    def test_logits_gradients_penalties_and_rng(self):
-        variants = [
+    def test_selected_logits_gradients_and_rng(self):
+        main_variants = [
             {"model": "linear"},
             {"model": "mlp"},
             {"model": "dcn_v1"},
@@ -99,73 +89,99 @@ class RefactorEquivalence(unittest.TestCase):
             {"ranks": (6, 6)},
             {"ranks": (9, 3)},
             {"ranks": (3, 9)},
-            {"dropout_kind": "field", "dropout_p": 0.1},
-            {"dropout_kind": "element", "dropout_p": 0.1},
-            {"frequency_l2": 0.1, "frequency_mode": "inverse_sqrt"},
-            {"frequency_l2": 0.1, "frequency_mode": "uniform"},
-            {"norm_mode": "cross"},
-            {"norm_mode": "both"},
-            {"gate_mode": "constant"},
-            {"gate_mode": "input"},
-            {"cross_dropout": 0.1},
+        ]
+        main_variants += [
+            {"dropout_kind": kind, "dropout_p": probability}
+            for kind in ["field", "element"]
+            for probability in [0.05, 0.1]
+        ]
+        mix_variants = [
+            {"model": kind, "ema_decay": 0.9999} for kind in ["mlp", "dcn_v1", "dcn_v2", "dcn_mix"]
+        ]
+        mix_variants += [
+            {"model": "dcn_mix", "mix_ranks": ranks, "ema_decay": 0.9999}
+            for ranks in [(2, 2, 6, 6), (2, 2, 4, 8)]
         ]
         sizes = [8] * 6
         counts = [np.array([0, 1, 4, 9, 16, 25, 36, 49])] * 6
         x = torch.arange(72).reshape(12, 6) % 8
         labels = (torch.arange(12) % 2).float()
-        for variant in variants:
-            with self.subTest(variant=variant):
-                settings = dict(embedding_dim=4, hidden=(12, 6), **variant)
-                self.reference.seed_all(17)
-                expected = self.reference.Recommender(
-                    sizes,
-                    self.reference.Config(**settings),
-                    counts,
-                )
-                expected_init_rng = torch.get_rng_state()
-                current.seed_all(17)
-                actual = current.Recommender(sizes, current.Config(**settings), counts)
-                self.assert_tensor_equal(torch.get_rng_state(), expected_init_rng)
-                self.assertEqual(list(actual.state_dict()), list(expected.state_dict()))
-                for name, value in actual.state_dict().items():
-                    self.assert_tensor_equal(value, expected.state_dict()[name])
-
-                for training in [False, True]:
-                    expected.train(training)
-                    actual.train(training)
-                    expected.zero_grad(set_to_none=True)
-                    actual.zero_grad(set_to_none=True)
-                    torch.manual_seed(123)
-                    expected_logits = expected(x)
-                    expected_rng = torch.get_rng_state()
-                    expected_penalty = expected.regularization()
-                    expected_loss = (
-                        torch.nn.functional.binary_cross_entropy_with_logits(
-                            expected_logits,
-                            labels,
+        for reference, variants in [
+            (self.main_reference, main_variants),
+            (self.reference, mix_variants),
+        ]:
+            for variant in variants:
+                with self.subTest(reference=reference.__name__, variant=variant):
+                    settings = dict(embedding_dim=4, hidden=(12, 6), **variant)
+                    if settings.get("model") == "dcn_mix":
+                        settings.setdefault("mix_rank", 4)
+                    reference.seed_all(17)
+                    expected = reference.Recommender(sizes, reference.Config(**settings), counts)
+                    expected_init_rng = torch.get_rng_state()
+                    current.seed_all(17)
+                    actual = current.Recommender(sizes, current.Config(**settings), counts)
+                    self.assert_tensor_equal(torch.get_rng_state(), expected_init_rng)
+                    self.assertEqual(list(actual.state_dict()), list(expected.state_dict()))
+                    for name, value in actual.state_dict().items():
+                        self.assert_tensor_equal(value, expected.state_dict()[name])
+                    for training in [False, True]:
+                        expected.train(training)
+                        actual.train(training)
+                        expected.zero_grad(set_to_none=True)
+                        actual.zero_grad(set_to_none=True)
+                        torch.manual_seed(123)
+                        expected_logits = expected(x)
+                        expected_rng = torch.get_rng_state()
+                        expected_loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                            expected_logits, labels
                         )
-                        + expected_penalty
-                    )
-                    expected_loss.backward()
-                    torch.manual_seed(123)
-                    actual_logits = actual(x)
-                    self.assert_tensor_equal(torch.get_rng_state(), expected_rng)
-                    actual_penalty = actual.regularization()
-                    actual_loss = (
-                        torch.nn.functional.binary_cross_entropy_with_logits(actual_logits, labels)
-                        + actual_penalty
-                    )
-                    actual_loss.backward()
-                    self.assert_tensor_equal(actual_logits, expected_logits)
-                    self.assert_tensor_equal(actual_penalty, expected_penalty)
-                    self.assert_tensor_equal(actual_loss, expected_loss)
-                    expected_parameters = dict(expected.named_parameters())
-                    for name, parameter in actual.named_parameters():
-                        gradient = expected_parameters[name].grad
-                        if gradient is None:
-                            self.assertIsNone(parameter.grad, name)
-                        else:
-                            self.assert_tensor_equal(parameter.grad, gradient)
+                        expected_loss.backward()
+                        torch.manual_seed(123)
+                        actual_logits = actual(x)
+                        self.assert_tensor_equal(torch.get_rng_state(), expected_rng)
+                        actual_loss = torch.nn.functional.binary_cross_entropy_with_logits(
+                            actual_logits, labels
+                        )
+                        actual_loss.backward()
+                        self.assert_tensor_equal(actual_logits, expected_logits)
+                        self.assert_tensor_equal(actual_loss, expected_loss)
+                        self.assertEqual(actual.regularization().item(), 0)
+                        for name, parameter in actual.named_parameters():
+                            gradient = dict(expected.named_parameters())[name].grad
+                            if gradient is None:
+                                self.assertIsNone(parameter.grad, name)
+                            else:
+                                self.assert_tensor_equal(parameter.grad, gradient)
+
+    def test_ema_matches_frozen_source_and_copies_buffers(self):
+        sizes = [6] * 6
+        counts = [np.arange(6)] * 6
+        settings = dict(model="dcn_mix", embedding_dim=4, hidden=(8,), mix_ranks=(2, 2, 4, 4))
+        self.reference.seed_all(31)
+        expected = self.reference.Recommender(sizes, self.reference.Config(**settings), counts)
+        current.seed_all(31)
+        actual = current.Recommender(sizes, current.Config(**settings), counts)
+        expected_ema = self.reference.ModelEMA(expected, 0.9999)
+        actual_ema = current.ModelEMA(actual, 0.9999)
+        for step in range(3):
+            with torch.no_grad():
+                for a, b in zip(actual.parameters(), expected.parameters()):
+                    a.add_(0.1 * (step + 1))
+                    b.add_(0.1 * (step + 1))
+                for a, b in zip(actual.buffers(), expected.buffers()):
+                    a.add_(step)
+                    b.add_(step)
+            actual_ema.update(actual)
+            expected_ema.update(expected)
+            for name, value in actual_ema.model.state_dict().items():
+                self.assert_tensor_equal(value, expected_ema.model.state_dict()[name])
+            for name, value in actual_ema.model.named_buffers():
+                self.assert_tensor_equal(value, dict(actual.named_buffers())[name])
+            self.assertEqual(actual_ema.steps, step + 1)
+            self.assertFalse(actual_ema.model.training)
+            self.assertTrue(
+                all(not parameter.requires_grad for parameter in actual_ema.model.parameters())
+            )
 
     def test_resident_loader_matches_reference_and_dataloader(self):
         for size in [16, 17]:

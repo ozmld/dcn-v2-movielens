@@ -1,0 +1,3805 @@
+{
+  "status": "pass",
+  "core_sha256": "6afcf3312b058b7495c55817ca54042a98614e1b4615224f5078f7ac15735bdd",
+  "backend": "CPU, torch=2.8.0, threads=1, batch=4096",
+  "backend_tolerance": 5e-06,
+  "validation_checkpoints": 50,
+  "final_test_checkpoints": 48,
+  "test_group_records": 240,
+  "max_validation_logloss_error": 3.864077302573321e-08,
+  "max_validation_auc_error": 1.0136115613512686e-08,
+  "max_test_prediction_error": 6.258487701416016e-07,
+  "max_test_group_metric_error": 2.3167497298359763e-07,
+  "checks": [
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "dcn_v2",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/dcn_v2_seed42",
+      "config_sha256": "d40db64c5a5c2a25dea4250a0f2059d7e445e031c58b172a11dda2a3fa10a89c",
+      "checkpoint_sha256": "e6c4e11aef09866ca51a50a9c01a0e0ccde2a060db9ea0ff935a2adbefe2bc6d",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 5.894219057278605e-09,
+        "auc": 1.0669594097123536e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30900022976926483,
+        "auc": 0.9008889810884195,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3109556335582715,
+            "auc": 0.8998109295651265,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.970672425244402e-08,
+            "auc": 4.782482077025918e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3233109740776169,
+            "auc": 0.8702775795920009,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 2.8175460853319123e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31024395095039814,
+            "auc": 0.9012074100260865,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.6557469062483676e-08,
+            "auc": 4.132270969847696e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.48363905922648176,
+            "auc": 0.848292126283758,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.7577845895798703e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3085196678971726,
+            "auc": 0.8998354127482795,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 6.470628421961777e-09,
+            "auc": 5.526726853943842e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "dcn_v2",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/dcn_v2_seed43",
+      "config_sha256": "c4e21d99e6ad043d31292ec417934c6c8e6bf73303222a744027f3cbe247d045",
+      "checkpoint_sha256": "121fedfd9e8288ca7c615a7e5463e35b8bc0950e66feb54d88a3e52ab8d11cbf",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 1.0231971825369612e-08,
+        "auc": 0.0
+      },
+      "validation_metrics": {
+        "logloss": 0.30971143672847756,
+        "auc": 0.899816899606341,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.960464477539062e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3123394638407844,
+            "auc": 0.8986029532313732,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.0850835447117078e-08,
+            "auc": 5.313869344547584e-10
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32593278641083767,
+            "auc": 0.8674717342382099,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.5443354151045696e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31155647196442365,
+            "auc": 0.9000722610224756,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.6311104300559265e-08,
+            "auc": 5.903242339400094e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.487902350942509,
+            "auc": 0.8456599467478129,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.2132976229549683e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3098628789416356,
+            "auc": 0.8986486879855003,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.9572443938086224e-09,
+            "auc": 5.526726853943842e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "dcn_v2",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/dcn_v2_seed44",
+      "config_sha256": "8f34c7b53e2cc70e5d0b02e623fa468cace414c2026c93cb37497e5244028165",
+      "checkpoint_sha256": "04bd15e101179be72880900833eb05584c5238fc1acf5e19b630c0c656f6fd9a",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 4.297800115793393e-09,
+        "auc": 5.334797048561768e-10
+      },
+      "validation_metrics": {
+        "logloss": 0.3094399230417537,
+        "auc": 0.9004989801680602,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31319852227419287,
+            "auc": 0.8988600323684552,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.5442070067095415e-08,
+            "auc": 5.313868234324559e-10
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3284964952783974,
+            "auc": 0.8658239415169052,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 2.0472487594069833e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31231734046412774,
+            "auc": 0.900408042277713,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.101958080340637e-09,
+            "auc": 5.903244559846144e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4856864388431873,
+            "auc": 0.8473792316470141,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.2353483236360319e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31076531457003326,
+            "auc": 0.8988887236802857,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.8349253838589874e-08,
+            "auc": 2.2106907415775368e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_32_32",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_32_32_seed42",
+      "config_sha256": "add6429b035871265ba7e4115ef9537f6bd6af48be07c27cdca3407a07266ed5",
+      "checkpoint_sha256": "ef0940b0aeb6a4406fff951627e74f118cf9045b1fd49919caab618d3ecfeb87",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 7.66245811245625e-09,
+        "auc": 2.6673988573477914e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31091680356534035,
+        "auc": 0.8988864538026897,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3135278013522009,
+            "auc": 0.8976689206607549,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 8.660016426187411e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32638479725612896,
+            "auc": 0.866907281076328,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.4464991260343396e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3127872227853862,
+            "auc": 0.8991093421213278,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.1997786431017232e-08,
+            "auc": 5.903244559846144e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4904213131559066,
+            "auc": 0.8456409281095474,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.7989890965797173e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31103244594239476,
+            "auc": 0.897768088622409,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.8098590343361707e-08,
+            "auc": 5.526726853943842e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_32_32",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_32_32_seed43",
+      "config_sha256": "e9cf6fb197ce77527d4bd43cd079423c6ec52cbbe743bd2ab5f6a14a3b6c5425",
+      "checkpoint_sha256": "029fcf6e3181b06b551c1d2a9a326d2a398f11da064da736e19200984559f7a6",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 1.2193562548556969e-08,
+        "auc": 3.2008786732262706e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31067116829311653,
+        "auc": 0.899465531690587,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.980232238769531e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3139475595309408,
+            "auc": 0.8979827731742591,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.1279256417751071e-09,
+            "auc": 1.5941606923419727e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3279407852865052,
+            "auc": 0.8670526021085507,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 6.55881643440992e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3131415327457876,
+            "auc": 0.8994286846123166,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 7.95407006926041e-09,
+            "auc": 2.951622057878467e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4944929029821058,
+            "auc": 0.8466869532141499,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 4.507316153645746e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31140068941172405,
+            "auc": 0.898055480076126,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 7.677638969028067e-09,
+            "auc": 2.2106907415775368e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_32_32",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_32_32_seed44",
+      "config_sha256": "1bd9cc8043845d33f3196842eeba66577041b8567ac57a4df9f45329ce151159",
+      "checkpoint_sha256": "b563beb1c39aea36d832eaa101fe3c58181f1ecd9c229abb5500257dde0e2c76",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 9.96259075236594e-10,
+        "auc": 2.6673988573477914e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.311158000426623,
+        "auc": 0.8995047403198655,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.980232238769531e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3136065025162391,
+            "auc": 0.8988343084600013,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 3.1692951152351156e-08,
+            "auc": 3.719708430161006e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3280373394883052,
+            "auc": 0.8658087525954583,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.1881552575143672e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3127752687939476,
+            "auc": 0.9003666888711296,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.4544374871139354e-08,
+            "auc": 4.7225955368546124e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4896596090384893,
+            "auc": 0.8477634081399772,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.6280584103078866e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3111230023171987,
+            "auc": 0.8988458727564016,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.8623122155503324e-08,
+            "auc": 3.868708686738387e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_48_16",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_48_16_seed42",
+      "config_sha256": "57582a175b9d98a41d12c2fa6c66b4da639712d05473729a5ac63cfe2a81234d",
+      "checkpoint_sha256": "96ca8bf0b2ebe0243a65cf89fac680d0e322ee13b1726a512714e8277a73c1bd",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 1.1159280333128407e-08,
+        "auc": 1.0669594097123536e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3105378039347138,
+        "auc": 0.8992690078789201,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3133426485782112,
+            "auc": 0.8977771838336499,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.2087300882424046e-08,
+            "auc": 1.5941608033642751e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3263758066678796,
+            "auc": 0.8674495666231251,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 5.624219423516763e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3125919228557143,
+            "auc": 0.8992038878908274,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.2493470646912641e-08,
+            "auc": 1.1806488009469263e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.49521884490298734,
+            "auc": 0.8433054393305439,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.81209994734688e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31077700472962505,
+            "auc": 0.8978869640953637,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.5998469654897605e-08,
+            "auc": 1.6580180561831526e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_48_16",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_48_16_seed43",
+      "config_sha256": "7de1fc75fc16f83cf6090f7356517bf6466e7de6f1c56688c9015eabe1011430",
+      "checkpoint_sha256": "f0c677a153859a4ed4b6270e59871d821ba1509ddafcef3655cc968a02ec874f",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 7.155834813588058e-09,
+        "auc": 5.8682774195517595e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3111879157987245,
+        "auc": 0.8996963102383752,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3128037389117766,
+            "auc": 0.8992290986378293,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 6.35799879411536e-09,
+            "auc": 4.25109514257116e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3280801268043034,
+            "auc": 0.8675823670579388,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 9.101819242740561e-09,
+            "auc": 2.052556951070983e-07
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3119238004303389,
+            "auc": 0.900716034010668,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 3.127093978205764e-08,
+            "auc": 5.903244226779236e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.49195382539471216,
+            "auc": 0.848292126283758,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.4397768305650658e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3102765510408698,
+            "auc": 0.8992800651284524,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.6895073784439774e-08,
+            "auc": 4.421381594177376e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_48_16",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_48_16_seed44",
+      "config_sha256": "d926878e7f978fcb0ccaaf4534858a436ec23485c6ce3206fc4b5b94b255909f",
+      "checkpoint_sha256": "0e2da78fab4f6f388cd367893712812228effa2db82dd3e47a72147d6d6ad71b",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 1.1329273463811518e-08,
+        "auc": 2.1339191524916146e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3107225710197489,
+        "auc": 0.899583371503811,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.364418029785156e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.314328319618399,
+            "auc": 0.897838447960766,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.305776369837531e-08,
+            "auc": 5.313870454770608e-10
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.328556254066547,
+            "auc": 0.8656482426417886,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.4461597031001361e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31350877332771976,
+            "auc": 0.8993517848205135,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 2.4319541047645998e-08,
+            "auc": 1.1806489119692287e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.49180574727823273,
+            "auc": 0.8460783567896538,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.502801910691076e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3118247271761795,
+            "auc": 0.8979099895447261,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.7999162271742364e-08,
+            "auc": 1.105345259766466e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_16_48",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_16_48_seed42",
+      "config_sha256": "e6ebb2efd5aa5fc8b3b4a1b713bf208b259821efefb99fc18b1d5db0ab236db4",
+      "checkpoint_sha256": "fc70c1eb52fc13c9ea2ad063f32c147a316973e91a450256fa80e5263a54a0be",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 1.2813872740657928e-09,
+        "auc": 1.0669596317569585e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3101239813267059,
+        "auc": 0.8995935358938953,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.2782554626464844e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31323495471041557,
+            "auc": 0.8978694193148598,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 3.619873845117638e-10,
+            "auc": 5.313869344547584e-10
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32662748829164523,
+            "auc": 0.8670045722758669,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 3.441534024428705e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3124635285234807,
+            "auc": 0.8993137820953634,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 6.56608323268415e-09,
+            "auc": 5.903242339400094e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.48889009323392774,
+            "auc": 0.8452377329783187,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.1589869508554784e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31075706846289014,
+            "auc": 0.8979467688065034,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.7485412112948637e-08,
+            "auc": 5.526726853943842e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_16_48",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_16_48_seed43",
+      "config_sha256": "671800b02c946081f7dd2734afc21bf4b2bbdcffccf0c636fe0afcb1cb1eafb5",
+      "checkpoint_sha256": "6d7dd98d28283a91933f5cc0198c4c3457aec665b0724d9750b98d7686d2d602",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 4.1403775963289036e-09,
+        "auc": 4.801318009839406e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3107389551081663,
+        "auc": 0.8995074311918324,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3136377959514907,
+            "auc": 0.8982782110061223,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.8873732849099554e-09,
+            "auc": 4.7824821880482205e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32944161930116833,
+            "auc": 0.8655242682018698,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.7499597659842436e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31272747654764604,
+            "auc": 0.8998058830291752,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 4.579139234461849e-09,
+            "auc": 4.72259542583231e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.49132146158625645,
+            "auc": 0.8485317611259033,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.2727479514751394e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3111312942050168,
+            "auc": 0.8983239049086722,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 4.337005921062342e-09,
+            "auc": 3.868708797760689e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "rank_16_48",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/rank_16_48_seed44",
+      "config_sha256": "74cd4a94499eae6f3f6e24e9f0191f1bf8f01263c357897156cf61169df3afbf",
+      "checkpoint_sha256": "62305394c8d648554ff68566cc82ed4a9193a8792e2821da8b8ce3de4b71874d",
+      "parameters": 449389,
+      "validation_errors": {
+        "logloss": 1.4096179556943866e-08,
+        "auc": 7.468716756164895e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31131772777470057,
+        "auc": 0.898541847743038,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31525154003117706,
+            "auc": 0.8964667975537077,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.0814410700277222e-08,
+            "auc": 2.6569343392068845e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.33030373800880886,
+            "auc": 0.8642192524915989,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 2.0373988385280484e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31438451516090543,
+            "auc": 0.8979838697156829,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 4.892958094249167e-09,
+            "auc": 2.9516219468561644e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4909646557328585,
+            "auc": 0.8484252567516166,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 4.62507043774707e-09,
+            "auc": 2.220446049250313e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3127728359262654,
+            "auc": 0.8965128468162991,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 4.335193926063852e-09,
+            "auc": 3.316036112366305e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "element_0.1",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/element_0.1_seed42",
+      "config_sha256": "29375e1c58160283fa3197660318576f3491948c3f76368a9be913f5496bb1db",
+      "checkpoint_sha256": "3c27c340b7308c132e970d949c7410029f4107bcb33633c711ab457800dfd6b6",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 1.920111686315451e-08,
+        "auc": 3.73435848910475e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3079619599664977,
+        "auc": 0.9011941656603638,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.384185791015625e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.30982748728915466,
+            "auc": 0.900214234686644,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.054927123433913e-08,
+            "auc": 1.5941605813196702e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3214467092424739,
+            "auc": 0.8707632145669146,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 7.54295698124352e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30915820600400923,
+            "auc": 0.9016112674939544,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.798627913274231e-11,
+            "auc": 2.361297712916155e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4791555686680676,
+            "auc": 0.8491175351844807,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.6005634040361372e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3074388539266726,
+            "auc": 0.900207011622827,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 3.5238405526882843e-09,
+            "auc": 1.6580179451608501e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "element_0.1",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/element_0.1_seed43",
+      "config_sha256": "7b8c7e8b9022606d81f01a426944f58a6e6ead42cc53e79ef675c926f0fe854b",
+      "checkpoint_sha256": "9ca75cf2d5b057c9770d3a3dd3ce5248d3f0db21ebc32b0623897bc029cec30a",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 5.134797420591752e-09,
+        "auc": 3.200878562203968e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30807289994642767,
+        "auc": 0.9012519745953519,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.384185791015625e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31083465473890015,
+            "auc": 0.8999033303076623,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 8.51392456535649e-09,
+            "auc": 3.7197083191387037e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3270143364033642,
+            "auc": 0.8662434841579549,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 9.354108820858187e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30990268543999683,
+            "auc": 0.9015088916612886,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.236159313799945e-08,
+            "auc": 4.72259542583231e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47794681622617224,
+            "auc": 0.8512400152149107,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 3.145105859081454e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3084772803391291,
+            "auc": 0.8998689030549141,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.1849798081952088e-09,
+            "auc": 3.868708686738387e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "element_0.1",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/element_0.1_seed44",
+      "config_sha256": "b14d149e2e47b0ac4e701995ae40128c1035a9b980438139f276b3e94f590986",
+      "checkpoint_sha256": "1d61f9afd5eafa6e741a9a2d92406146aa344b81ea77ef464dfa46523ee066f3",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 3.8472293129032664e-09,
+        "auc": 1.0136115613512686e-08
+      },
+      "validation_metrics": {
+        "logloss": 0.30867299052799957,
+        "auc": 0.9012357989552033,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.2782554626464844e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31135586141001764,
+            "auc": 0.899858251162754,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.3688036532298895e-09,
+            "auc": 5.313869344547584e-10
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3273457327514532,
+            "auc": 0.8656088335483044,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 3.877246634864662e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3104348254160672,
+            "auc": 0.901475543053901,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 7.148244940413662e-09,
+            "auc": 1.1806489119692287e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.468550346194654,
+            "auc": 0.8577824267782427,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.1754651580163653e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30913839111390923,
+            "auc": 0.8997169401737114,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.6130048291772567e-08,
+            "auc": 5.526725743720817e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "field_0.05",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/field_0.05_seed42",
+      "config_sha256": "2e5a22d83e7649d80a12e560d9ec6de02373736bdd145fa383c1a371085728a5",
+      "checkpoint_sha256": "151ccb7d9f6f3a969fa3a9e09d23fc0b3baf562f4a3fd33461ccaf262df123ff",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 6.046111167279378e-09,
+        "auc": 0.0
+      },
+      "validation_metrics": {
+        "logloss": 0.30889963499087614,
+        "auc": 0.9004671148878349,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.066394805908203e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3106630197890558,
+            "auc": 0.8996330036951572,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.138710956753556e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32562120062509203,
+            "auc": 0.8678356525858523,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.2938171867205028e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3098014104202356,
+            "auc": 0.9011429536828269,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.0712441433913256e-08,
+            "auc": 5.903245670069168e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.5015801245148794,
+            "auc": 0.844222137694941,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 5.38188382748217e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30796984000397265,
+            "auc": 0.8998046852523924,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.623159051611367e-09,
+            "auc": 5.526726853943842e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "field_0.05",
+      "seed": 43,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/field_0.05_seed43",
+      "config_sha256": "7602b5ee815213683e4613bcc974c2eb0da5c5824670581ceec9377fb2296868",
+      "checkpoint_sha256": "ec9f02300ef595b520c59874877e6a8fed8b4d6673d0dd65521f1ebeb6ad0141",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 1.0724269083883797e-08,
+        "auc": 1.6004392255908328e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3104911851837265,
+        "auc": 0.8993766763668226,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.2782554626464844e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3122164957575143,
+            "auc": 0.8985271668316603,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 3.505271084502937e-08,
+            "auc": 3.7197082081164012e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32515970750038814,
+            "auc": 0.8671576930245084,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 8.775641435754267e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31147095105374817,
+            "auc": 0.900002141697012,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 4.556527100074703e-09,
+            "auc": 4.7225955368546124e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.49656295900759145,
+            "auc": 0.8479688094332446,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.2439195784530455e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3096160049895988,
+            "auc": 0.8986528429787389,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 5.529378455104705e-09,
+            "auc": 3.3160362233886076e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main",
+      "split_seed": 2026,
+      "name": "field_0.05",
+      "seed": 44,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/field_0.05_seed44",
+      "config_sha256": "f9237f754597110702543f9ebb031dc12dd60d5b2caac5769279410474921c40",
+      "checkpoint_sha256": "8ad21d5a494fc1e6f7c3835a358ee092cb3a16a35c818fc09a1c4f137a2cfe41",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 9.965303970904671e-09,
+        "auc": 1.0669594097123536e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3092927138322626,
+        "auc": 0.9013457715422386,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.066394805908203e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.311599678598302,
+            "auc": 0.9002108800411428,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 6.757634285481373e-09,
+            "auc": 5.313869011480676e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3286459544445585,
+            "auc": 0.8664557185468226,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 9.849221604962821e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31061779242286264,
+            "auc": 0.9018022769970088,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.7697902310320757e-08,
+            "auc": 7.67421759473308e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4966091294722843,
+            "auc": 0.850076074553062,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 7.911233890212088e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3089898353689136,
+            "auc": 0.9002847776435251,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.250438114164254e-08,
+            "auc": 6.0793996503605285e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "main_screening",
+      "split_seed": 2026,
+      "name": "element_0.05",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/element_0.05_seed42",
+      "config_sha256": "f8319e25d8b11303c09e30e4bffa7fb39af6d3c10eb70364ccabc3f8495f0a9f",
+      "checkpoint_sha256": "648e69b7e606be5f8ddfc8bb9a02f3c990cc36cfd42a0aee7ff48eb93e1b21da",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 4.058806013507166e-09,
+        "auc": 1.066959520734656e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.308404807334868,
+        "auc": 0.9009209050514196,
+        "n": 73901
+      },
+      "has_final_test": false
+    },
+    {
+      "stage": "main_screening",
+      "split_seed": 2026,
+      "name": "field_0.1",
+      "seed": 42,
+      "source_run": "DCN_V2_handoff/experiments/main/runs/field_0.1_seed42",
+      "config_sha256": "98bc13213198351574b9196d93c9a593aa8893df934efe1a3897002b17972f23",
+      "checkpoint_sha256": "7fb8dbaeada8d87729ff28d90a4afe506bac1bb8be464af95eff5b3d3098c0c4",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 7.949207958546367e-11,
+        "auc": 3.200878562203968e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30979102857909535,
+        "auc": 0.8996068776894982,
+        "n": 73901
+      },
+      "has_final_test": false
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "v2_ema",
+      "seed": 42,
+      "source_run": "DCN_V2_Mix_EMA/runs/v2_ema_seed42",
+      "config_sha256": "c424596574bb4b5501754fb3102f6dfc64db3ceb79219bcf63b2c7a74bd72dc4",
+      "checkpoint_sha256": "f86b7cea9ad389f52381cd383bb57ca3a319bb3a09b640ccc29c10bd42a3e420",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 3.2883729683685914e-08,
+        "auc": 1.6004392255908328e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30512503097638105,
+        "auc": 0.9036899990233053,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3069532740280633,
+            "auc": 0.9027176074072707,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 7.136105983907015e-09,
+            "auc": 5.845255834913132e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3212792217150157,
+            "auc": 0.8722192984688746,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 6.018596343526639e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3061280820558839,
+            "auc": 0.904157594118168,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 2.6036925393491117e-09,
+            "auc": 4.132270969847696e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47585387420571906,
+            "auc": 0.8524115633320655,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.3827453682058177e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30457067094626966,
+            "auc": 0.9027131987576011,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 3.9499705728474055e-09,
+            "auc": 5.5267267429215394e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "v2_ema",
+      "seed": 43,
+      "source_run": "DCN_V2_Mix_EMA/runs/v2_ema_seed43",
+      "config_sha256": "521a68ad3b0276c56202c5b8c6e717f5d626dccc187bcc7b509aba1697df9c49",
+      "checkpoint_sha256": "0fd2efdc5c806f4f2f89dd41f95e0f9d104d2d8778d8eee2186cb59260eded47",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 4.177001189376028e-09,
+        "auc": 1.1102230246251565e-16
+      },
+      "validation_metrics": {
+        "logloss": 0.30409276067742996,
+        "auc": 0.9037601169370587,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.30638714326963346,
+            "auc": 0.9026282090007213,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.6823863191461896e-08,
+            "auc": 1.5941608033642751e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32244864419595154,
+            "auc": 0.8702496648174497,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 3.134168702345619e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3054619813246669,
+            "auc": 0.9041370012409445,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 2.142954452777346e-08,
+            "auc": 1.1806488009469263e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4765029077803243,
+            "auc": 0.8519969570178775,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.2425099671364848e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3039873984235019,
+            "auc": 0.902650536728685,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.458103365825636e-08,
+            "auc": 3.316036112366305e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "v2_ema",
+      "seed": 44,
+      "source_run": "DCN_V2_Mix_EMA/runs/v2_ema_seed44",
+      "config_sha256": "6228aaa251433ace726a539c77544598b4e7ce1f9fc4d3f3f210268d3ca470e9",
+      "checkpoint_sha256": "de1362c9628b633bd3bb5740d4bc30a99ebe009c4fcd0ef9fd6e67094886228b",
+      "parameters": 491149,
+      "validation_errors": {
+        "logloss": 3.0994146194007755e-08,
+        "auc": 6.935237051308718e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3043873298170873,
+        "auc": 0.903915973585752,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.30675605956572594,
+            "auc": 0.9028278914445473,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.9631203995729152e-08,
+            "auc": 1.0627737578872143e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3233670637125249,
+            "auc": 0.8702790163818676,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 4.481720439208914e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30579924556840393,
+            "auc": 0.9043500670354707,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 2.6594665358814495e-10,
+            "auc": 3.5419465138630812e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47683232304019185,
+            "auc": 0.8520197793837961,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 7.1867063411446e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30435687194254407,
+            "auc": 0.9028533814205435,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.0928868365844835e-09,
+            "auc": 2.2106907415775368e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "mix_ema",
+      "seed": 42,
+      "source_run": "DCN_V2_Mix_EMA/runs/mix_ema_seed42",
+      "config_sha256": "4ba4cecdf285c7418f6e508e666a62ee5261cb23bd6fede0950d621a6a934ffc",
+      "checkpoint_sha256": "69d675548a06fd691823d0acab03587d98176575468c4061b975da8f5d4f3787",
+      "parameters": 475917,
+      "validation_errors": {
+        "logloss": 9.67526503359295e-09,
+        "auc": 6.401757124407936e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3093665741488927,
+        "auc": 0.8997863664251049,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.2782554626464844e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3113793075094738,
+            "auc": 0.8989076993675679,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.959459314919258e-09,
+            "auc": 1.0627737578872143e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32412414636042586,
+            "auc": 0.8687361093208253,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.1068315597384526e-08,
+            "auc": 2.052556951070983e-07
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3106451893250199,
+            "auc": 0.9003170620677372,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 3.536537118709049e-09,
+            "auc": 2.3612976018938525e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4770450224921015,
+            "auc": 0.8518448079117535,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 6.909677663369251e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3090423374652585,
+            "auc": 0.8989063567022699,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.689364347885359e-08,
+            "auc": 1.1053453707887684e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "mix_ema",
+      "seed": 43,
+      "source_run": "DCN_V2_Mix_EMA/runs/mix_ema_seed43",
+      "config_sha256": "6dd5b5cbc32dbf4a4c237f9217248dd60972c6c596cde7550e576e2760d24c8e",
+      "checkpoint_sha256": "e2342901bd5ee647572ea9f572722a2efbf134e92b8eb6d4dce40b35ceda8a92",
+      "parameters": 475917,
+      "validation_errors": {
+        "logloss": 3.864077302573321e-08,
+        "auc": 0.0
+      },
+      "validation_metrics": {
+        "logloss": 0.3070215196439865,
+        "auc": 0.9016318185943435,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3100199201950577,
+            "auc": 0.9001505554060664,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.9942805462580537e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3234326578323169,
+            "auc": 0.8704894034694781,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 3.689937133621868e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30924733022997664,
+            "auc": 0.9015657481679075,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.4502307910113643e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4791941955182927,
+            "auc": 0.8523430962343096,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 3.1242169629130956e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3076334565038608,
+            "auc": 0.9001658032421599,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 3.0641628678829136e-09,
+            "auc": 0.0
+          }
+        }
+      }
+    },
+    {
+      "stage": "mixema",
+      "split_seed": 2026,
+      "name": "mix_ema",
+      "seed": 44,
+      "source_run": "DCN_V2_Mix_EMA/runs/mix_ema_seed44",
+      "config_sha256": "70d1b1595d2ee0cae4b0f325f37929263ce02e982602ca4b8c0fb8ee7220044f",
+      "checkpoint_sha256": "36ea1e022c2b4a9e8431d15c1d5f7245444d951fd5c211c338b2eeaacf7336b6",
+      "parameters": 475917,
+      "validation_errors": {
+        "logloss": 1.2440247054712472e-08,
+        "auc": 0.0
+      },
+      "validation_metrics": {
+        "logloss": 0.3088741128869481,
+        "auc": 0.9000689095820713,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31083498026319795,
+            "auc": 0.8992048716462734,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.3589646291899413e-08,
+            "auc": 3.1883214957062478e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3244825180627211,
+            "auc": 0.8686141874378588,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 4.731191238782628e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3100488655238261,
+            "auc": 0.9006436673201204,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.713324687679929e-08,
+            "auc": 2.3612976018938525e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47262291878665746,
+            "auc": 0.8556447318372005,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.758540929541752e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30855271222792996,
+            "auc": 0.899170588959835,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.5857815888485902e-11,
+            "auc": 3.316036112366305e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_16_32",
+      "seed": 42,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_16_32_seed42",
+      "config_sha256": "af460ad89a72126477a855ae8fb745d61882e29eb49826423e548698eb8f9a54",
+      "checkpoint_sha256": "4fe7ee1269b1851a5f84c401bbdf16d5fd954f0fe33b61dfa9fefc664434411e",
+      "parameters": 476685,
+      "validation_errors": {
+        "logloss": 8.316908273187096e-11,
+        "auc": 5.868277530574062e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3076958657142726,
+        "auc": 0.9009590088440916,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.310947725347011,
+            "auc": 0.8992684409297627,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.0691425905994265e-08,
+            "auc": 7.439416527255105e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32601723899842044,
+            "auc": 0.8689302812085127,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 8.249290195383452e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31007970307291616,
+            "auc": 0.9007102435183884,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 9.27866566913238e-09,
+            "auc": 7.083893138748465e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.48463901672793164,
+            "auc": 0.8483872194750856,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.0461009553329745e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30849754218786524,
+            "auc": 0.899328473728847,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.3886855105015314e-08,
+            "auc": 6.63207222473261e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_16_32",
+      "seed": 43,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_16_32_seed43",
+      "config_sha256": "4b114aae443ec2698f98c160ccc5784b197bd0cab15339ec526801d81cbff7af",
+      "checkpoint_sha256": "5522cec43d766189d53027a50878be2bcb6723dc6483a6096e0431e0798d2380",
+      "parameters": 476685,
+      "validation_errors": {
+        "logloss": 2.187664982500337e-08,
+        "auc": 1.6004392255908328e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30781633454386714,
+        "auc": 0.9009115211422408,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3108350419251823,
+            "auc": 0.8996486450685659,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.1532306715421612e-08,
+            "auc": 2.6569343392068845e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3235012885926912,
+            "auc": 0.8700203942058781,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 2.981473956609193e-10,
+            "auc": 2.052556952181206e-07
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3101054507458712,
+            "auc": 0.9010333121371445,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 7.745077745813234e-09,
+            "auc": 5.312919659772319e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4864680237007861,
+            "auc": 0.8483225561049829,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.3202824106505204e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30835746823270865,
+            "auc": 0.8996817675314267,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 8.955401697985366e-09,
+            "auc": 3.868708686738387e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_16_32",
+      "seed": 44,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_16_32_seed44",
+      "config_sha256": "a3dd08ba2e29faaf033d4c6d969d0a44e237b453f532a57a9831415482dc082a",
+      "checkpoint_sha256": "d95374a93e80ffbf447f3e406fa8cf633e6deb7144afabfa5d58a493ab631a92",
+      "parameters": 476685,
+      "validation_errors": {
+        "logloss": 1.9264814410391295e-08,
+        "auc": 2.1339189304470096e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3080837621217938,
+        "auc": 0.9006665627021289,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3106163684820821,
+            "auc": 0.8996484394218355,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.533726032957986e-09,
+            "auc": 4.25109514257116e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32528800582187534,
+            "auc": 0.8679733791573515,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 8.099249604320846e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3097712643663836,
+            "auc": 0.9011384967334221,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 5.193476648734929e-09,
+            "auc": 4.132270858825393e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4761776853633005,
+            "auc": 0.8535222518067707,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 7.050029560140558e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3082808711338661,
+            "auc": 0.8996517165069049,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.408570787786445e-08,
+            "auc": 5.526726964966144e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_24_24",
+      "seed": 42,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_24_24_seed42",
+      "config_sha256": "6bfaf07147ba3b4757e4803fcbf79dbcbd7e65820cbc59152a52009faccfc74c",
+      "checkpoint_sha256": "78d036a91fefe8616841f97d884880c6cdba1ba341ddcdb030cd9879c395a3ef",
+      "parameters": 476429,
+      "validation_errors": {
+        "logloss": 8.775293491858349e-09,
+        "auc": 1.6004394476354378e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3081401796802882,
+        "auc": 0.9006364781773805,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.364418029785156e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3108184034602635,
+            "auc": 0.8994302344248276,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 4.990107771440933e-10,
+            "auc": 2.6569345612514894e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32417664735559826,
+            "auc": 0.8694409573782443,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 2.1765190316713756e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3100489524008488,
+            "auc": 0.9008299648536187,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.4603302400661988e-08,
+            "auc": 1.770973367953843e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4835766038578035,
+            "auc": 0.8501445416508178,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 8.07456984608379e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3083813829864502,
+            "auc": 0.8994581102916327,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 4.33578489777986e-09,
+            "auc": 2.2106906305552343e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_24_24",
+      "seed": 43,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_24_24_seed43",
+      "config_sha256": "9d13555d8182c610285a06a7c0be7e3bd2a930350d4ee8882e0af5a72053f91c",
+      "checkpoint_sha256": "f75c187a3a1dc0679d9920a0fd9f97c4ac6439ec7d9691b3be2d421ac9a78783",
+      "parameters": 476429,
+      "validation_errors": {
+        "logloss": 7.179406791291143e-09,
+        "auc": 5.334798158784793e-10
+      },
+      "validation_metrics": {
+        "logloss": 0.30717339393791804,
+        "auc": 0.9013780844119921,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.364418029785156e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3098021514392821,
+            "auc": 0.9001763111977343,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.312889418876196e-08,
+            "auc": 3.7197082081164012e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32465525968324493,
+            "auc": 0.8689015454111805,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 4.932767638798907e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30894659437927735,
+            "auc": 0.9016453492842771,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.511779296192728e-08,
+            "auc": 2.3612976018938525e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47696921065433867,
+            "auc": 0.8522213769494105,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.6392862067782232e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30744400262251503,
+            "auc": 0.9001808226750213,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 3.338441245670509e-08,
+            "auc": 3.868708686738387e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "unequal",
+      "split_seed": 2026,
+      "name": "hetero_8_8_24_24",
+      "seed": 44,
+      "source_run": "DCN_V2_unequal_experts/runs/hetero_8_8_24_24_seed44",
+      "config_sha256": "ff39cba4815c926528052b1c6c8cb685dd52ec38ab41950fbcb1988ab19d4ac7",
+      "checkpoint_sha256": "3ec9d87dc6e237137c4af3bba7a628e4b577f8c33868d1e6b4db2dfd9afb38e6",
+      "parameters": 476429,
+      "validation_errors": {
+        "logloss": 1.9156358554983655e-08,
+        "auc": 5.334797048561768e-10
+      },
+      "validation_metrics": {
+        "logloss": 0.30673651822747977,
+        "auc": 0.9017330847915096,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.960464477539062e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.30935223205328843,
+            "auc": 0.9005327129231149,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.6853800799410124e-08,
+            "auc": 4.251095253593462e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32418063288891713,
+            "auc": 0.8688830723986098,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 5.92509930008589e-11,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3084980981699877,
+            "auc": 0.9020263039354486,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 1.617747019677651e-08,
+            "auc": 4.132270969847696e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4780159164613903,
+            "auc": 0.85228223659186,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.6803187175007395e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30697297103328774,
+            "auc": 0.9005361663405859,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 9.465979833311877e-09,
+            "auc": 4.974054168549458e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "mlp_ema",
+      "seed": 42,
+      "source_run": "DCN_V2_baselines_EMA/runs/mlp_ema_seed42",
+      "config_sha256": "3b51d514f60677c9ff04429473fc23082ddb2f548acafcd95d4ba373f12e7084",
+      "checkpoint_sha256": "c235fef2a1d9fc9e06741bd953ae3dd9d339ee4c5fc3a6836502296cf50253ed",
+      "parameters": 425809,
+      "validation_errors": {
+        "logloss": 1.8142426394529565e-08,
+        "auc": 3.734358600127052e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3097846326601859,
+        "auc": 0.8997604846539956,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 6.258487701416016e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3127400672080286,
+            "auc": 0.8981818402720547,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.0301126668620384e-08,
+            "auc": 5.845256056957737e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32831771245749103,
+            "auc": 0.8647094030918075,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.0640932190941754e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31184277593723725,
+            "auc": 0.899745940306465,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 6.552853093477751e-09,
+            "auc": 4.7225953148100075e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.48390650615940656,
+            "auc": 0.8466793457588436,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.3326588721440658e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31032550098081424,
+            "auc": 0.8982307248468163,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 2.3684899597142817e-09,
+            "auc": 7.737417595521379e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "mlp_ema",
+      "seed": 43,
+      "source_run": "DCN_V2_baselines_EMA/runs/mlp_ema_seed43",
+      "config_sha256": "6c110b5efc9c4987e287f1da1c77f42769b759b3039db4cd18a034d90d796e85",
+      "checkpoint_sha256": "e2fa0f5e0343438e493f571bcdb9cd8c9b22c855689f2e45cd6de63323b1d0d4",
+      "parameters": 425809,
+      "validation_errors": {
+        "logloss": 2.0003908363097622e-08,
+        "auc": 1.0669596317569585e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3098921081787283,
+        "auc": 0.8999928225631556,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.76837158203125e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31274868626793856,
+            "auc": 0.89839514800739,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.4112386759190798e-08,
+            "auc": 2.125547626796731e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3269146840888417,
+            "auc": 0.8651433136315233,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 4.359899397066158e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31193270760215247,
+            "auc": 0.8999452952259083,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 5.1911977494434325e-09,
+            "auc": 3.5419466248853837e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.478797284820822,
+            "auc": 0.8508482312666413,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.9280640972674234e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.310406315061303,
+            "auc": 0.8983784116994626,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.2186316622475601e-08,
+            "auc": 1.1053454818110708e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "mlp_ema",
+      "seed": 44,
+      "source_run": "DCN_V2_baselines_EMA/runs/mlp_ema_seed44",
+      "config_sha256": "55271cc6de2dac62f51863c3ffdede7cbe30ece0965f3d4067df7c17c07f8102",
+      "checkpoint_sha256": "c8e53e6bc3517b8ce9a3de89edbc125725a4de3bc26c2203e00919990db53c47",
+      "parameters": 425809,
+      "validation_errors": {
+        "logloss": 1.6475096287216218e-08,
+        "auc": 3.73435848910475e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30919258453883225,
+        "auc": 0.9001688202071383,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31234690660721415,
+            "auc": 0.8984601764793073,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.866500264930849e-08,
+            "auc": 3.1883214957062478e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32848474921576354,
+            "auc": 0.8641334556109929,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 5.3822216683485635e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31141734728870574,
+            "auc": 0.9000526894065066,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 6.056405932319819e-09,
+            "auc": 1.1806486899246238e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.48137212868078993,
+            "auc": 0.8488779003423355,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 1.9117748273345114e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30996254554165387,
+            "auc": 0.8984770167963849,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 4.676709408624191e-09,
+            "auc": 3.3160362233886076e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "dcn_v1_ema",
+      "seed": 42,
+      "source_run": "DCN_V2_baselines_EMA/runs/dcn_v1_ema_seed42",
+      "config_sha256": "4707af6327fa67b2f56d3fe60f16bcf00454eda9b6c34391075a1bf0f221c036",
+      "checkpoint_sha256": "7ab674905a851e703bcf2715ff969f6eed5084e46931b588b18528915fd9c0ba",
+      "parameters": 426709,
+      "validation_errors": {
+        "logloss": 1.5037193046296693e-08,
+        "auc": 1.6004392255908328e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30833341194881414,
+        "auc": 0.9006878688172388,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.066394805908203e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31096898195197764,
+            "auc": 0.8993289515502542,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.3142321675374546e-08,
+            "auc": 1.0627737578872143e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32901259097737834,
+            "auc": 0.8650846105026876,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.8212027996789004e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.30992964817509483,
+            "auc": 0.9009281422989777,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 9.074066387171342e-09,
+            "auc": 1.1806486899246238e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4802851950710007,
+            "auc": 0.8508139977177634,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.4254134811663164e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.30858051600957903,
+            "auc": 0.8993554867116248,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.7592808321253983e-09,
+            "auc": 5.526726853943842e-10
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "dcn_v1_ema",
+      "seed": 43,
+      "source_run": "DCN_V2_baselines_EMA/runs/dcn_v1_ema_seed43",
+      "config_sha256": "19bde21a929ebe70dd6ed96be13c1760d71a69e14e6c658f14fc0aedd90d22f6",
+      "checkpoint_sha256": "16bd7eb03b79bd22e7da378e936b8d0a879aa73c21634bf4738596efa4f662b2",
+      "parameters": 426709,
+      "validation_errors": {
+        "logloss": 8.964084030615993e-09,
+        "auc": 3.2008786732262706e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3090697616572603,
+        "auc": 0.9002395126786056,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31124365597429415,
+            "auc": 0.8991410860883157,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.676869836903961e-09,
+            "auc": 2.125547626796731e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32718569939238823,
+            "auc": 0.8650616218648218,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 8.98940361038214e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31032537492677015,
+            "auc": 0.9007262483941847,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 9.213244500649864e-09,
+            "auc": 1.1806489119692287e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4755233803811748,
+            "auc": 0.8522327881323697,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.044133418088734e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3089262374616521,
+            "auc": 0.8991229104400559,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 1.7049227418741708e-08,
+            "auc": 3.3160360013440027e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "baseline_ema",
+      "split_seed": 2026,
+      "name": "dcn_v1_ema",
+      "seed": 44,
+      "source_run": "DCN_V2_baselines_EMA/runs/dcn_v1_ema_seed44",
+      "config_sha256": "f64e2adb72e9eb31c70aba88a005c0fc9a58acb5779ae6254370e72c0338297c",
+      "checkpoint_sha256": "3de0a6555088c14731aa25d8d57f41e0f6a797c771f0f3bf163ecd7160a27e77",
+      "parameters": 426709,
+      "validation_errors": {
+        "logloss": 6.060328516799274e-09,
+        "auc": 1.6004392255908328e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3081721128031874,
+        "auc": 0.9010017800512836,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31114912953756585,
+            "auc": 0.8993003799394018,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 9.206755302582081e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.32811207886144117,
+            "auc": 0.8654031673416842,
+            "n": 4025
+          },
+          "errors": {
+            "logloss": 1.3069357429618123e-08,
+            "auc": 2.052556951070983e-07
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3101720430709375,
+            "auc": 0.9008823567366153,
+            "n": 69877
+          },
+          "errors": {
+            "logloss": 2.168192991813811e-08,
+            "auc": 2.3612978239384574e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.47894081172161773,
+            "auc": 0.8512400152149107,
+            "n": 1028
+          },
+          "errors": {
+            "logloss": 2.6790434870527235e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3087821694518672,
+            "auc": 0.8993203079899404,
+            "n": 72874
+          },
+          "errors": {
+            "logloss": 9.169732195779545e-09,
+            "auc": 0.0
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "dcn_v2",
+      "seed": 42,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/dcn_v2_seed42",
+      "config_sha256": "7f525f7de1e022cae6ef11d5881dcdcc605be783dd1f6dfa205e83c5abf6f016",
+      "checkpoint_sha256": "c3a5761eb0d0609b111be19a5154dcbf90afa4ae0a976abaaeb80d32c99eaa8b",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 1.7743381763857258e-09,
+        "auc": 4.257513230854215e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3112846297163692,
+        "auc": 0.8991364911783954,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.364418029785156e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3134423512780911,
+            "auc": 0.8988331966749101,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.8441921878498135e-09,
+            "auc": 1.0576008513396573e-08
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3386112043611058,
+            "auc": 0.8420134782287061,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 1.8810416113623774e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3120427834360683,
+            "auc": 0.9011635101317681,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 1.9136182083379083e-08,
+            "auc": 8.764803438587876e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4145711357355139,
+            "auc": 0.8882951125869046,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 5.006768888371482e-10,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31209592726487095,
+            "auc": 0.8985105749133814,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 1.2848196673242995e-08,
+            "auc": 1.0957543095102551e-08
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "dcn_v2",
+      "seed": 43,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/dcn_v2_seed43",
+      "config_sha256": "7f6b64c7f903f324a34585e547238d6d5ed5859a7c025dfe53b56a7cd11cd02c",
+      "checkpoint_sha256": "02368c20e143276e7b16911338718246041a33ee9cbf82e0cc6185d6d7ba1950",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 1.3044605784440222e-08,
+        "auc": 0.0
+      },
+      "validation_metrics": {
+        "logloss": 0.31105713731931633,
+        "auc": 0.899430809338672,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3131550185689284,
+            "auc": 0.8991596383986954,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 6.67483074368036e-09,
+            "auc": 3.7016030240977216e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3404598837841633,
+            "auc": 0.842106633082211,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 2.9231202292034908e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3116366732092903,
+            "auc": 0.9015170799666895,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 1.6686539427990255e-08,
+            "auc": 3.5059213310262294e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.41209738311646216,
+            "auc": 0.8897651412957006,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 1.8452384398237598e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3118377044504376,
+            "auc": 0.8988323908323155,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 1.4608593779108503e-09,
+            "auc": 3.287262906326305e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "dcn_v2",
+      "seed": 44,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/dcn_v2_seed44",
+      "config_sha256": "206d7f68fda8d764a26ac5a9ab8eec91b0657fdb1429f660f4c14b1231dcbb61",
+      "checkpoint_sha256": "33235ddb735826d840ffa6fe5c81d645c704f02b98349e9a144e631f267f2652",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 7.72131691917366e-09,
+        "auc": 4.789702301444265e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31154554310189475,
+        "auc": 0.8990332347758061,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 5.364418029785156e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31275019844057117,
+            "auc": 0.899348120850201,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 7.944126467762658e-09,
+            "auc": 7.403205937173141e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3394499976049521,
+            "auc": 0.841850685555792,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 2.569066070989834e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3112654990712482,
+            "auc": 0.9017082561071369,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 6.715136779966713e-10,
+            "auc": 6.427522514229622e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4131633609703966,
+            "auc": 0.8889868908028086,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 2.9631666564888803e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3114133021849808,
+            "auc": 0.8990147298285487,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 1.4068525733268444e-08,
+            "auc": 7.122403000714428e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "element_0.1",
+      "seed": 42,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/element_0.1_seed42",
+      "config_sha256": "ec963d8ba916315c7386367fa907698db240d6cbb082064ca537f22d293fe89f",
+      "checkpoint_sha256": "7e86f2e633f744bce6606e0e3453e360bbd76310234c13c2c24d1f7fdcd40523",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 6.011609987588429e-09,
+        "auc": 2.66094579703946e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31088552480090137,
+        "auc": 0.8989446689224178,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.086162567138672e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3124634793621577,
+            "auc": 0.8991592825160079,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.7009404995604882e-08,
+            "auc": 1.0576007847262758e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3377800661112529,
+            "auc": 0.8405316767599647,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 7.727311235328216e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3110556964740401,
+            "auc": 0.9015445716492708,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 2.3378407432161907e-08,
+            "auc": 5.843201478228366e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.41637811410129616,
+            "auc": 0.8894062813462004,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 2.634822776625967e-08,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3110799646656404,
+            "auc": 0.898845583714228,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 1.5525091712209615e-08,
+            "auc": 2.1915086412249707e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "element_0.1",
+      "seed": 43,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/element_0.1_seed43",
+      "config_sha256": "0ca0777ccde8c0753488660df1704483111b1c977ba92d478c4cea96b7fcab3a",
+      "checkpoint_sha256": "198143ee446165b329657e42e65c85db233992c2e62841e13b8845c69a34aa12",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 5.778604261763576e-10,
+        "auc": 2.6609456860171576e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3102879220429129,
+        "auc": 0.8995540233664456,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.8743019104003906e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3122944885676,
+            "auc": 0.8995720715327671,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.382785550622771e-09,
+            "auc": 2.1152015694525517e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3360697497781865,
+            "auc": 0.84279342180609,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 1.2928570103376558e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3109724143786698,
+            "auc": 0.9018722531763268,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 2.181961827885104e-08,
+            "auc": 2.9216011832033928e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4253683994822463,
+            "auc": 0.8833445747293418,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 1.0542830497506372e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3107890276867932,
+            "auc": 0.8993534751515981,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 8.817393148952135e-09,
+            "auc": 1.0957543761236366e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2027,
+      "name": "element_0.1",
+      "seed": 44,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2027/element_0.1_seed44",
+      "config_sha256": "be2b1ddfc22549cffaaf43623d9a1ab8011ea4de9214dd523618f745b35f14c8",
+      "checkpoint_sha256": "7827b296f297022c3a9f03ae8e999d63ffea085d3f1e366485698f0907462464",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 1.269402538639497e-08,
+        "auc": 2.128756504404805e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3105141051393989,
+        "auc": 0.8997896197762935,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.3116294354085344,
+            "auc": 0.8998724629611021,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 8.952198649048171e-09,
+            "auc": 2.115201680474854e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.33795765429664487,
+            "auc": 0.8407517779334418,
+            "n": 3893
+          },
+          "errors": {
+            "logloss": 3.873594944803216e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3101653985542526,
+            "auc": 0.9022751700234559,
+            "n": 70009
+          },
+          "errors": {
+            "logloss": 3.6521507262854414e-08,
+            "auc": 1.7529606655131147e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4124527103967923,
+            "auc": 0.8911703157967555,
+            "n": 971
+          },
+          "errors": {
+            "logloss": 1.264288607139008e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3102870789344205,
+            "auc": 0.8995636594563995,
+            "n": 72931
+          },
+          "errors": {
+            "logloss": 9.221325980579564e-09,
+            "auc": 2.1915086412249707e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "dcn_v2",
+      "seed": 42,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/dcn_v2_seed42",
+      "config_sha256": "7f525f7de1e022cae6ef11d5881dcdcc605be783dd1f6dfa205e83c5abf6f016",
+      "checkpoint_sha256": "4e22ce75e96ded9f74ea333052cc626a074b973880341680e1c0dabed75111b2",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 1.7430391019424007e-09,
+        "auc": 2.6435899025401e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31014397566060165,
+        "auc": 0.901290385938115,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.5762786865234375e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.317203493019425,
+            "auc": 0.8965154890214331,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.0932317828782345e-09,
+            "auc": 2.6498665484098183e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.3489723709745541,
+            "auc": 0.8483821673286392,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 9.186731320109942e-09,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31550384514182733,
+            "auc": 0.8986080952906246,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 9.463726746705703e-09,
+            "auc": 2.339487714664301e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.46311884180966506,
+            "auc": 0.8597632307099576,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 9.375179910176001e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31504150214642246,
+            "auc": 0.8964110268372049,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 1.9697844577670764e-08,
+            "auc": 3.859217057033959e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "dcn_v2",
+      "seed": 43,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/dcn_v2_seed43",
+      "config_sha256": "7f6b64c7f903f324a34585e547238d6d5ed5859a7c025dfe53b56a7cd11cd02c",
+      "checkpoint_sha256": "0a519193ba91a66fe3c682d6458b229cf862c4a3a60780dae49a821072b995c6",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 2.4401743348168026e-08,
+        "auc": 5.287179583035595e-10
+      },
+      "validation_metrics": {
+        "logloss": 0.30971493776996845,
+        "auc": 0.9013997676432504,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31719528474349046,
+            "auc": 0.8964546639835601,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 1.8258276224258907e-08,
+            "auc": 1.1659412990638884e-08
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.35130760887660295,
+            "auc": 0.8462011791329425,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 2.1662337479355642e-08,
+            "auc": 2.3167497298359763e-07
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31537026154327985,
+            "auc": 0.8986270316882474,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 1.2587908493344457e-10,
+            "auc": 9.357950414567995e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4520459452831328,
+            "auc": 0.86681026934258,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 2.0301759162677513e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3151972365619781,
+            "auc": 0.8962482742821853,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 2.2625720241808978e-08,
+            "auc": 1.3782917918092608e-08
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "dcn_v2",
+      "seed": 44,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/dcn_v2_seed44",
+      "config_sha256": "206d7f68fda8d764a26ac5a9ab8eec91b0657fdb1429f660f4c14b1231dcbb61",
+      "checkpoint_sha256": "11a041fbbad374e6c4c769696e9bf9cd4c427b2e42618ad440ce2265b7978380",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 1.6630406107775997e-08,
+        "auc": 3.7010259301695214e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.31014896756339577,
+        "auc": 0.9014255870572545,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.8743019104003906e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31877110181179985,
+            "auc": 0.8960277890238116,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 7.72801383996935e-09,
+            "auc": 7.419626468774254e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.35128664346626426,
+            "auc": 0.8471698121949999,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 2.3564607154469286e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3170315071229346,
+            "auc": 0.8981586475519424,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 4.399240749464184e-09,
+            "auc": 7.018462810925996e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4634309163472699,
+            "auc": 0.8590206998003572,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 5.044703377254933e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.31662771387277266,
+            "auc": 0.8959131183729594,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 2.8151097009043724e-09,
+            "auc": 7.718434003045616e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "element_0.1",
+      "seed": 42,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/element_0.1_seed42",
+      "config_sha256": "ec963d8ba916315c7386367fa907698db240d6cbb082064ca537f22d293fe89f",
+      "checkpoint_sha256": "edb76e690f144aecf82f24a57d1f6e54ee96d35d61fb31fff246ad32b63203df",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 7.961886705487586e-09,
+        "auc": 1.5861540969552834e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.30914392271171254,
+        "auc": 0.9015471451375489,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 2.980232238769531e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.315829345084062,
+            "auc": 0.8967164904123799,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 2.1361479363157798e-08,
+            "auc": 1.0599466859773088e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.345393163123906,
+            "auc": 0.8497532198187746,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 1.7723261969138093e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3142476688077996,
+            "auc": 0.8987520463030265,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 1.018340356484515e-09,
+            "auc": 1.1697437463098481e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4617732276658726,
+            "auc": 0.8607439319113166,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 1.8860845552026717e-08,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3136669314330758,
+            "auc": 0.8966073380409827,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 8.302336818033496e-09,
+            "auc": 1.1026334290065165e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "element_0.1",
+      "seed": 43,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/element_0.1_seed43",
+      "config_sha256": "0ca0777ccde8c0753488660df1704483111b1c977ba92d478c4cea96b7fcab3a",
+      "checkpoint_sha256": "2d44e1b2837093bbdf3f718e5508438269c4525f9200fa5ab217fafeb706e5c4",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 2.3800531545603576e-09,
+        "auc": 5.28718069325862e-10
+      },
+      "validation_metrics": {
+        "logloss": 0.30937599897797907,
+        "auc": 0.9013800115670806,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 4.172325134277344e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31719687027913984,
+            "auc": 0.8960852259422534,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.531483326937092e-09,
+            "auc": 1.0599465749550063e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.34936292769478317,
+            "auc": 0.846348524415762,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 1.190139298223869e-08,
+            "auc": 0.0
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.3154759731390393,
+            "auc": 0.8982243134600474,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 2.6323712098985652e-09,
+            "auc": 5.848721507106802e-10
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.46122231117175266,
+            "auc": 0.860586319218241,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 9.623306540529342e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3150628816941718,
+            "auc": 0.8959723160057906,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 1.1781195463633765e-09,
+            "auc": 1.1026334290065165e-09
+          }
+        }
+      }
+    },
+    {
+      "stage": "splitcheck",
+      "split_seed": 2028,
+      "name": "element_0.1",
+      "seed": 44,
+      "source_run": "DCN_V2_colleague_addendum/runs/split2028/element_0.1_seed44",
+      "config_sha256": "be2b1ddfc22549cffaaf43623d9a1ab8011ea4de9214dd523618f745b35f14c8",
+      "checkpoint_sha256": "870ed7242d6bb2e3cf75e147642ea309ddf2048e87057a745b599fba4f9b8446",
+      "parameters": 491299,
+      "validation_errors": {
+        "logloss": 6.1787726601814086e-09,
+        "auc": 1.057435916607119e-09
+      },
+      "validation_metrics": {
+        "logloss": 0.3091419997014167,
+        "auc": 0.902309158345051,
+        "n": 73901
+      },
+      "has_final_test": true,
+      "test_probability_max_abs_error": 3.2782554626464844e-07,
+      "test_groups": {
+        "all": {
+          "metrics": {
+            "logloss": 0.31795693008728915,
+            "auc": 0.8969120542770691,
+            "n": 73902
+          },
+          "errors": {
+            "logloss": 5.6488125843578985e-09,
+            "auc": 6.359679782796945e-09
+          }
+        },
+        "user_id_rare": {
+          "metrics": {
+            "logloss": 0.35404086402129886,
+            "auc": 0.8430865407961093,
+            "n": 3753
+          },
+          "errors": {
+            "logloss": 2.891538120053383e-09,
+            "auc": 1.1102230246251565e-16
+          }
+        },
+        "user_id_other": {
+          "metrics": {
+            "logloss": 0.31602642496170874,
+            "auc": 0.899208602574825,
+            "n": 70149
+          },
+          "errors": {
+            "logloss": 5.560539917404128e-09,
+            "auc": 7.018462810925996e-09
+          }
+        },
+        "movie_id_rare": {
+          "metrics": {
+            "logloss": 0.4555949206310036,
+            "auc": 0.8638821757556653,
+            "n": 1079
+          },
+          "errors": {
+            "logloss": 6.441521427369423e-09,
+            "auc": 0.0
+          }
+        },
+        "movie_id_other": {
+          "metrics": {
+            "logloss": 0.3159175827410295,
+            "auc": 0.8967791366007472,
+            "n": 72823
+          },
+          "errors": {
+            "logloss": 1.421220530151146e-09,
+            "auc": 6.0644840260692945e-09
+          }
+        }
+      }
+    }
+  ],
+  "problems": [],
+  "limitations": [
+    "Fresh CPU inference only; no training or CUDA performed.",
+    "Bootstrap intervals were not replayed in this integration check.",
+    "Only the explicitly selected 50 runs were checked; omitted historical experiments remain separate evidence."
+  ]
+}

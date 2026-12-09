@@ -1,0 +1,6 @@
+run_id,name,seed,best_valid_logloss,selected_for_final
+main:2026:dcn_v2:42,dcn_v2,42,0.3090002238750458,True
+main:2026:element_0.1:42,element_0.1,42,0.30796194076538086,True
+main:2026:field_0.05:42,field_0.05,42,0.3088996410369873,True
+main:2026:element_0.05:42,element_0.05,42,0.308404803276062,False
+main:2026:field_0.1:42,field_0.1,42,0.30979102849960327,False

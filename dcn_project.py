@@ -1,8 +1,9 @@
-"""MovieLens experiments for DCN V2 and the course project extensions."""
+"""DCN reproduction and the three selected rank/dropout experiments."""
 
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import platform
@@ -56,9 +57,6 @@ class Config:
     dropout_p: float = 0.0
     frequency_l2: float = 0.0
     frequency_mode: str = "inverse_sqrt"
-    norm_mode: str = "none"
-    gate_mode: str = "none"
-    cross_dropout: float = 0.0
     seed: int = 42
     lr: float = 1e-3
     weight_decay: float = 1e-5
@@ -67,6 +65,10 @@ class Config:
     patience: int = 3
     min_delta: float = 1e-5
     workers: int = 0
+    ema_decay: float = 0.0
+    mix_experts: int = 4
+    mix_rank: int = 16
+    mix_ranks: tuple | None = None
 
 
 def prepare_data(root="data", split_seed=2026, max_rows=None):
@@ -194,13 +196,69 @@ class CrossLayer(nn.Module):
         return x + x0 * (self.kernel(x) + self.bias)
 
 
+class MixCrossLayer(nn.Module):
+    """Dense nonlinear expert mixture from paper Eq. 4.
+
+    Every expert returns the input dimension. Its rank sets the bottleneck width;
+    the shared bias remains inside the elementwise product with x0.
+    """
+
+    def __init__(self, d, rank=16, experts=4, ranks=None):
+        super().__init__()
+        ranks = [rank] * experts if ranks is None else list(ranks)
+        if len(ranks) != experts or any(not isinstance(a, int) or not 0 < a <= d for a in ranks):
+            raise ValueError("One positive rank <= d per expert is required")
+        self.ranks = tuple(ranks)
+        self.V = nn.ModuleList(nn.Linear(d, a, bias=False) for a in ranks)
+        self.C = nn.ModuleList(nn.Linear(a, a, bias=False) for a in ranks)
+        self.U = nn.ModuleList(nn.Linear(a, d, bias=False) for a in ranks)
+        self.gate = nn.Linear(d, experts, bias=False)
+        self.bias = nn.Parameter(torch.zeros(d))
+
+    def forward(self, x0, x):
+        weights = self.gate(x).softmax(dim=-1)
+        experts = torch.stack(
+            [u(torch.tanh(c(torch.tanh(v(x))))) for v, c, u in zip(self.V, self.C, self.U)], dim=1
+        )
+        mixed = (weights.unsqueeze(-1) * experts).sum(dim=1)
+        return x + x0 * (mixed + self.bias)
+
+
+class ModelEMA:
+    """Parameter EMA initialized from the starting model, without warmup or correction."""
+
+    def __init__(self, model, decay):
+        if not 0 < decay < 1:
+            raise ValueError("EMA decay must be in (0,1)")
+        self.decay = decay
+        self.model = copy.deepcopy(model).eval().requires_grad_(False)
+        self.steps = 0
+
+    @torch.no_grad()
+    def update(self, model):
+        target = list(self.model.parameters())
+        source = list(model.parameters())
+        torch._foreach_mul_(target, self.decay)
+        torch._foreach_add_(target, source, alpha=1 - self.decay)
+        # Buffers are fixed train-frequency statistics, not parameters to average.
+        for a, b in zip(self.model.buffers(), model.buffers()):
+            a.copy_(b)
+        self.steps += 1
+
+
 class Recommender(nn.Module):
     def __init__(self, sizes, config, counts=None):
         super().__init__()
         self.config = config
         self.sizes = sizes
-        if config.model not in {"linear", "mlp", "dcn_v1", "dcn_v2"}:
+        if config.model not in {"linear", "mlp", "dcn_v1", "dcn_v2", "dcn_mix"}:
             raise ValueError(config.model)
+        if config.frequency_l2:
+            raise ValueError(
+                "Frequency regularization belongs to the research archive, not the selected protocol"
+            )
+        if config.ema_decay and not 0 < config.ema_decay < 1:
+            raise ValueError("EMA decay must be zero or in (0, 1)")
         if config.dropout_kind not in {"none", "field", "element"} or not 0 <= config.dropout_p < 1:
             raise ValueError("Invalid dropout configuration")
         if config.ranks is not None and (
@@ -233,31 +291,17 @@ class Recommender(nn.Module):
         self.cross = nn.ModuleList()
         if config.model.startswith("dcn"):
             for index in range(config.cross_layers):
+                if config.model == "dcn_mix":
+                    self.cross.append(
+                        MixCrossLayer(
+                            input_dim, config.mix_rank, config.mix_experts, config.mix_ranks
+                        )
+                    )
+                    continue
                 version = "v1" if config.model == "dcn_v1" else "v2"
                 rank = None if config.ranks is None else config.ranks[index]
                 self.cross.append(CrossLayer(input_dim, version, rank))
         self.head = nn.Linear(previous_width + (input_dim if self.cross else 0), 1)
-
-        # Build extensions after the head to preserve baseline initialization RNG.
-        if config.norm_mode not in {"none", "cross", "both"} or config.gate_mode not in {
-            "none",
-            "constant",
-            "input",
-        }:
-            raise ValueError("Invalid normalization/gating mode")
-        if not 0 <= config.cross_dropout < 1:
-            raise ValueError("Invalid cross dropout")
-        self.input_norm = nn.LayerNorm(input_dim) if config.norm_mode != "none" else nn.Identity()
-        self.gates = nn.ModuleList()
-        self.gate_constants = nn.ParameterList()
-        for _ in self.cross:
-            if config.gate_mode == "input":
-                gate = nn.Linear(input_dim, 1)
-                nn.init.zeros_(gate.weight)
-                nn.init.zeros_(gate.bias)
-                self.gates.append(gate)
-            elif config.gate_mode == "constant":
-                self.gate_constants.append(nn.Parameter(torch.zeros(1)))
 
         if counts is not None:
             for index, count in enumerate(counts):
@@ -295,40 +339,17 @@ class Recommender(nn.Module):
                 embeddings = nn.functional.dropout(embeddings, p=probability, training=True)
 
         x0 = embeddings.flatten(1)
-        normalized = self.input_norm(x0)
-        cross_input = normalized if self.config.norm_mode in {"cross", "both"} else x0
-        deep = self.deep(normalized if self.config.norm_mode == "both" else x0)
+        deep = self.deep(x0)
         if self.cross:
-            crossed = cross_input
-            for index, layer in enumerate(self.cross):
-                # Apply gates/dropout to the interaction, preserving the identity skip.
-                if layer.version == "v2":
-                    delta = cross_input * (layer.kernel(crossed) + layer.bias)
-                else:
-                    delta = cross_input * layer.kernel(crossed) + layer.bias
-                if self.config.gate_mode == "input":
-                    delta = delta * (2 * torch.sigmoid(self.gates[index](x0)))
-                elif self.config.gate_mode == "constant":
-                    delta = delta * (2 * torch.sigmoid(self.gate_constants[index]))
-                delta = nn.functional.dropout(
-                    delta,
-                    p=self.config.cross_dropout,
-                    training=self.training,
-                )
-                crossed = crossed + delta
+            crossed = x0
+            for layer in self.cross:
+                crossed = layer(x0, crossed)
             deep = torch.cat([deep, crossed], dim=1)
         return self.head(deep).squeeze(1)
 
     def regularization(self):
-        if not self.config.frequency_l2:
-            return next(self.parameters()).new_zeros(())
-        terms = []
-        # Penalize all known user/item embeddings, not a minibatch-biased sample.
-        for index in [0, 1]:
-            weight = getattr(self, f"freq_weight_{index}")
-            squared_norm = self.embeddings[index].weight.square().mean(1)
-            terms.append((squared_norm * weight).sum() / (weight > 0).sum())
-        return self.config.frequency_l2 * torch.stack(terms).mean()
+        # Compatibility with archived Config files; selected runs have no ID penalty.
+        return next(self.parameters()).new_zeros(())
 
 
 class ResidentLoader:
@@ -414,6 +435,7 @@ def train_run(data, config, output="runs", device=None, historical_epoch_check=F
         },
     )
     model = Recommender(data["sizes"], config, data["counts"]).to(device)
+    ema = ModelEMA(model, config.ema_decay) if config.ema_decay else None
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=config.lr,
@@ -441,10 +463,13 @@ def train_run(data, config, output="runs", device=None, historical_epoch_check=F
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 10)
             optimizer.step()
+            if ema is not None:
+                ema.update(model)
             total_loss += loss.item() * len(y)
             sample_count += len(y)
 
-        labels, probabilities = predict(model, valid_batches, device)
+        evaluated = ema.model if ema is not None else model
+        labels, probabilities = predict(evaluated, valid_batches, device)
         validation = metrics(labels, probabilities)
         if (
             historical_epoch_check
@@ -456,14 +481,17 @@ def train_run(data, config, output="runs", device=None, historical_epoch_check=F
             assert abs(validation["logloss"] - 0.3413417339324951) < 1e-6, (
                 "GPU loader equivalence check failed"
             )
-        history.append(
-            dict(
-                epoch=epoch,
-                train_objective=total_loss / sample_count,
-                valid_logloss=validation["logloss"],
-                valid_auc=validation["auc"],
-            )
+        row = dict(
+            epoch=epoch,
+            train_objective=total_loss / sample_count,
+            valid_logloss=validation["logloss"],
+            valid_auc=validation["auc"],
         )
+        if ema is not None:
+            raw_labels, raw_probabilities = predict(model, valid_batches, device)
+            row["raw_valid_logloss"] = metrics(raw_labels, raw_probabilities)["logloss"]
+            row["ema_steps"] = ema.steps
+        history.append(row)
         pd.DataFrame(history).to_csv(run / "history.csv", index=False)
         print(
             f"{config.name} seed={config.seed} epoch={epoch}: "
@@ -472,7 +500,9 @@ def train_run(data, config, output="runs", device=None, historical_epoch_check=F
         )
         if validation["logloss"] < best - config.min_delta:
             best, bad = validation["logloss"], 0
-            torch.save(model.state_dict(), run / "best.pt")
+            torch.save(evaluated.state_dict(), run / "best.pt")
+            if ema is not None:
+                torch.save(model.state_dict(), run / "best_raw.pt")
             write_json(run / "best_validation.json", dict(epoch=epoch, **validation))
         else:
             bad += 1
@@ -549,10 +579,22 @@ def evaluate_frozen(data, run, device=None):
 
 
 def experiments():
+    """Fixed configurations for architecture reproduction and the selected hypotheses.
+
+    Screening dropout probabilities remain available for reproducing selection;
+    final test comparisons use the frozen names, never a choice based on test.
+    """
     base = Config()
     configs = [
-        replace(base, name=model, model=model) for model in ["linear", "mlp", "dcn_v1", "dcn_v2"]
+        replace(base, name=name, model=model, ema_decay=0.9999)
+        for name, model in [
+            ("mlp_ema", "mlp"),
+            ("dcn_v1_ema", "dcn_v1"),
+            ("v2_ema", "dcn_v2"),
+            ("mix_ema", "dcn_mix"),
+        ]
     ]
+    configs += [replace(base, name="dcn_v2")]
     configs += [
         replace(base, name=f"rank_{first}_{second}", ranks=(first, second))
         for first, second in [(32, 32), (48, 16), (16, 48)]
@@ -562,18 +604,14 @@ def experiments():
         for kind in ["element", "field"]
         for probability in [0.05, 0.1]
     ]
-    return configs
-
-
-def optional_frequency_configs():
-    # Uniform weight decay is the control for this optional hypothesis.
-    return [
-        replace(Config(), name=f"uniform_wd_{weight}", weight_decay=weight)
-        for weight in [1e-5, 1e-4, 1e-3]
-    ] + [
-        replace(Config(), name=f"freq_l2_{weight}", frequency_l2=weight)
-        for weight in [1e-5, 1e-4, 1e-3]
+    configs += [
+        replace(base, name=name, model="dcn_mix", mix_ranks=ranks, ema_decay=0.9999)
+        for name, ranks in [
+            ("hetero_8_8_24_24", (8, 8, 24, 24)),
+            ("hetero_8_8_16_32", (8, 8, 16, 32)),
+        ]
     ]
+    return configs
 
 
 def validation_table(output="runs"):
@@ -583,15 +621,18 @@ def validation_table(output="runs"):
 
 
 def select_for_final(table):
-    """Keep baselines, all rank allocations, and best p per dropout kind on validation."""
+    """Keep the selected rank variants and validation-chosen input dropout."""
     chosen = [
-        "linear",
-        "mlp",
-        "dcn_v1",
+        "mlp_ema",
+        "dcn_v1_ema",
+        "v2_ema",
+        "mix_ema",
         "dcn_v2",
         "rank_32_32",
         "rank_48_16",
         "rank_16_48",
+        "hetero_8_8_24_24",
+        "hetero_8_8_16_32",
     ]
     grouped = table.groupby("name").best_valid_logloss.mean()
     for prefix in ["element_", "field_"]:
@@ -609,10 +650,16 @@ if __name__ == "__main__":
     parser.add_argument(
         "--model",
         default="dcn_v2",
-        choices=["linear", "mlp", "dcn_v1", "dcn_v2"],
+        choices=["linear", "mlp", "dcn_v1", "dcn_v2", "dcn_mix"],
     )
     parser.add_argument("--device", default=None)
+    parser.add_argument("--ema-decay", type=float, default=0.0)
     args = parser.parse_args()
     data = prepare_data(args.data, max_rows=4096 if args.smoke else None)
-    config = Config(name=args.model, model=args.model, max_epochs=1 if args.smoke else 20)
+    config = Config(
+        name=args.model,
+        model=args.model,
+        max_epochs=1 if args.smoke else 20,
+        ema_decay=args.ema_decay,
+    )
     train_run(data, config, args.output, args.device)

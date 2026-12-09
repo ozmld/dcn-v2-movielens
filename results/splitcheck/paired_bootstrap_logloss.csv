@@ -1,3 +1,0 @@
-split_seed,model_a,model_b,mean_logloss_delta,ci95_low,ci95_high,bonferroni_2_low,bonferroni_2_high,users,test_n,training_seeds,bootstrap_replicates,scope
-2027,element_0.1,dcn_v2,-0.0009867220367467658,-0.0017286450507281845,-0.0002328437596055616,-0.001842629651462848,-0.00012878785330619065,5876,73902,3,10000,"Conditional user-cluster bootstrap per split; training-seed-averaged losses; dataset already used, splits overlap; not independent confirmation"
-2028,element_0.1,dcn_v2,-0.0007289112989104287,-0.0015870203929476995,0.0001585570393939,-0.0017070616173138296,0.000274925327986433,5867,73902,3,10000,"Conditional user-cluster bootstrap per split; training-seed-averaged losses; dataset already used, splits overlap; not independent confirmation"

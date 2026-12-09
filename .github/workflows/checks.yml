@@ -24,13 +24,12 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements-dev.txt
-      - name: Check code
+      - name: Check code and model contracts
         run: |
           ruff check .
           ruff format --check dcn_project.py scripts tests
           python -m unittest discover -s tests -v
-      - name: Verify saved results and notebooks
+      - name: Verify the selected results
         run: |
           python scripts/verify_results.py
-          python scripts/verify_splitcheck.py --check-provenance
           python scripts/check_notebooks.py

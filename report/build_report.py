@@ -1,4 +1,4 @@
-"""Build the reviewed Russian report draft from its editable Markdown source."""
+"""Build the Russian three-hypothesis report from its editable Markdown source."""
 
 from __future__ import annotations
 
@@ -165,6 +165,10 @@ def formula(text):
         "x0": "x<sub>0</sub>",
         "W_l": "W<sub>l</sub>",
         "b_l": "b<sub>l</sub>",
+        "E_i": "E<sub>i</sub>",
+        "V_i^T": "V<sub>i</sub><super>T</super>",
+        "U_i": "U<sub>i</sub>",
+        "C_i": "C<sub>i</sub>",
     }
     for source, target in replacements.items():
         text = text.replace(source, target)
@@ -279,16 +283,16 @@ def page_chrome(canvas, document):
     canvas.setFont("Sans", 7.3)
     canvas.setFillColor(MUTED)
     canvas.drawString(20 * mm, height - 12 * mm, "DCN V2 на MovieLens-1M")
-    canvas.drawRightString(width - 20 * mm, height - 12 * mm, "МФТИ × Сбер | 8 декабря 2026")
-    canvas.drawString(20 * mm, 10 * mm, "Черновик для проверки авторами")
+    canvas.drawRightString(width - 20 * mm, height - 12 * mm, "МФТИ × Сбер | 9 декабря 2026")
+    canvas.drawString(20 * mm, 10 * mm, "Рабочая версия для авторской вычитки")
     canvas.drawRightString(width - 20 * mm, 10 * mm, f"{document.page} / 8")
     canvas.restoreState()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source", type=Path, default=HERE / "REPORT_DRAFT.md")
-    parser.add_argument("--output", type=Path, default=HERE / "dcn_v2_report_draft.pdf")
+    parser.add_argument("--source", type=Path, default=HERE / "REPORT.md")
+    parser.add_argument("--output", type=Path, default=HERE / "dcn_v2_report.pdf")
     args = parser.parse_args()
     markdown = args.source.read_text(encoding="utf-8")
     if markdown.count("<!-- PAGEBREAK -->") != 7:
@@ -303,9 +307,9 @@ def main():
         rightMargin=20 * mm,
         topMargin=22 * mm,
         bottomMargin=19 * mm,
-        title="DCN V2 на MovieLens-1M: черновик отчёта",
+        title="DCN V2 на MovieLens-1M: три гипотезы",
         author="Дмитрий Авербух; Иван Эйдлин",
-        subject="Ограниченная репликация, шесть гипотез и устойчивость к разбиению",
+        subject="Репликация с EMA, распределение rank и регуляризация эмбеддингов",
     )
     document.build(parse(markdown, styles()), onFirstPage=page_chrome, onLaterPages=page_chrome)
     reader = PdfReader(args.output)

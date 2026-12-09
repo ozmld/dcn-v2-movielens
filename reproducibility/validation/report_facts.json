@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "report_sha256": "027d6e95518a4728f787894dc41a9e2cdb74a26491da9902f3f7d9fec2cc3925",
+  "checks": 4783,
+  "issues": [],
+  "selected_counts": {
+    "completed_trainings": 50,
+    "final_models": 48,
+    "screening_only": 2,
+    "unique_metric_rows": 240
+  },
+  "tables": 11,
+  "formulas": 3,
+  "scope": "selected three core directions plus all-EMA replication and dropout split robustness",
+  "limitations": [
+    "No new training or delivered scripts executed.",
+    "No bootstrap replay repeated; source intervals previously independently audited.",
+    "No layout assessment from Markdown; PDF text and rendering handled separately."
+  ],
+  "pdf": {
+    "path": "report/dcn_v2_report.pdf",
+    "sha256": "7a056f9ba59bf75dccad8d087586177e8fc14c751f29b91c8e4efd0260f1377e",
+    "pages": 8,
+    "visible_source_decimal_occurrences": 148,
+    "unique_visible_source_decimals": 124,
+    "missing_decimal_occurrences": {},
+    "signed_intervals_checked": 11,
+    "missing_intervals": [],
+    "source_hyperlink_targets": 8,
+    "all_hyperlink_targets_preserved": true,
+    "stale_mixed_protocol_baselines_found": [],
+    "scope": "Text/content only; no independent visual layout review."
+  }
+}

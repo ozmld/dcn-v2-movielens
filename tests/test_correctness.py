@@ -2,7 +2,6 @@
 
 import unittest
 
-import numpy as np
 import torch
 
 from dcn_project import Config, CrossLayer, Recommender, seed_all
@@ -67,15 +66,10 @@ class Correctness(unittest.TestCase):
                     optimizer.step()
                 self.assertLess(loss.item(), initial * 0.5, kind)
 
-    def test_optional_penalty(self):
-        sizes = [5] * 6
-        counts = [np.array([0, 1, 4, 9, 16])] * 6
-        model = Recommender(sizes, Config(frequency_l2=0.1), counts)
-        penalty = model.regularization()
-        self.assertTrue(torch.isfinite(penalty))
-        self.assertGreater(penalty.item(), 0)
-        penalty.backward()
-        self.assertIsNotNone(model.embeddings[0].weight.grad)
+    def test_selected_protocol_rejects_archived_frequency_penalty(self):
+        with self.assertRaisesRegex(ValueError, "research archive"):
+            Recommender([5] * 6, Config(frequency_l2=0.1))
+        self.assertEqual(Recommender([5] * 6, Config()).regularization().item(), 0)
 
 
 if __name__ == "__main__":

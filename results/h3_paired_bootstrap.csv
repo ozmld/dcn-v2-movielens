@@ -1,4 +1,0 @@
-model_a,model_b,mean_logloss_delta,ci95_low,ci95_high,unit
-inverse_sqrt_1.0,uniform_1.0,-9.205555506750734e-05,-0.0003057176280161422,0.0001107344965372199,user cluster; training-seed-averaged losses; fixed split; exploratory
-inverse_sqrt_1.0,dcn_v2,-0.0003807152061754641,-0.0009087777339241459,0.0001753505568918814,user cluster; training-seed-averaged losses; fixed split; exploratory
-uniform_1.0,dcn_v2,-0.00028865965110795664,-0.0008397197910609916,0.0002986496718286116,user cluster; training-seed-averaged losses; fixed split; exploratory

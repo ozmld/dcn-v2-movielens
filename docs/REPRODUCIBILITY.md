@@ -1,112 +1,46 @@
 # Воспроизведение
 
-Сохранённые результаты и новый запуск — отдельные способы работы. Читать CSV, HTML и исторические outputs можно без GPU. Обучение и повторная оценка требуют данных и вычислительного окружения.
+Рабочий dcn_project.py поддерживает выбранные архитектуры, low-rank cross,
+неодинаковых экспертов, dropout и EMA. Неизменные исходники соответствующих
+серий находятся в reproducibility/original/.
 
-## Что сохранено в репозитории
-
-| Путь | Назначение |
-| --- | --- |
-| `dcn_project.py` | Читаемая версия реализации H4–H6 с сохранённым поведением API и моделей. |
-| `reproducibility/original/{main,h3,h456}/dcn_project.py` | Неизменные версии кода соответствующих серий. |
-| `configs/<stage>/<run>/` | Конфигурация, манифест данных, сведения об окружении, история и сводки запуска. |
-| `results/` | Общие таблицы и статистические сравнения с дедупликацией контролей. |
-| `notebooks/original/` | Исторические выполненные notebooks. Их outputs сохранены; при организации репозитория эти notebooks заново не исполнялись. |
-
-Сырые данные, большие checkpoints `best.pt` и массивы `test_predictions.npz` не публикуются в Git. Первичные бинарные артефакты доступны в [исходном handoff](https://t.me/c/5690629976/5). В нём также есть portable notebooks для структуры исходного пакета. Для воспроизведения исторического notebook используйте полный пакет и отдельное ядро для каждой серии; перенос файла notebook в другое дерево сам по себе не восстанавливает его окружение и пути.
-
-## Окружение
-
-Рекомендуется Python 3.10–3.12. Из корня репозитория:
+## Просмотр и явный запуск
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python scripts/run_config.py configs/baselines_ema/split2026/mlp_ema_seed42/config.json
+python scripts/run_config.py configs/splitcheck/split2027/element_0.1_seed42/config.json
 ```
 
-Для проверок кода установите `requirements-dev.txt`; для Jupyter — `requirements-notebooks.txt`. Исходные версии библиотек и сведения о GPU приведены в `environment.json` отдельных запусков. На CUDA-хосте нужна совместимая установка PyTorch/CUDA. По умолчанию реализация выбирает CUDA, если она доступна, иначе CPU; MPS автоматически не выбирается.
-
-Наличие того же seed не гарантирует побитовое совпадение результатов между CPU/GPU, версиями библиотек и разными устройствами. Архивные метрики не заменяются результатами локальной проверки.
-
-## Сначала просмотреть конфигурацию
-
-Команда без вычислительных флагов выводит настройки и целевой каталог; данные не скачиваются, обучение не запускается:
+Без --train или --evaluate данные не скачиваются и обучение не запускается.
+Split seed берётся из соседнего data_manifest.json; конфликтующий --split-seed
+отклоняется. Output: <output>/split<seed>/<name>_seed<training_seed>.
 
 ```bash
-python scripts/run_config.py configs/main/dcn_v2_seed42/config.json
+python scripts/run_config.py configs/baselines_ema/split2026/mlp_ema_seed42/config.json \
+  --train --device cpu --output runs/reproduction
+python scripts/run_config.py configs/baselines_ema/split2026/mlp_ema_seed42/config.json \
+  --evaluate --device cpu --output runs/reproduction
 ```
 
-`--implementation cleaned` выбирает корневую читаемую реализацию и используется по умолчанию. Для исторической серии задавайте `--implementation main`, `h3`, `h456` или `splitcheck` и конфигурацию той же серии.
+Сверьте SHA256 исходного MovieLens, признаки и split с manifest. Smoke/max_rows
+не соответствуют отчётной оценке. Run-каталог не перезаписывается; для повторной
+попытки нужен новый output. Один seed не повторяет всю сводку. Финальные модели
+имеют seeds 42/43/44; screening по validation не входит в test-рейтинг.
 
-Runner читает split seed из соседнего `data_manifest.json`. Его можно указать
-явно через `--split-seed`, но конфликт с сохранённым manifest вызывает ошибку.
-Без manifest и явного seed используется исходный 2026. Каждый запуск получает
-namespace `<output>/split<seed>/<name>_seed<training_seed>`.
+По умолчанию используется читаемая реализация cleaned. Для исторического кода
+есть main, mixema, unequal, baselines_ema, splitcheck. Выбирайте исходник той же серии.
 
-Пример dry-run дополнения, автоматически выбирающий split 2027:
+## Оценка и окружение
 
-```bash
-python scripts/run_config.py configs/splitcheck/split2027/element_0.1_seed42/config.json \
-  --implementation splitcheck
-```
+Для test нужны checkpoint, config и manifest целевого run. Рабочая версия
+проверяет manifest перед cache return. Существующий test_metrics.json означает
+чтение кэша, а не свежий inference. Для нового пересчёта используйте каталог
+с нужными весами без test-кэша; исходные результаты не меняйте.
 
-## Новый запуск
+Рекомендуется Python 3.12. Исходная среда PyTorch 2.6.0+cu124/A100, локальная
+проверка PyTorch 2.8/CPU. Seed не гарантирует побитового совпадения между backend.
+Фактические проверки и допуски приведены в [VALIDATION.md](VALIDATION.md).
 
-Используйте новый output-каталог, не каталог сохранённых результатов:
-
-```bash
-python scripts/run_config.py configs/main/dcn_v2_seed42/config.json \
-  --implementation main --train --data data --output runs/reproduction
-```
-
-При первом вычислительном запуске MovieLens-1M скачивается с GroupLens. Подготовка данных сохраняет SHA256 архива, индексы split, словари и манифест. Сверьте их с сохранённым протоколом перед сравнением метрик. Основные серии используют split 2026, дополнение — 2027/2028. Источник и шесть полей общие; `max_rows`/smoke-данные не подходят для отчётного результата.
-
-Runner передаёт `train_run` отдельный output для каждого split. Существующий
-`<output>/split<split_seed>/<name>_seed<training_seed>` не перезаписывается.
-Прерванное обучение не возобновляется с состоянием optimizer. Для повторной
-попытки выбирайте новый output и сохраняйте происхождение обеих попыток.
-
-Для полной серии нужны соответствующие сохранённые конфигурации и seeds 42/43/44. Один запуск seed 42 не воспроизводит всю сводку. Screening-варианты и финальные модели различаются: не добавляйте test-оценки screening-вариантов в опубликованную таблицу.
-
-## Test-оценка после фиксации выбора
-
-После выбора конфигураций по validation оцените готовый финальный запуск отдельной командой:
-
-```bash
-python scripts/run_config.py configs/main/dcn_v2_seed42/config.json \
-  --implementation main --evaluate --data data --output runs/reproduction
-```
-
-Для этого в целевом run-каталоге нужны checkpoint и его `config.json`/`data_manifest.json`. При загрузке модели манифест сравнивается с подготовленными данными. Функция `evaluate_frozen` сохраняет предсказания и метрики групп.
-
-В рабочей реализации manifest проверяется до возврата существующего
-`test_metrics.json`. Кэш всё равно означает чтение сохранённых метрик, а не новый
-inference. Для независимого пересчёта используйте новый run-каталог с нужными
-первичными артефактами без готового test-кэша либо скрипт полного аудита ниже.
-Исторические snapshots сохраняют прежнее поведение cache return.
-
-## Особенности исторических реализаций
-
-- В snapshots H3/H4–H6 сохранена строгая проверка первой эпохи `inverse_sqrt_0.1_seed42`. В рабочей версии она включается только через `--historical-epoch-check` с `--implementation cleaned`. По умолчанию диагностика выключена: точное значение старой платформы не является универсальной оценкой корректности модели.
-- `ResidentLoader` сохраняет расписание генератора случайных перестановок прежнего DataLoader, включая потребление RNG между эпохами. Изменение batch size, shuffle или порядка инициализации меняет эксперимент.
-- Время части H3 отражает конкуренцию за CPU. Его нельзя использовать как чистое сравнение вычислительной эффективности архитектур.
-- H3–H6 выполнены после просмотра предыдущего test. Новый запуск на том же split не устраняет это ограничение. Подробности статистики и интерпретации — в [протоколе](PROTOCOL.md).
-
-## Полный независимый аудит без обучения
-
-Скрипты требуют распакованные полные пакеты с checkpoints/predictions и каталог
-данных, содержащий исходный `ml-1m.zip`. Они не запускают training и не скачивают
-данные автоматически:
-
-```bash
-python scripts/audit_checkpoints.py --handoff /path/DCN_V2_handoff \
-  --addendum /path/DCN_V2_colleague_addendum --data /path/data \
-  --output outputs/checkpoint_audit.json
-python scripts/audit_statistics.py --handoff /path/DCN_V2_handoff \
-  --addendum /path/DCN_V2_colleague_addendum --data /path/data \
-  --output outputs/statistics_audit.json
-```
-
-Результаты этой проверки сохранены в `reproducibility/audit/`; её границы и
-исправления описаны в [AUDIT.md](AUDIT.md). Планы и черновики отчёта/презентации
-находятся в `report/` и требуют проверки авторами перед сдачей.
+Крупные пакеты с весами и predictions доступны по источникам selection_manifest.json
+и в [полном архиве](https://github.com/ozmld/dcn-v2-research-archive). Для нового
+обучения достаточно кода, конфига и данных GroupLens.

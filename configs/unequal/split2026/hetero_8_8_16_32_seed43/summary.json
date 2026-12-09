@@ -1,0 +1,10 @@
+{
+  "name": "hetero_8_8_16_32",
+  "seed": 43,
+  "best_valid_logloss": 0.30781635642051697,
+  "epochs": 14,
+  "train_seconds": 452.3991519585252,
+  "parameters": 476685,
+  "peak_vram_mb": 65.75,
+  "run": "runs/hetero_8_8_16_32_seed43"
+}
