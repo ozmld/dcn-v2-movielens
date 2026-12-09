@@ -87,7 +87,8 @@ def preflight(args):
         raise ValueError("The explicit payload manifest SHA-256 must match")
     files = read_json(manifest)["files"]
     required = {f"experiments/large_temporal/{name}" for name in ("cluster_entry.py", "train.py", "models.py", "cache.py", "launch.py", "analyze.py", "protocol.json")}
-    required.update(("dcn_project.py", "experiments/high_order/models.py"))
+    required.update(("dcn_project.py", "experiments/high_order/models.py",
+                     "configs/dropout_ema/split2026/element_0.1_ema_seed42/config.json"))
     if not required.issubset(files):
         raise ValueError("Payload manifest omits executable sources/protocol")
     for relative, expected in files.items():
