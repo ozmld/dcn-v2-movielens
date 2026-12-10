@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "reviewer": "rdrop_protocol independent of preparer",
+  "checks": {
+    "archive_checksum": true,
+    "four_member_official_MD5": true,
+    "coverage_chronology_ties_source_rows": true,
+    "train_only_vocab_counts_all4field_mappings_and_cold_flags": true,
+    "independent_full_raw_label_totals_and128_source_row_backchecks": true,
+    "frozen_ML1M_loader_rejects_external_cache": true
+  },
+  "raw_ratings": 32000204,
+  "clean_polar_rows": 19969723,
+  "positive": 15938231,
+  "sampled_source_rows_checked": 128,
+  "test_cold_user_fraction": 0.8826879482096153,
+  "test_both_warm_rows": 161278,
+  "bootstrap_id": "raw_user_id, not encoded0",
+  "elapsed_seconds": 14.797429084777832,
+  "no_training_or_GPU": true,
+  "caveats": [
+    "Same MovieLens family; not new advertising domain",
+    "Temporal test88.27%cold-user rows; report domain/time shift, not pure scale",
+    "2023metadata snapshot not historically versioned"
+  ]
+}

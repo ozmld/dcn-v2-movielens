@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "RESULTS.md": "d23fe9a8a023e249f4cb34f34988e76eaa5952eeccbf13aee039e02103f42373",
+    "contrasts.csv": "5151dc10a9313622288a904943a8d8594cb48141ee827062590a4f125be6f52a",
+    "evaluation_manifest.json": "8dea55fe33cd2cf86cf609b1178a3fcfc4d96cebab78ae3711d90b7a1a5c9479",
+    "final_analysis.json": "50ccef8fd158c2a64cf64402230bd91f54ed6f3a972ec85e628e477c92f8453a",
+    "independent_data_review.json": "b78860162d8c746e12ba55e7382c21f68d68cabba436e74b690e0096f487bddd",
+    "independent_review.json": "5b739f85f656b5e6074b909314c143c3b037cdc97298ae03bc3b282e1c812b59",
+    "mean_groups.csv": "d53ff8d61619c8c7f3a028166ea7e28a3e8901cb20c5b62f5372e809ecb8f122",
+    "overview.png": "c6a505f4cf81fade4b4f7a63057294a6b1e4b9596dffab410d01f3957fbd9925",
+    "overview.svg": "011e95738f264f4db9f2c1a28af18018b04099db4a0a8d104d9d8efed0afaced",
+    "plot_results.py": "f3a78ef22431d70c8c586e96d172af7e0e4f18c9eefe8ff7f1f463a5708e2f0b",
+    "provenance.json": "a810039947bed8235cdab6e9082c5a9d56450e10aa8c8efb5ef331720bb8dcd1",
+    "runs.csv": "4d99219a5237b063b65824976da6326e7a10aa9c120dcef81f4b473ef55698d4",
+    "test_groups.csv": "1b4299e186f25c7c68efeffefce30d31bc86b6de5308fda75409363fc67359cc"
+  }
+}

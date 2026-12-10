@@ -1,0 +1,49 @@
+{
+  "job_name": "lm-mpi-job-3afee5d4-6e99-422a-be08-d3e76d0c91e1",
+  "registry_uuid": "9edea490-22e6-4597-ab5c-e821e1d86611",
+  "status": "Completed",
+  "completed_utc": "2026-12-10T00:14:49Z",
+  "source_commit": "c102d550493dad5881df096d613904384886eca5",
+  "protocol_sha256": "89d6266fc4cf9847bfcb35a4898d315fe492702579c85df9f9cee38c0255bcb0",
+  "payload_manifest_sha256": "39cfc28e61c9721722971ab46aa16d5e1b5631070bde8d4f2345f59c1e30e380",
+  "deployment_manifest_sha256": "2d8b0a40a3cd32aeeeaa755ad3bf9ca99c18e4082724bc6b3b69b5fbe429b548",
+  "arrays_sha256": "a1c9b1d0dfcb7db9a92590fceeadc1d782b268f27c070a7a20ea38fee792b636",
+  "archive_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "light_archive_sha256": "c00887ae073e18f9ba3594c6be1eb1d4262358f470ebe368a3c029487ff4b446",
+  "light_archive_bytes": 359892799,
+  "local_checkpoint_weights_included": false,
+  "checkpoint_weights_retained": "/workspace-SR008.nfs3/eidlin/recsys_large_temporal_20261209T235307/runs/runs",
+  "completed_trainings": 18,
+  "completed_tests": 18,
+  "gpu_count": 8,
+  "actual_gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_runtime_python": "/home/user/sglang/bin/python",
+  "torch": "2.11.0+cu129",
+  "queue": "giga-audio",
+  "precision": "FP32 no AMP/TF32",
+  "seeds": [
+    51,
+    52,
+    53
+  ],
+  "parameters_each": 6437719,
+  "epochs_each": 10,
+  "optimizer_steps_each": 78010,
+  "attempts_before_this_run": [
+    {
+      "job_name": "lm-mpi-job-09cb9088-5ba8-4c1c-8e9f-9b4e0bbe9d56",
+      "status": "Stopped",
+      "completed_utc": "2026-12-09T23:41:27Z",
+      "completed_trainings": 0,
+      "reason": "Removed optional host restriction before workers began"
+    },
+    {
+      "job_name": "lm-mpi-job-94fbfa4c-a571-491f-a98d-47fcbe3f36a5",
+      "status": "Stopped",
+      "completed_utc": "2026-12-09T23:52:12Z",
+      "completed_trainings": 0,
+      "optimizer_steps": 0,
+      "reason": "Missing inherited base config in deployment; fixed dependency closure, model and statistical protocol unchanged"
+    }
+  ]
+}
