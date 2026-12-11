@@ -3,18 +3,23 @@
   "pages": 5,
   "tables": 6,
   "formulas": 3,
-  "distinct_decimal_values_preserved": 84,
+  "distinct_decimal_values_preserved": 81,
   "equivalent_numeric_notation": {
     "0.00001": "10^{-5}"
   },
   "confidence_intervals_preserved": 11,
-  "summary_records_checked": 17,
-  "source_sha256": "668cce7ce9a4c3055d3227c96f35e0c2133a66a1c3c4c4c476e12cf8dc8c88b7",
-  "markdown_sha256": "68fec476b3380e1f374c2f2656295ef90551781a522d8be1b0ffbcd9fba0adc8",
-  "pdf_sha256": "d35d9e066f7798702ecb5c6c358f8b558e26357d2c01b7774faca9e6fd9fda8c",
+  "source_sha256": "3728ce299888fd05bb470f501ea08effb4531dc85de4edbddf4d3b3e2304a48b",
+  "markdown_sha256": "d664200e0489cc04ff9712d677aa267f79118b3d8914bf89debcaf2a8d5660b3",
+  "pdf_sha256": "1e4234e699c03c54011f1389cb26316bf1f06dcf68a6abbd43b8e51c160d604f",
+  "builder_sha256": "695895bf61fd3eca790f4142656b58daa232cb58a02b0ed2226daa5dad8ccf8c",
   "result_rows_checked": 15,
   "confidence_interval_rows_checked": 11,
   "row_values_and_associations": "exact at the displayed precision",
   "table6_source": "selected result CSVs; correct nominal/adjusted field per family",
-  "builder_sha256": "695895bf61fd3eca790f4142656b58daa232cb58a02b0ed2226daa5dad8ccf8c"
+  "unique_reported_configurations": 16,
+  "unique_reported_configurations_definition": "Distinct (split_seed,name) conditions in report tables or numerical prose; shared controls counted once",
+  "no_bibliography_or_external_urls": true,
+  "no_capacity_terminology": true,
+  "rank_terminology_defined": true,
+  "H100_research_included": false
 }

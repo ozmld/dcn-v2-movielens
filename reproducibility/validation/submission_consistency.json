@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "base_course_revision": "b9b1518de19cc028c67282ba47a1c434655d352f",
+  "scope": "Course submission only; H100 experiments excluded",
+  "report": {
+    "pages": 5,
+    "result_rows_checked": 15,
+    "confidence_interval_rows_checked": 11,
+    "numeric_audit_checks": 1759,
+    "all_pages_visually_reviewed": true,
+    "references_and_urls_removed": true,
+    "capacity_replaced_with_ranks": true,
+    "all_fonts_embedded": true,
+    "source_sha256": "3728ce299888fd05bb470f501ea08effb4531dc85de4edbddf4d3b3e2304a48b",
+    "markdown_sha256": "d664200e0489cc04ff9712d677aa267f79118b3d8914bf89debcaf2a8d5660b3",
+    "pdf_sha256": "1e4234e699c03c54011f1389cb26316bf1f06dcf68a6abbd43b8e51c160d604f"
+  },
+  "presentation": {
+    "slides": 10,
+    "all_pages_visually_reviewed": true,
+    "numeric_values_match_pdf_html_pptx": true,
+    "notes_match_html_pptx": true,
+    "html_rebuild_identical_after_font_cleanup": true,
+    "summary_rows_independently_recomputed": 19,
+    "metric_and_interval_checks": 38,
+    "sha256": {
+      "DCN_V2.pdf": "9e43ec3a3d9da58ee88f0562db78c07dcf7a36239898cecc57ea19e2096dad51",
+      "DCN_V2.html": "d4608738d6bee18fdec51aa776e7e4b44ccfb5c1f34f99094ab76ad13ba07631",
+      "DCN_V2_editable.pptx": "be2a6bb96b8cc540e7dc914c5487c31f195f770d3e35513ad659afcf645e8370"
+    }
+  },
+  "selected_science": {
+    "models": 48,
+    "test_group_rows": 240,
+    "source_hashes_verified": 342,
+    "derived_artifacts_verified": 21,
+    "retained_comparisons": 13,
+    "scientific_training_performed": false,
+    "historical_bootstrap_recomputed_in_this_audit": false,
+    "model_code_and_selected_results_unchanged": true
+  },
+  "checks": {
+    "unit_tests_passed": 22,
+    "notebook_python_cells_checked": 13,
+    "local_markdown_links_checked": 16,
+    "broken_local_links": [],
+    "tracked_temp_cache_data_weights_archives": []
+  },
+  "cleanup": {
+    "unused_font_and_license_files_removed": 8,
+    "unused_font_and_license_bytes": 317444,
+    "reference_deck_duplicates_removed": 2,
+    "reference_deck_bytes": 551270,
+    "archived_deck_copies_byte_verified": true,
+    "archive_commit": "c7996bce208f269079be08b06f5e6e924675d5b9",
+    "archive_sources": "presentation/source_manifest.json"
+  },
+  "review_proof_sha256": {
+    "report": "68beda1210a6ce6b8135e82e8c32722437d900d91bb525c7e28aabca53d2ebad",
+    "slides": "95292c018263cbd76d15dd9d965db3682109f709634191678ee48c491cbae7a2",
+    "hygiene": "8b8649fac7bbbfe302c55d4b4bf76f1e541ede9f2e26c7ff79e444f22f2e6f77"
+  }
+}

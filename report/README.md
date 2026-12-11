@@ -10,6 +10,9 @@
 сравнений сохранены. Подробные bootstrap-интервалы собраны в приложении,
 чтобы основной текст читался последовательно.
 
+В редакции от 11 декабря убран список литературы и ссылки в самом отчёте.
+Для распределения параметра $r$ используется термин «ранги», включая экспертов Mix.
+
 ## Сборка
 
 Нужен [Tectonic](https://tectonic-typesetting.github.io/).
@@ -22,6 +25,7 @@ python3 report/build_report.py
 Или напрямую:
 
 ```bash
+mkdir -p report/.build
 tectonic --outdir report/.build report/report.tex
 ```
 

@@ -40,8 +40,10 @@ JavaScript и внешние сетевые ресурсы при рендере
 
 Исходники: `src/slides.html`, `src/recsys.css`, `src/runtime.js`,
 `src/viewport-base.css`, `assets/`. Все численные графики строятся по `results/`.
-Заметки докладчика сохраняются в HTML и PPTX. Оригиналы Димы с именами
-`DCN_V2_main.*` сохранены без изменений; прежние оформления доступны в Git.
+Заметки докладчика сохраняются в HTML и PPTX. Исходные презентации Димы
+сохранены без изменений в [исследовательском архиве](https://github.com/ozmld/dcn-v2-research-archive/tree/c7996bce208f269079be08b06f5e6e924675d5b9/source_packages/final_selection_2026_12_09).
+Точные ссылки и SHA256 находятся в `source_manifest.json`. В этой папке
+оставлен актуальный комплект для защиты; прежние оформления доступны в Git.
 
 При переработке применены Frontend Slides, Presentation Creator и официальный
 frontend-design; ссылки и версии находятся в `design_manifest.json`.

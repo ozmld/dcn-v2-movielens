@@ -3,13 +3,15 @@
     "message_id": 62,
     "source_uri": "telegram://-1005690629976/62",
     "sha256": "bff2ab053c0afa7930d3769db626baf77fed91550836c46bc2b680c70b22f42d",
-    "bytes": 473506
+    "bytes": 473506,
+    "archive_uri": "https://github.com/ozmld/dcn-v2-research-archive/blob/c7996bce208f269079be08b06f5e6e924675d5b9/source_packages/final_selection_2026_12_09/DCN_V2_main_high_quality.pdf"
   },
   "DCN_V2_main.pptx": {
     "message_id": 64,
     "source_uri": "telegram://-1005690629976/64",
     "sha256": "a72527dd65b89f0ba7ed6426012a3eb3d0e17c42342401f137c9868943a34ae3",
-    "bytes": 77764
+    "bytes": 77764,
+    "archive_uri": "https://github.com/ozmld/dcn-v2-research-archive/blob/c7996bce208f269079be08b06f5e6e924675d5b9/source_packages/final_selection_2026_12_09/DCN_V2_main.pptx"
   },
   "DCN_V2_with_appendix.html": {
     "message_id": 65,
